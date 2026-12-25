@@ -753,6 +753,8 @@
         <button class="nav-tab" id="tab-monitor" onclick="switchView('monitor')"><img src="/assets/robot.svg" width="15"
             height="15" alt="" style="filter: invert(1); vertical-align: -2px; margin-right: 5px;" /><span
             data-i18n="tab_monitor">Monitor Ativo</span> (<span id="activeCount">0</span>)</button>
+        <button class="nav-tab" id="tab-chat" onclick="switchView('chat')"><img src="/assets/pencil-line.svg" width="15"
+            height="15" alt="" style="filter: invert(1); vertical-align: -2px; margin-right: 5px;" /><span>Chat</span></button>
         <button class="nav-tab" id="tab-voice" onclick="switchView('voice')"><img src="/assets/user-sound.svg"
             width="15" height="15" alt="" style="filter: invert(1); vertical-align: -2px; margin-right: 5px;" /><span
             data-i18n="tab_voice">Histórico de Voz</span></button>
@@ -789,6 +791,10 @@
       <summary id="missingSummary">Não encontrados no PATH (0)</summary>
       <div id="catalogMissing" class="catalog-grid"></div>
     </details>
+    <div style="display:flex;align-items:center;gap:6px;margin-top:20px;font-family:'PT Mono',monospace;font-size:12px;color:#9ca3af;">
+      <img src="/assets/warning.svg" width="14" height="14" alt="!" style="filter: brightness(0) saturate(100%) invert(82%) sepia(43%) saturate(1000%) hue-rotate(358deg) brightness(102%) contrast(98%); flex-shrink: 0;" />
+      <span data-i18n="home_auth_note">Agente instalado, mas sem autenticação ou chave de API configurada.</span>
+    </div>
   </section>
 
   <!-- MONITOR ATIVO -->
@@ -838,6 +844,28 @@
       </div>
     </div>
     <div id="voiceHistoryList" class="history-list"></div>
+  </section>
+
+  <!-- CHAT -->
+  <section id="view-chat" style="display:none;">
+    <div style="display:flex;gap:16px;height:calc(100vh - 115px);">
+      <aside style="width:260px;background:#14171d;border:1px solid #242933;border-radius:8px;padding:12px;display:flex;flex-direction:column;gap:10px;">
+        <select id="chatAgentSelect" onchange="selectChatAgent(this.value)" style="width:100%;"></select>
+        <button class="primary" onclick="newChatConversation()" style="width:100%;">+ Nova Conversa</button>
+        <div id="chatConvList" style="flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:6px;"></div>
+      </aside>
+      <div style="flex:1;background:#14171d;border:1px solid #242933;border-radius:8px;display:flex;flex-direction:column;overflow:hidden;">
+        <div id="chatHeader" style="padding:12px 16px;border-bottom:1px solid #242933;display:flex;align-items:center;gap:10px;font-weight:600;">
+          Chat
+        </div>
+        <div id="chatMessages" style="flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px;"></div>
+        <div style="padding:12px;border-top:1px solid #242933;display:flex;gap:10px;align-items:center;">
+          <input id="chatInput" style="flex:1;" placeholder="Digite sua mensagem para o agente (Enter para enviar)..."
+            onkeydown="if(event.key==='Enter') sendChatMessage()" />
+          <button class="primary" onclick="sendChatMessage()" data-i18n="btn_send">Enviar</button>
+        </div>
+      </div>
+    </div>
   </section>
 
   <!-- CONFIGURAÇÕES -->
@@ -1076,12 +1104,180 @@
     let pcmChunks = [];
 
     function switchView(view) {
-      ['home', 'monitor', 'voice', 'settings'].forEach(v => {
+      ['home', 'monitor', 'chat', 'voice', 'settings'].forEach(v => {
         document.getElementById(`view-${v}`).style.display = v === view ? 'block' : 'none';
         document.getElementById(`tab-${v}`).classList.toggle('active', v === view);
       });
       if (view === 'monitor') setTimeout(fitAll, 50);
+      if (view === 'chat') initChatView();
       if (view === 'voice') loadVoiceHistory();
+    }
+
+    let chatConversations = JSON.parse(localStorage.getItem('cockpit_chats') || '[]');
+    let activeChatId = null;
+
+    function initChatView() {
+      const sel = document.getElementById('chatAgentSelect');
+      if (!sel) return;
+      const authAgents = (allAdapters || []).filter(a => a.installed && a.authenticated);
+      const prev = sel.value;
+      sel.innerHTML = '';
+      authAgents.forEach(a => {
+        const opt = document.createElement('option');
+        opt.value = a.id;
+        opt.textContent = `${a.name} (@${a.id})`;
+        sel.appendChild(opt);
+      });
+      if (prev && authAgents.some(a => a.id === prev)) sel.value = prev;
+      if (!activeChatId && chatConversations.length) activeChatId = chatConversations[0].id;
+      renderChat();
+    }
+
+    function selectChatAgent(agentId) {
+      const conv = chatConversations.find(c => c.id === activeChatId);
+      if (conv) { conv.agentId = agentId; saveChats(); renderChat(); }
+    }
+
+    function newChatConversation() {
+      const sel = document.getElementById('chatAgentSelect');
+      const agentId = sel ? sel.value : '';
+      if (!agentId) return;
+      const id = 'chat-' + Date.now();
+      chatConversations.unshift({ id, agentId, title: `@${agentId}`, messages: [] });
+      activeChatId = id;
+      saveChats();
+      renderChat();
+    }
+
+    function saveChats() {
+      localStorage.setItem('cockpit_chats', JSON.stringify(chatConversations.slice(0, 30)));
+    }
+
+    function renderChat() {
+      const list = document.getElementById('chatConvList');
+      const msgs = document.getElementById('chatMessages');
+      const hdr = document.getElementById('chatHeader');
+      if (!list || !msgs || !hdr) return;
+      list.innerHTML = '';
+      chatConversations.forEach(c => {
+        const row = document.createElement('div');
+        row.style.cssText = `display:flex;align-items:center;gap:4px;border-radius:6px;background:${c.id === activeChatId ? '#1f2937' : 'transparent'};border:1px solid ${c.id === activeChatId ? '#3b82f6' : 'transparent'};padding-right:4px;`;
+        const btn = document.createElement('button');
+        btn.style.cssText = 'flex:1;text-align:left;padding:8px 10px;background:transparent;border:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;';
+        btn.textContent = c.messages[0]?.text?.slice(0, 26) || c.title;
+        btn.onclick = () => { activeChatId = c.id; renderChat(); };
+        const delBtn = document.createElement('button');
+        delBtn.className = 'danger';
+        delBtn.title = t('btn_delete');
+        delBtn.style.cssText = 'padding:4px 6px;background:transparent;border:none;flex-shrink:0;';
+        const trash = document.createElement('img');
+        trash.src = '/assets/trash.svg';
+        trash.width = 14; trash.height = 14;
+        delBtn.appendChild(trash);
+        delBtn.onclick = (e) => { e.stopPropagation(); deleteChatConversation(c.id); };
+        row.append(btn, delBtn);
+        list.appendChild(row);
+      });
+
+      const conv = chatConversations.find(c => c.id === activeChatId);
+      msgs.innerHTML = '';
+      if (!conv) { hdr.textContent = 'Chat'; return; }
+      const ag = (allAdapters || []).find(a => a.id === conv.agentId);
+      hdr.innerHTML = '';
+      const icon = document.createElement('img');
+      icon.src = AGENT_ICONS[conv.agentId] || '/assets/robot.svg';
+      icon.width = 20; icon.height = 20;
+      icon.style.cssText = 'filter: brightness(0) invert(1); object-fit: contain;';
+      hdr.append(icon, document.createTextNode(ag ? `${ag.name} (@${ag.id})` : `@${conv.agentId}`));
+
+      conv.messages.forEach(m => {
+        const row = document.createElement('div');
+        row.style.cssText = `display:flex;justify-content:${m.role === 'user' ? 'flex-end' : 'flex-start'};`;
+        const bubble = document.createElement('div');
+        bubble.style.cssText = `max-width:78%;padding:10px 14px;border-radius:10px;white-space:pre-wrap;font-size:13px;line-height:1.5;background:${m.role === 'user' ? '#1f6feb' : '#1c2128'};border:1px solid ${m.role === 'user' ? '#388bfd' : '#2e3440'};`;
+        bubble.textContent = m.text;
+        row.appendChild(bubble);
+        msgs.appendChild(row);
+      });
+      msgs.scrollTop = msgs.scrollHeight;
+    }
+
+    async function deleteChatConversation(chatId) {
+      const idx = chatConversations.findIndex(c => c.id === chatId);
+      if (idx === -1) return;
+      const [removed] = chatConversations.splice(idx, 1);
+      saveChats();
+      if (removed.sessionId && terms.has(removed.sessionId)) {
+        await killSession(removed.sessionId);
+      }
+      if (activeChatId === chatId) {
+        activeChatId = chatConversations[0]?.id || null;
+      }
+      renderChat();
+    }
+
+    async function sendChatMessage() {
+      const inp = document.getElementById('chatInput');
+      const text = inp.value.trim();
+      const conv = chatConversations.find(c => c.id === activeChatId);
+      if (!text || !conv) return;
+      inp.value = '';
+      conv.messages.push({ role: 'user', text });
+      saveChats();
+      renderChat();
+
+      let sessId = conv.sessionId && terms.has(conv.sessionId) ? conv.sessionId : null;
+      if (!sessId) {
+        for (const [id, entry] of terms.entries()) {
+          if (entry.agentId === conv.agentId) { sessId = id; break; }
+        }
+      }
+      if (!sessId) {
+        const wd = document.getElementById('workdirInput').value.trim();
+        const rp = document.getElementById('repoInput').value.trim();
+        const res = await fetch('/api/sessions', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ agent_id: conv.agentId, repo: rp, workdir: wd })
+        });
+        if (!res.ok) { showToast(await res.text()); return; }
+        const created = await res.json();
+        sessId = created.id;
+        await loadSessions();
+        await new Promise(r => setTimeout(r, 2000));
+      }
+      conv.sessionId = sessId;
+      saveChats();
+
+      const startLine = getTerminalLineCount(sessId);
+      await fetch(`/api/sessions/${sessId}/input`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ data: text + '\r' })
+      });
+
+      const assistantMsg = { role: 'assistant', text: '...' };
+      conv.messages.push(assistantMsg);
+      renderChat();
+
+      let lastText = '';
+      let stableTicks = 0;
+      const timer = setInterval(() => {
+        const cur = extractCleanTerminalText(sessId, startLine);
+        if (cur && cur !== lastText) {
+          lastText = cur;
+          stableTicks = 0;
+          assistantMsg.text = cur;
+          renderChat();
+        } else if (cur) {
+          stableTicks++;
+          if (stableTicks >= 5) {
+            clearInterval(timer);
+            saveChats();
+          }
+        }
+      }, 600);
+      setTimeout(() => clearInterval(timer), 60000);
     }
 
     function showToast(msg) {
@@ -1376,7 +1572,18 @@
       meta.className = 'agent-meta';
       const binSpan = document.createElement('span');
       binSpan.className = 'bin';
-      binSpan.textContent = `@${a.id}`;
+      binSpan.style.cssText = 'display:inline-flex;align-items:center;gap:5px;';
+      if (a.installed && a.authenticated === false) {
+        const warn = document.createElement('img');
+        warn.src = '/assets/warning.svg';
+        warn.width = 14;
+        warn.height = 14;
+        warn.alt = '!';
+        warn.title = 'Não autenticado';
+        warn.style.cssText = 'filter: brightness(0) saturate(100%) invert(82%) sepia(43%) saturate(1000%) hue-rotate(358deg) brightness(102%) contrast(98%); flex-shrink: 0;';
+        binSpan.appendChild(warn);
+      }
+      binSpan.appendChild(document.createTextNode(`@${a.id}`));
       meta.appendChild(binSpan);
 
       const btn = document.createElement('button');
@@ -1962,7 +2169,8 @@
     function getTerminalLineCount(sessionId) {
       const entry = terms.get(sessionId);
       if (!entry || !entry.term || !entry.term.buffer || !entry.term.buffer.active) return 0;
-      return entry.term.buffer.active.length;
+      const buf = entry.term.buffer.active;
+      return buf.baseY + buf.cursorY;
     }
 
     function extractCleanTerminalText(sessionId, startLine) {

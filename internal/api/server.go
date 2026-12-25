@@ -508,21 +508,56 @@ func (s *Server) handleAdapters(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	type item struct {
-		ID        string `json:"id"`
-		Name      string `json:"name"`
-		Binary    string `json:"binary"`
-		Installed bool   `json:"installed"`
+		ID            string `json:"id"`
+		Name          string `json:"name"`
+		Binary        string `json:"binary"`
+		Installed     bool   `json:"installed"`
+		Authenticated bool   `json:"authenticated"`
 	}
 	var out []item
 	for _, res := range adapter.Detect(adapters) {
+		auth := false
+		if res.Installed {
+			auth = checkAgentAuth(res.Adapter.Agent.ID)
+		}
 		out = append(out, item{
-			ID:        res.Adapter.Agent.ID,
-			Name:      res.Adapter.Agent.Name,
-			Binary:    res.Adapter.Agent.Binary,
-			Installed: res.Installed,
+			ID:            res.Adapter.Agent.ID,
+			Name:          res.Adapter.Agent.Name,
+			Binary:        res.Adapter.Agent.Binary,
+			Installed:     res.Installed,
+			Authenticated: auth,
 		})
 	}
 	writeJSON(w, http.StatusOK, out)
+}
+
+func checkAgentAuth(agentID string) bool {
+	home, _ := os.UserHomeDir()
+	exists := func(parts ...string) bool {
+		_, err := os.Stat(filepath.Join(append([]string{home}, parts...)...))
+		return err == nil
+	}
+	switch agentID {
+	case "antigravity", "opencode", "hermes":
+		return true
+	case "claude-code":
+		return exists(".claude", ".credentials.json") || os.Getenv("ANTHROPIC_API_KEY") != ""
+	case "codex":
+		return exists(".codex", "auth.json") || os.Getenv("OPENAI_API_KEY") != ""
+	case "gemini-cli":
+		hasGCP := os.Getenv("GOOGLE_CLOUD_PROJECT") != "" || os.Getenv("GOOGLE_CLOUD_PROJECT_ID") != ""
+		return os.Getenv("GEMINI_API_KEY") != "" || (exists(".gemini", "oauth_creds.json") && hasGCP)
+	case "github-copilot":
+		return exists(".config", "gh", "hosts.yml")
+	case "grok-build":
+		return os.Getenv("XAI_API_KEY") != ""
+	case "kimi-code":
+		return os.Getenv("MOONSHOT_API_KEY") != ""
+	case "qwen-code":
+		return os.Getenv("DASHSCOPE_API_KEY") != ""
+	default:
+		return false
+	}
 }
 
 func (s *Server) loadAdapters() ([]*adapter.Adapter, error) {
