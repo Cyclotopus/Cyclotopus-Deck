@@ -2,6 +2,15 @@
 
 Todas as mudanças notáveis deste projeto serão documentadas neste arquivo, seguindo [Semantic Versioning](https://semver.org/).
 
+## [0.3.2] - 2026-12-25
+
+### Corrigido
+- **`web/index.html`:** adicionados atributos `data-i18n` faltantes nas opções de colunas (`col_1`, `col_2`) e no botão `Gravar Atalho` (`btn_record_key`) para tradução completa em todos os idiomas, além da tradução completa das telas **Home** (incluindo badges `Instalado`/`Não encontrado`), **Monitor Ativo** (incluindo barra do Maestro e botões de sessão), **Histórico de Voz** (incluindo `Copiar`/`Apagar`), **Configurações** (selo/botão do Parakeet e Danger Zone) e botão **Repositório / Pasta** nos 6 idiomas suportados.
+
+### Alterado
+- **`web/index.html`:** adicionados ícones SVG locais de `web/assets/` nos botões principais da barra superior (`gauge.svg` em Dashboard, `robot.svg` em Monitor Ativo, `user-sound.svg` em Histórico de Voz, `gear-six.svg` em Configurações e `folder-open.svg` em Repositório / Pasta).
+- **`web/index.html`:** movido o botão de deletar o modelo Parakeet Ultra para a **Danger Zone**, bloqueando o botão de download após baixado (`Baixado`) com indicação do modelo instalado, movido o selo `#voicePill` (`Parakeet: Não baixado` / `Parakeet Ultra v3: Baixado`) do cabeçalho para frente do botão **Baixar** nas Configurações, e adicionado modal de confirmação estilo GitHub (`#dangerConfirmModal`) exigindo digitação da frase de confirmação para deletar o modelo (`Parakeet-Ultra-Model`), limpar sessões (`clear all sessions`) e apagar histórico de voz (`delete all voice history`).
+
 ## [0.3.1] - 2026-12-25
 
 ### Segurança

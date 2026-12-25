@@ -462,18 +462,16 @@
     </div>
     <div class="header-center">
       <div class="nav-tabs">
-        <button class="nav-tab active" id="tab-home" data-i18n="tab_home" onclick="switchView('home')">Dashboard (Home)</button>
-        <button class="nav-tab" id="tab-monitor" onclick="switchView('monitor')"><span data-i18n="tab_monitor">Monitor Ativo</span> (<span
+        <button class="nav-tab active" id="tab-home" onclick="switchView('home')"><img src="/assets/gauge.svg" width="15" height="15" alt="" style="filter: invert(1); vertical-align: -2px; margin-right: 5px;" /><span data-i18n="tab_home">Dashboard (Home)</span></button>
+        <button class="nav-tab" id="tab-monitor" onclick="switchView('monitor')"><img src="/assets/robot.svg" width="15" height="15" alt="" style="filter: invert(1); vertical-align: -2px; margin-right: 5px;" /><span data-i18n="tab_monitor">Monitor Ativo</span> (<span
             id="activeCount">0</span>)</button>
-        <button class="nav-tab" id="tab-voice" data-i18n="tab_voice" onclick="switchView('voice')">Histórico de Voz</button>
-        <button class="nav-tab" id="tab-settings" data-i18n="tab_settings" onclick="switchView('settings')">Configurações</button>
+        <button class="nav-tab" id="tab-voice" onclick="switchView('voice')"><img src="/assets/user-sound.svg" width="15" height="15" alt="" style="filter: invert(1); vertical-align: -2px; margin-right: 5px;" /><span data-i18n="tab_voice">Histórico de Voz</span></button>
+        <button class="nav-tab" id="tab-settings" onclick="switchView('settings')"><img src="/assets/gear-six.svg" width="15" height="15" alt="" style="filter: invert(1); vertical-align: -2px; margin-right: 5px;" /><span data-i18n="tab_settings">Configurações</span></button>
       </div>
       <span id="pendingPill" class="pill warn" style="display:none;">0 aprovações</span>
-      <span id="voicePill" class="pill">Voz: ...</span>
     </div>
     <div class="controls">
-      <button id="repoBtn" onclick="openRepoModal()" title="Selecionar pasta local ou clonar repositório GitHub">📁
-        Repositório / Pasta</button>
+      <button id="repoBtn" onclick="openRepoModal()" title="Selecionar pasta local ou clonar repositório GitHub"><img src="/assets/folder-open.svg" width="15" height="15" alt="" style="filter: invert(1); vertical-align: -2px; margin-right: 5px;" /><span data-i18n="btn_repo">Repositório / Pasta</span></button>
       <button id="scanBtn" onclick="scanWithFeedback()">Scan</button>
     </div>
   </header>
@@ -482,13 +480,13 @@
 
   <!-- HOME / DASHBOARD -->
   <section id="view-home">
-    <h2 style="margin-bottom:10px;">Histórico / Retomar Sessão</h2>
+    <h2 style="margin-bottom:10px;" data-i18n="home_history">Histórico / Retomar Sessão</h2>
     <div id="history" class="history-list"></div>
 
     <div
       style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:12px;flex-wrap:wrap;">
-      <h2 style="margin:0;">Agentes Instalados (PATH)</h2>
-      <input id="agentSearch" placeholder="Filtrar agente..." oninput="renderCatalog()" style="width:220px;" />
+      <h2 style="margin:0;" data-i18n="home_installed">Agentes Instalados (PATH)</h2>
+      <input id="agentSearch" data-i18n-placeholder="home_filter" placeholder="Filtrar agente..." oninput="renderCatalog()" style="width:220px;" />
     </div>
     <div id="catalogInstalled" class="catalog-grid"></div>
 
@@ -502,46 +500,45 @@
   <section id="view-monitor" style="display:none;">
     <div
       style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px;">
-      <button onclick="switchView('home')">← Voltar para Home</button>
+      <button onclick="switchView('home')" data-i18n="mon_back">← Voltar para Home</button>
       <div id="maestroBox" class="maestro-box" onmousedown="focusMaestro()">
         <select id="maestroTarget" style="max-width:170px;">
           <option value="@all">@all</option>
         </select>
         <input id="maestroInput" style="flex:1;border:none;background:transparent;"
-          placeholder="Maestro: digite a ordem (Enter para enviar)" onkeydown="if(event.key==='Enter') sendMaestro()" />
+          data-i18n-placeholder="maestro_ph" placeholder="Maestro: digite a ordem (Enter para enviar)" onkeydown="if(event.key==='Enter') sendMaestro()" />
         <button id="maestroVoiceBtn" onclick="toggleVoice('__maestro__')" title="Ditar no Maestro"
           style="display:flex;align-items:center;padding:6px 8px;">
           <img src="/assets/microphone.svg" width="16" height="16" alt="Ditar" style="filter: invert(1);" />
         </button>
-        <button class="primary" onclick="sendMaestro()">Enviar</button>
+        <button class="primary" onclick="sendMaestro()" data-i18n="btn_send">Enviar</button>
       </div>
       <div style="display:flex;gap:8px;align-items:center;">
         <select id="colsSelect" onchange="setColumns(this.value)">
-          <option value="auto">Colunas: Auto</option>
-          <option value="1">1 Coluna</option>
-          <option value="2">2 Colunas</option>
+          <option value="auto" data-i18n="cols_auto">Colunas: Auto</option>
+          <option value="1" data-i18n="col_1">1 Coluna</option>
+          <option value="2" data-i18n="col_2">2 Colunas</option>
         </select>
       </div>
     </div>
     <div id="grid" class="grid"></div>
-    <div id="empty" class="empty" style="display:none;">Nenhuma sessão ativa. Volte para a Home e clique em "Iniciar
-      Agente".</div>
+    <div id="empty" class="empty" style="display:none;" data-i18n="mon_empty">Nenhuma sessão ativa. Volte para a Home e clique em "Iniciar Agente".</div>
   </section>
 
   <!-- HISTÓRICO DE VOZ / PEDIDOS -->
   <section id="view-voice" style="display:none;">
     <div
       style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px;">
-      <h2 style="margin:0;">Histórico de Voz e Pedidos</h2>
+      <h2 style="margin:0;" data-i18n="voice_title">Histórico de Voz e Pedidos</h2>
       <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
         <select id="voiceViewMode" onchange="loadVoiceHistory()">
-          <option value="prompts">Somente Pedidos</option>
-          <option value="all">Pedidos + Respostas</option>
+          <option value="prompts" data-i18n="voice_prompts">Somente Pedidos</option>
+          <option value="all" data-i18n="voice_all">Pedidos + Respostas</option>
         </select>
-        <button onclick="exportVoiceHistory('md')">Exportar .MD</button>
-        <button onclick="exportVoiceHistory('txt')">Exportar .TXT</button>
-        <button onclick="exportVoiceHistory('json')">Exportar .JSON</button>
-        <button class="danger" onclick="deleteSelectedVoice()">Apagar Selecionados</button>
+        <button onclick="exportVoiceHistory('md')" data-i18n="exp_md">Exportar .MD</button>
+        <button onclick="exportVoiceHistory('txt')" data-i18n="exp_txt">Exportar .TXT</button>
+        <button onclick="exportVoiceHistory('json')" data-i18n="exp_json">Exportar .JSON</button>
+        <button class="danger" onclick="deleteSelectedVoice()" data-i18n="voice_del_sel">Apagar Selecionados</button>
       </div>
     </div>
     <div id="voiceHistoryList" class="history-list"></div>
@@ -566,8 +563,8 @@
         <span data-i18n="cfg_cols">Colunas padrão no Monitor</span>
         <select id="cfgCols" onchange="saveSettings()">
           <option value="auto">Auto</option>
-          <option value="1">1 Coluna</option>
-          <option value="2">2 Colunas</option>
+          <option value="1" data-i18n="col_1">1 Coluna</option>
+          <option value="2" data-i18n="col_2">2 Colunas</option>
         </select>
       </div>
       <div class="setting-row">
@@ -588,10 +585,8 @@
       <div class="setting-row">
         <span data-i18n="cfg_parakeet">Modelo Parakeet Ultra (~706 MB)</span>
         <div style="display:flex;gap:8px;align-items:center;">
-          <span id="parakeetStatus" style="font-size:12px;color:#9ca3af;">Verificando...</span>
+          <span id="voicePill" class="pill">Parakeet: ...</span>
           <button id="downloadParakeetBtn" class="primary" onclick="downloadParakeet()">Baixar</button>
-          <button id="removeParakeetBtn" class="danger" style="display:none;"
-            onclick="removeParakeet()">Desinstalar</button>
         </div>
       </div>
       <div class="setting-row">
@@ -606,7 +601,7 @@
         <span data-i18n="cfg_voice_key">Atalho do ditado por voz</span>
         <div style="display:flex;gap:8px;align-items:center;">
           <span id="voiceKeyDisplay" class="pill">Alt + Space</span>
-          <button id="recordKeyBtn" onclick="startRecordVoiceKey()">Gravar Atalho</button>
+          <button id="recordKeyBtn" data-i18n="btn_record_key" onclick="startRecordVoiceKey()">Gravar Atalho</button>
         </div>
       </div>
       <div class="setting-row">
@@ -627,14 +622,35 @@
       <h2 style="margin:0;color:#f87171;" data-i18n="dz_title">Danger Zone</h2>
       <div class="setting-row">
         <span data-i18n="dz_clear_sess">Limpar todo o histórico de sessões</span>
-        <button class="danger" onclick="clearHistory()" data-i18n="dz_btn_sess">Limpar Histórico</button>
+        <button class="danger" onclick="confirmDangerAction('sessions')" data-i18n="dz_btn_sess">Limpar Histórico</button>
       </div>
       <div class="setting-row">
         <span data-i18n="dz_clear_voice">Apagar todo o histórico de voz e pedidos</span>
-        <button class="danger" onclick="clearAllVoice()" data-i18n="dz_btn_voice">Apagar Histórico de Voz</button>
+        <button class="danger" onclick="confirmDangerAction('voice')" data-i18n="dz_btn_voice">Apagar Histórico de Voz</button>
+      </div>
+      <div class="setting-row" id="dzParakeetRow">
+        <span data-i18n="dz_del_parakeet">Deletar modelo Parakeet Ultra (~706 MB)</span>
+        <button id="removeParakeetBtn" class="danger" onclick="confirmDangerAction('parakeet')" data-i18n="dz_btn_parakeet" disabled>Deletar Modelo</button>
       </div>
     </div>
   </section>
+
+  <div id="dangerConfirmModal" class="modal-backdrop" onclick="if(event.target===this) closeDangerConfirmModal()">
+    <div class="modal-card" style="width:460px;max-width:92vw;border-color:#6e2b2f;">
+      <h3 id="dangerConfirmTitle" style="margin:0;color:#f87171;">Confirmar exclusão</h3>
+      <p id="dangerConfirmDesc" style="margin:0;font-size:13px;color:#d1d5db;line-height:1.45;"></p>
+      <div style="font-size:12px;color:#9ca3af;">
+        Digite <code id="dangerConfirmPhrase" style="background:#111827;color:#fca5a5;padding:2px 6px;border-radius:4px;border:1px solid #374151;user-select:all;"></code> para confirmar:
+      </div>
+      <input type="text" id="dangerConfirmInput" autocomplete="off" spellcheck="false"
+        oninput="checkDangerConfirmInput()"
+        style="width:100%;box-sizing:border-box;padding:8px 10px;background:#111827;color:#f3f4f6;border:1px solid #374151;border-radius:6px;font-size:13px;" />
+      <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:4px;">
+        <button onclick="closeDangerConfirmModal()">Cancelar</button>
+        <button id="dangerConfirmBtn" class="danger" disabled onclick="executeDangerAction()">Confirmar e Deletar</button>
+      </div>
+    </div>
+  </div>
 
   <div id="repoModal" class="modal-backdrop" onclick="if(event.target===this) closeRepoModal()">
     <div class="modal-box" style="width:480px;">
@@ -824,7 +840,6 @@
     }
 
     async function refreshParakeetStatus() {
-      const el = document.getElementById('parakeetStatus');
       const pill = document.getElementById('voicePill');
       const btn = document.getElementById('downloadParakeetBtn');
       const rmBtn = document.getElementById('removeParakeetBtn');
@@ -837,39 +852,41 @@
         if (!res.ok) throw new Error('status');
         const st = await res.json();
         if (st.downloaded) {
-          el.textContent = 'Pronto (Offline)';
-          el.style.color = '#4ade80';
-          pill.textContent = 'Parakeet: Pronto';
+          pill.textContent = t('pk_downloaded');
           pill.className = 'pill ok';
-          btn.style.display = 'none';
-          rmBtn.style.display = 'inline-block';
+          btn.style.display = 'inline-block';
+          btn.disabled = true;
+          btn.textContent = t('btn_downloaded');
+          btn.style.opacity = '0.5';
+          btn.style.cursor = 'not-allowed';
+          rmBtn.disabled = false;
           fill.style.width = '100%';
-          pct.textContent = '100% — Concluído!';
+          pct.textContent = '100%';
           closeBtn.style.display = 'inline-block';
         } else if (st.downloading) {
-          el.textContent = `Baixando ${st.progress}%...`;
-          el.style.color = '#facc15';
           pill.textContent = `Parakeet: ${st.progress}%`;
           pill.className = 'pill warn';
           btn.disabled = true;
+          btn.textContent = t('btn_downloading');
+          rmBtn.disabled = true;
           modal.style.display = 'flex';
           fill.style.width = `${st.progress}%`;
           pct.textContent = `${st.progress}%`;
           closeBtn.style.display = 'none';
           setTimeout(refreshParakeetStatus, 800);
         } else {
-          el.textContent = st.error ? `Erro: ${st.error}` : 'Não baixado';
-          el.style.color = st.error ? '#f87171' : '#9ca3af';
-          pill.textContent = 'Parakeet: Não baixado';
-          pill.className = 'pill';
+          pill.textContent = st.error ? t('pk_error') : t('pk_not_downloaded');
+          pill.className = st.error ? 'pill warn' : 'pill';
           btn.style.display = 'inline-block';
           btn.disabled = false;
-          rmBtn.style.display = 'none';
+          btn.textContent = t('btn_download');
+          btn.style.opacity = '1';
+          btn.style.cursor = 'pointer';
+          rmBtn.disabled = true;
           if (st.error) closeBtn.style.display = 'inline-block';
         }
       } catch (_) {
-        el.textContent = 'Indisponível (reinicie agentd)';
-        pill.textContent = 'Parakeet: Offline';
+        pill.textContent = t('pk_offline');
       }
     }
 
@@ -884,6 +901,60 @@
       await fetch('/api/voice/model', { method: 'DELETE' });
       refreshParakeetStatus();
       showToast('Modelo Parakeet Ultra removido.');
+    }
+
+    let pendingDangerAction = null;
+    const DANGER_CONFIGS = {
+      parakeet: {
+        title: 'Deletar Modelo Parakeet Ultra',
+        desc: 'Esta ação apagará permanentemente os arquivos do modelo Parakeet Ultra (~706 MB) do seu disco. Não será possível restaurar sem baixar novamente.',
+        phrase: 'Parakeet-Ultra-Model'
+      },
+      sessions: {
+        title: 'Limpar Histórico de Sessões',
+        desc: 'Esta ação apagará permanentemente todo o histórico de sessões registradas. Os dados não poderão ser recuperados.',
+        phrase: 'clear all sessions'
+      },
+      voice: {
+        title: 'Apagar Histórico de Voz',
+        desc: 'Esta ação apagará permanentemente todo o histórico de ditados por voz e respostas salvas. Os dados não poderão ser recuperados.',
+        phrase: 'delete all voice history'
+      }
+    };
+
+    function confirmDangerAction(action) {
+      const cfg = DANGER_CONFIGS[action];
+      if (!cfg) return;
+      pendingDangerAction = action;
+      document.getElementById('dangerConfirmTitle').textContent = cfg.title;
+      document.getElementById('dangerConfirmDesc').textContent = cfg.desc;
+      document.getElementById('dangerConfirmPhrase').textContent = cfg.phrase;
+      const input = document.getElementById('dangerConfirmInput');
+      input.value = '';
+      input.placeholder = cfg.phrase;
+      document.getElementById('dangerConfirmBtn').disabled = true;
+      document.getElementById('dangerConfirmModal').style.display = 'flex';
+      setTimeout(() => input.focus(), 50);
+    }
+
+    function checkDangerConfirmInput() {
+      const cfg = DANGER_CONFIGS[pendingDangerAction];
+      if (!cfg) return;
+      const val = document.getElementById('dangerConfirmInput').value.trim();
+      document.getElementById('dangerConfirmBtn').disabled = (val !== cfg.phrase);
+    }
+
+    function closeDangerConfirmModal() {
+      document.getElementById('dangerConfirmModal').style.display = 'none';
+      pendingDangerAction = null;
+    }
+
+    async function executeDangerAction() {
+      const action = pendingDangerAction;
+      closeDangerConfirmModal();
+      if (action === 'parakeet') await removeParakeet();
+      else if (action === 'sessions') await clearHistory();
+      else if (action === 'voice') await clearAllVoice();
     }
 
     async function scanWithFeedback() {
@@ -917,7 +988,7 @@
       title.textContent = a.name;
       const badge = document.createElement('span');
       badge.className = `badge ${a.installed ? 'installed' : 'missing'}`;
-      badge.textContent = a.installed ? 'Instalado' : 'Não encontrado';
+      badge.textContent = a.installed ? t('badge_installed') : t('badge_not_found');
       top.append(title, badge);
 
       const meta = document.createElement('div');
@@ -930,11 +1001,11 @@
       const btn = document.createElement('button');
       if (a.installed) {
         btn.className = 'primary';
-        btn.textContent = 'Iniciar Agente';
+        btn.textContent = t('btn_start_agent');
         btn.addEventListener('click', () => startAgent(a.id));
       } else {
         btn.disabled = true;
-        btn.textContent = 'Indisponível no PATH';
+        btn.textContent = t('btn_unavail_path');
       }
 
       card.append(top, meta, btn);
@@ -956,7 +1027,7 @@
           if (a.installed) instGrid.appendChild(card);
           else { missCount++; missGrid.appendChild(card); }
         });
-      document.getElementById('missingSummary').textContent = `Não encontrados no PATH (${missCount})`;
+      document.getElementById('missingSummary').textContent = `${t('home_missing')} (${missCount})`;
     }
 
     async function loadHistory() {
@@ -991,7 +1062,7 @@
 
         const btn = document.createElement('button');
         btn.className = 'primary';
-        btn.textContent = 'Retomar';
+        btn.textContent = t('btn_resume');
         btn.addEventListener('click', () => startAgent(h.agent_id, h.repo, h.workdir));
 
         const menuBtn = document.createElement('button');
@@ -1003,7 +1074,7 @@
         menu.style.cssText = 'display:none;position:absolute;right:0;top:100%;margin-top:4px;background:#181c23;border:1px solid #2e3440;border-radius:6px;padding:4px;z-index:50;';
         const delBtn = document.createElement('button');
         delBtn.className = 'danger';
-        delBtn.textContent = 'Apagar';
+        delBtn.textContent = t('btn_delete');
         delBtn.addEventListener('click', async () => {
           await fetch(`/api/history?agent_id=${encodeURIComponent(h.agent_id)}&repo=${encodeURIComponent(h.repo)}&workdir=${encodeURIComponent(h.workdir)}`, { method: 'DELETE' });
           loadHistory();
@@ -1144,7 +1215,7 @@
           badge.id = `badge-${s.id}`;
           const killBtn = document.createElement('button');
           killBtn.className = 'danger';
-          killBtn.textContent = 'Encerrar';
+          killBtn.textContent = t('btn_kill');
           killBtn.addEventListener('click', () => killSession(s.id));
           right.append(badge, killBtn);
           header.append(left, voiceBtn, right);
@@ -1491,11 +1562,11 @@
         const actions = document.createElement('div');
         actions.style.cssText = 'display:flex;gap:6px;';
         const copyBtn = document.createElement('button');
-        copyBtn.textContent = 'Copiar';
+        copyBtn.textContent = t('btn_copy');
         copyBtn.addEventListener('click', () => { navigator.clipboard.writeText(v.text); showToast('Copiado!'); });
         const delBtn = document.createElement('button');
         delBtn.className = 'danger';
-        delBtn.textContent = 'Apagar';
+        delBtn.textContent = t('btn_delete');
         delBtn.addEventListener('click', () => deleteVoiceItem(v.id));
         actions.append(copyBtn, delBtn);
 
@@ -1603,62 +1674,128 @@
       pt: {
         tab_home: 'Dashboard (Home)', tab_monitor: 'Monitor Ativo', tab_voice: 'Histórico de Voz', tab_settings: 'Configurações',
         ui_lang: 'Idioma da interface (i18n)', cfg_title: 'Configurações', cfg_cols: 'Colunas padrão no Monitor',
-        cfg_font: 'Tamanho da fonte do terminal', cfg_voice_engine: 'Motor de voz', cfg_parakeet: 'Modelo Parakeet Ultra (~706 MB)',
+        cfg_font: 'Tamanho da fonte do terminal', col_1: '1 Coluna', col_2: '2 Colunas', cfg_voice_engine: 'Motor de voz', cfg_parakeet: 'Modelo Parakeet Ultra (~706 MB)',
         btn_download: 'Baixar', btn_uninstall: 'Desinstalar', cfg_voice_lang: 'Idioma do ditado por voz',
         cfg_voice_key: 'Atalho do ditado por voz', btn_record_key: 'Gravar Atalho', cfg_save_voice: 'Salvar Histórico de Voz',
         cfg_save_resp: 'Salvar Resposta do Agente', cfg_assets: 'Assets locais (100% offline-first)',
         dz_title: 'Danger Zone', dz_clear_sess: 'Limpar todo o histórico de sessões', dz_btn_sess: 'Limpar Histórico',
-        dz_clear_voice: 'Apagar todo o histórico de voz', dz_btn_voice: 'Apagar Histórico de Voz'
+        dz_clear_voice: 'Apagar todo o histórico de voz', dz_btn_voice: 'Apagar Histórico de Voz',
+        btn_repo: 'Repositório / Pasta', home_history: 'Histórico / Retomar Sessão', home_installed: 'Agentes Instalados (PATH)',
+        home_filter: 'Filtrar agente...', home_missing: 'Não encontrados no PATH',
+        mon_back: '← Voltar para Home', maestro_ph: 'Maestro: digite a ordem (Enter para enviar)', btn_send: 'Enviar',
+        cols_auto: 'Colunas: Auto', mon_empty: 'Nenhuma sessão ativa. Volte para a Home e clique em "Iniciar Agente".',
+        voice_title: 'Histórico de Voz e Pedidos', voice_prompts: 'Somente Pedidos', voice_all: 'Pedidos + Respostas',
+        exp_md: 'Exportar .MD', exp_txt: 'Exportar .TXT', exp_json: 'Exportar .JSON', voice_del_sel: 'Apagar Selecionados',
+        btn_start_agent: 'Iniciar Agente', btn_unavail_path: 'Indisponível no PATH', btn_resume: 'Retomar', btn_kill: 'Encerrar',
+        dz_del_parakeet: 'Deletar modelo Parakeet Ultra (~706 MB)', dz_btn_parakeet: 'Deletar Modelo',
+        pk_not_downloaded: 'Parakeet: Não baixado', pk_downloaded: 'Parakeet Ultra v3: Baixado', pk_error: 'Parakeet: Erro', pk_offline: 'Parakeet: Offline',
+        btn_download: 'Baixar', btn_downloaded: 'Baixado', btn_downloading: 'Baixando...',
+        badge_installed: 'Instalado', badge_not_found: 'Não encontrado', btn_copy: 'Copiar', btn_delete: 'Apagar'
       },
       en: {
         tab_home: 'Dashboard (Home)', tab_monitor: 'Active Monitor', tab_voice: 'Voice History', tab_settings: 'Settings',
         ui_lang: 'Interface Language (i18n)', cfg_title: 'Settings', cfg_cols: 'Default Monitor Columns',
-        cfg_font: 'Terminal Font Size', cfg_voice_engine: 'Voice Engine', cfg_parakeet: 'Parakeet Ultra Model (~706 MB)',
+        cfg_font: 'Terminal Font Size', col_1: '1 Column', col_2: '2 Columns', cfg_voice_engine: 'Voice Engine', cfg_parakeet: 'Parakeet Ultra Model (~706 MB)',
         btn_download: 'Download', btn_uninstall: 'Uninstall', cfg_voice_lang: 'Voice Dictation Language',
         cfg_voice_key: 'Voice Dictation Shortcut', btn_record_key: 'Record Shortcut', cfg_save_voice: 'Save Voice History',
         cfg_save_resp: 'Save Agent Response', cfg_assets: 'Local Assets (100% offline-first)',
         dz_title: 'Danger Zone', dz_clear_sess: 'Clear all session history', dz_btn_sess: 'Clear History',
-        dz_clear_voice: 'Delete all voice history', dz_btn_voice: 'Delete Voice History'
+        dz_clear_voice: 'Delete all voice history', dz_btn_voice: 'Delete Voice History',
+        btn_repo: 'Repository / Folder', home_history: 'History / Resume Session', home_installed: 'Installed Agents (PATH)',
+        home_filter: 'Filter agent...', home_missing: 'Not found in PATH',
+        mon_back: '← Back to Home', maestro_ph: 'Maestro: type command (Enter to send)', btn_send: 'Send',
+        cols_auto: 'Columns: Auto', mon_empty: 'No active session. Go back Home and click "Start Agent".',
+        voice_title: 'Voice & Prompt History', voice_prompts: 'Prompts Only', voice_all: 'Prompts + Responses',
+        exp_md: 'Export .MD', exp_txt: 'Export .TXT', exp_json: 'Export .JSON', voice_del_sel: 'Delete Selected',
+        btn_start_agent: 'Start Agent', btn_unavail_path: 'Unavailable in PATH', btn_resume: 'Resume', btn_kill: 'Stop',
+        dz_del_parakeet: 'Delete Parakeet Ultra Model (~706 MB)', dz_btn_parakeet: 'Delete Model',
+        pk_not_downloaded: 'Parakeet: Not downloaded', pk_downloaded: 'Parakeet Ultra v3: Downloaded', pk_error: 'Parakeet: Error', pk_offline: 'Parakeet: Offline',
+        btn_download: 'Download', btn_downloaded: 'Downloaded', btn_downloading: 'Downloading...',
+        badge_installed: 'Installed', badge_not_found: 'Not found', btn_copy: 'Copy', btn_delete: 'Delete'
       },
       es: {
         tab_home: 'Panel (Inicio)', tab_monitor: 'Monitor Activo', tab_voice: 'Historial de Voz', tab_settings: 'Configuración',
         ui_lang: 'Idioma de la interfaz (i18n)', cfg_title: 'Configuración', cfg_cols: 'Columnas predeterminadas',
-        cfg_font: 'Tamaño de fuente', cfg_voice_engine: 'Motor de voz', cfg_parakeet: 'Modelo Parakeet Ultra (~706 MB)',
+        cfg_font: 'Tamaño de fuente', col_1: '1 Columna', col_2: '2 Columnas', cfg_voice_engine: 'Motor de voz', cfg_parakeet: 'Modelo Parakeet Ultra (~706 MB)',
         btn_download: 'Descargar', btn_uninstall: 'Desinstalar', cfg_voice_lang: 'Idioma de dictado',
         cfg_voice_key: 'Atajo de dictado', btn_record_key: 'Grabar Atajo', cfg_save_voice: 'Guardar Historial de Voz',
         cfg_save_resp: 'Guardar Respuesta del Agente', cfg_assets: 'Assets locales (100% offline-first)',
         dz_title: 'Zona de Peligro', dz_clear_sess: 'Borrar historial de sesiones', dz_btn_sess: 'Borrar Historial',
-        dz_clear_voice: 'Borrar historial de voz', dz_btn_voice: 'Borrar Historial de Voz'
+        dz_clear_voice: 'Borrar historial de voz', dz_btn_voice: 'Borrar Historial de Voz',
+        btn_repo: 'Repositorio / Carpeta', home_history: 'Historial / Reanudar Sesión', home_installed: 'Agentes Instalados (PATH)',
+        home_filter: 'Filtrar agente...', home_missing: 'No encontrados en PATH',
+        mon_back: '← Volver al Inicio', maestro_ph: 'Maestro: escribe la orden (Enter para enviar)', btn_send: 'Enviar',
+        cols_auto: 'Columnas: Auto', mon_empty: 'Ninguna sesión activa. Vuelve al Inicio y haz clic en "Iniciar Agente".',
+        voice_title: 'Historial de Voz y Pedidos', voice_prompts: 'Solo Pedidos', voice_all: 'Pedidos + Respuestas',
+        exp_md: 'Exportar .MD', exp_txt: 'Exportar .TXT', exp_json: 'Exportar .JSON', voice_del_sel: 'Borrar Seleccionados',
+        btn_start_agent: 'Iniciar Agente', btn_unavail_path: 'No disponible en PATH', btn_resume: 'Reanudar', btn_kill: 'Finalizar',
+        dz_del_parakeet: 'Eliminar modelo Parakeet Ultra (~706 MB)', dz_btn_parakeet: 'Eliminar Modelo',
+        pk_not_downloaded: 'Parakeet: No descargado', pk_downloaded: 'Parakeet Ultra v3: Descargado', pk_error: 'Parakeet: Error', pk_offline: 'Parakeet: Offline',
+        btn_download: 'Descargar', btn_downloaded: 'Descargado', btn_downloading: 'Descargando...',
+        badge_installed: 'Instalado', badge_not_found: 'No encontrado', btn_copy: 'Copiar', btn_delete: 'Eliminar'
       },
       fr: {
         tab_home: 'Tableau de bord', tab_monitor: 'Moniteur Actif', tab_voice: 'Historique Vocal', tab_settings: 'Paramètres',
         ui_lang: 'Langue de l’interface (i18n)', cfg_title: 'Paramètres', cfg_cols: 'Colonnes par défaut',
-        cfg_font: 'Taille de police', cfg_voice_engine: 'Moteur vocal', cfg_parakeet: 'Modèle Parakeet Ultra (~706 Mo)',
+        cfg_font: 'Taille de police', col_1: '1 Colonne', col_2: '2 Colonnes', cfg_voice_engine: 'Moteur vocal', cfg_parakeet: 'Modèle Parakeet Ultra (~706 Mo)',
         btn_download: 'Télécharger', btn_uninstall: 'Désinstaller', cfg_voice_lang: 'Langue de dictée',
         cfg_voice_key: 'Raccourci de dictée', btn_record_key: 'Enregistrer', cfg_save_voice: 'Enregistrer l’historique vocal',
         cfg_save_resp: 'Enregistrer la réponse', cfg_assets: 'Assets locaux (100% hors ligne)',
         dz_title: 'Zone de Danger', dz_clear_sess: 'Effacer l’historique des sessions', dz_btn_sess: 'Effacer',
-        dz_clear_voice: 'Effacer l’historique vocal', dz_btn_voice: 'Effacer l’historique'
+        dz_clear_voice: 'Effacer l’historique vocal', dz_btn_voice: 'Effacer l’historique',
+        btn_repo: 'Dépôt / Dossier', home_history: 'Historique / Reprendre Session', home_installed: 'Agents Installés (PATH)',
+        home_filter: 'Filtrer un agent...', home_missing: 'Introuvables dans le PATH',
+        mon_back: '← Retour à l’accueil', maestro_ph: 'Maestro : tapez votre ordre (Entrée pour envoyer)', btn_send: 'Envoyer',
+        cols_auto: 'Colonnes : Auto', mon_empty: 'Aucune session active. Retournez à l’accueil et cliquez sur "Démarrer l’agent".',
+        voice_title: 'Historique Vocal et Requêtes', voice_prompts: 'Requêtes uniquement', voice_all: 'Requêtes + Réponses',
+        exp_md: 'Exporter .MD', exp_txt: 'Exporter .TXT', exp_json: 'Exporter .JSON', voice_del_sel: 'Supprimer la sélection',
+        btn_start_agent: 'Démarrer l’agent', btn_unavail_path: 'Indisponible dans le PATH', btn_resume: 'Reprendre', btn_kill: 'Arrêter',
+        dz_del_parakeet: 'Supprimer le modèle Parakeet Ultra (~706 Mo)', dz_btn_parakeet: 'Supprimer',
+        pk_not_downloaded: 'Parakeet : Non téléchargé', pk_downloaded: 'Parakeet Ultra v3 : Téléchargé', pk_error: 'Parakeet : Erreur', pk_offline: 'Parakeet : Hors ligne',
+        btn_download: 'Télécharger', btn_downloaded: 'Téléchargé', btn_downloading: 'Téléchargement...',
+        badge_installed: 'Installé', badge_not_found: 'Introuvable', btn_copy: 'Copier', btn_delete: 'Supprimer'
       },
       de: {
         tab_home: 'Dashboard (Start)', tab_monitor: 'Aktiver Monitor', tab_voice: 'Sprachverlauf', tab_settings: 'Einstellungen',
         ui_lang: 'Oberflächensprache (i18n)', cfg_title: 'Einstellungen', cfg_cols: 'Standardspalten',
-        cfg_font: 'Schriftgröße', cfg_voice_engine: 'Sprach-Engine', cfg_parakeet: 'Parakeet Ultra Modell (~706 MB)',
+        cfg_font: 'Schriftgröße', col_1: '1 Spalte', col_2: '2 Spalten', cfg_voice_engine: 'Sprach-Engine', cfg_parakeet: 'Parakeet Ultra Modell (~706 MB)',
         btn_download: 'Herunterladen', btn_uninstall: 'Deinstallieren', cfg_voice_lang: 'Diktiersprache',
         cfg_voice_key: 'Diktier-Tastenkürzel', btn_record_key: 'Kürzel aufnehmen', cfg_save_voice: 'Sprachverlauf speichern',
         cfg_save_resp: 'Agentenantwort speichern', cfg_assets: 'Lokale Assets (100% offline)',
         dz_title: 'Gefahrenzone', dz_clear_sess: 'Sitzungsverlauf löschen', dz_btn_sess: 'Verlauf löschen',
-        dz_clear_voice: 'Sprachverlauf löschen', dz_btn_voice: 'Sprachverlauf löschen'
+        dz_clear_voice: 'Sprachverlauf löschen', dz_btn_voice: 'Sprachverlauf löschen',
+        btn_repo: 'Repository / Ordner', home_history: 'Verlauf / Sitzung fortsetzen', home_installed: 'Installierte Agenten (PATH)',
+        home_filter: 'Agent filtern...', home_missing: 'Nicht im PATH gefunden',
+        mon_back: '← Zurück zur Startseite', maestro_ph: 'Maestro: Befehl eingeben (Enter zum Senden)', btn_send: 'Senden',
+        cols_auto: 'Spalten: Auto', mon_empty: 'Keine aktive Sitzung. Gehen Sie zurück und klicken Sie auf "Agent starten".',
+        voice_title: 'Sprach- & Befehlsverlauf', voice_prompts: 'Nur Befehle', voice_all: 'Befehle + Antworten',
+        exp_md: '.MD exportieren', exp_txt: '.TXT exportieren', exp_json: '.JSON exportieren', voice_del_sel: 'Auswahl löschen',
+        btn_start_agent: 'Agent starten', btn_unavail_path: 'Nicht im PATH verfügbar', btn_resume: 'Fortsetzen', btn_kill: 'Beenden',
+        dz_del_parakeet: 'Parakeet Ultra Modell löschen (~706 MB)', dz_btn_parakeet: 'Modell löschen',
+        pk_not_downloaded: 'Parakeet: Nicht heruntergeladen', pk_downloaded: 'Parakeet Ultra v3: Heruntergeladen', pk_error: 'Parakeet: Fehler', pk_offline: 'Parakeet: Offline',
+        btn_download: 'Herunterladen', btn_downloaded: 'Heruntergeladen', btn_downloading: 'Lädt...',
+        badge_installed: 'Installiert', badge_not_found: 'Nicht gefunden', btn_copy: 'Kopieren', btn_delete: 'Löschen'
       },
       it: {
         tab_home: 'Dashboard (Home)', tab_monitor: 'Monitor Attivo', tab_voice: 'Cronologia Voce', tab_settings: 'Impostazioni',
         ui_lang: 'Lingua interfaccia (i18n)', cfg_title: 'Impostazioni', cfg_cols: 'Colonne predefinite',
-        cfg_font: 'Dimensione font', cfg_voice_engine: 'Motore vocale', cfg_parakeet: 'Modello Parakeet Ultra (~706 MB)',
+        cfg_font: 'Dimensione font', col_1: '1 Colonna', col_2: '2 Colonne', cfg_voice_engine: 'Motore vocale', cfg_parakeet: 'Modello Parakeet Ultra (~706 MB)',
         btn_download: 'Scarica', btn_uninstall: 'Disinstalla', cfg_voice_lang: 'Lingua dettatura',
         cfg_voice_key: 'Scorciatoia dettatura', btn_record_key: 'Registra', cfg_save_voice: 'Salva cronologia voce',
         cfg_save_resp: 'Salva risposta agente', cfg_assets: 'Asset locali (100% offline)',
         dz_title: 'Zona Pericolosa', dz_clear_sess: 'Cancella cronologia sessioni', dz_btn_sess: 'Cancella Cronologia',
-        dz_clear_voice: 'Cancella cronologia voce', dz_btn_voice: 'Cancella Cronologia Voce'
+        dz_clear_voice: 'Cancella cronologia voce', dz_btn_voice: 'Cancella Cronologia Voce',
+        btn_repo: 'Repository / Cartella', home_history: 'Cronologia / Riprendi Sessione', home_installed: 'Agenti Installati (PATH)',
+        home_filter: 'Filtra agente...', home_missing: 'Non trovati nel PATH',
+        mon_back: '← Torna alla Home', maestro_ph: 'Maestro: scrivi il comando (Invio per inviare)', btn_send: 'Invia',
+        cols_auto: 'Colonne: Auto', mon_empty: 'Nessuna sessione attiva. Torna alla Home e clicca su "Avvia Agente".',
+        voice_title: 'Cronologia Voce e Richieste', voice_prompts: 'Solo Richieste', voice_all: 'Richieste + Risposte',
+        exp_md: 'Esporta .MD', exp_txt: 'Esporta .TXT', exp_json: 'Esporta .JSON', voice_del_sel: 'Elimina Selezionati',
+        btn_start_agent: 'Avvia Agente', btn_unavail_path: 'Non disponibile nel PATH', btn_resume: 'Riprendi', btn_kill: 'Termina',
+        dz_del_parakeet: 'Elimina modello Parakeet Ultra (~706 MB)', dz_btn_parakeet: 'Elimina Modello',
+        pk_not_downloaded: 'Parakeet: Non scaricato', pk_downloaded: 'Parakeet Ultra v3: Scaricato', pk_error: 'Parakeet: Errore', pk_offline: 'Parakeet: Offline',
+        btn_download: 'Scarica', btn_downloaded: 'Scaricato', btn_downloading: 'Scaricamento...',
+        badge_installed: 'Installato', badge_not_found: 'Non trovato', btn_copy: 'Copia', btn_delete: 'Elimina'
       }
     };
 
@@ -1667,6 +1804,11 @@
       if (p && I18N[p]) return p;
       const saved = localStorage.getItem('cockpit_lang');
       return (saved && I18N[saved]) ? saved : 'pt';
+    }
+
+    function t(key) {
+      const lang = localStorage.getItem('cockpit_lang') || 'pt';
+      return (I18N[lang] && I18N[lang][key]) || I18N.pt[key] || key;
     }
 
     function setLanguage(lang) {
@@ -1679,8 +1821,14 @@
         const key = el.getAttribute('data-i18n');
         if (I18N[lang][key]) el.textContent = I18N[lang][key];
       });
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        const key = el.getAttribute('data-i18n-placeholder');
+        if (I18N[lang][key]) el.placeholder = I18N[lang][key];
+      });
       const sel = document.getElementById('cfgLang');
       if (sel) sel.value = lang;
+      if (typeof renderCatalog === 'function' && typeof catalog !== 'undefined') renderCatalog();
+      if (typeof refreshParakeetStatus === 'function') refreshParakeetStatus();
     }
 
     const evt = new EventSource('/api/events');
