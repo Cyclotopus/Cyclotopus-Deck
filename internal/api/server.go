@@ -433,7 +433,7 @@ func (s *Server) handlePickFolder(w http.ResponseWriter, r *http.Request) {
 		writeJSON(w, http.StatusOK, map[string]string{"path": ""})
 		return
 	}
-	path := strings.TrimSpace(string(out))
+	path := strings.Trim(string(out), "\r\n")
 	path = strings.TrimRight(path, "/")
 	writeJSON(w, http.StatusOK, map[string]string{"path": path})
 }
@@ -649,7 +649,19 @@ func (s *Server) handleSessions(w http.ResponseWriter, r *http.Request) {
 			http.Error(w, "invalid json", http.StatusBadRequest)
 			return
 		}
-		sess, err := s.startSession(req.AgentID, req.Repo, req.Workdir)
+		wd := strings.Trim(req.Workdir, "\r\n")
+		if wd != "" {
+			st, err := os.Stat(wd)
+			if err != nil {
+				http.Error(w, fmt.Sprintf("erro ao acessar diretório %q: %v", wd, err), http.StatusBadRequest)
+				return
+			}
+			if !st.IsDir() {
+				http.Error(w, fmt.Sprintf("o caminho não é um diretório: %q", wd), http.StatusBadRequest)
+				return
+			}
+		}
+		sess, err := s.startSession(req.AgentID, req.Repo, wd)
 		if err != nil {
 			http.Error(w, err.Error(), http.StatusBadRequest)
 			return

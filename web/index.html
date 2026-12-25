@@ -958,6 +958,17 @@
       </div>
     </div>
 
+    <div class="settings-box" style="margin:20px auto 0;">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h2 style="margin:0;font-size:16px;" data-i18n="cfg_logs_title">Logs do Sistema</h2>
+        <div style="display:flex;gap:8px;">
+          <button onclick="toggleLogsPanel()" id="toggleLogsBtn">Ver Logs</button>
+          <button onclick="clearSystemLogs()">Limpar</button>
+        </div>
+      </div>
+      <div id="logsConsole" style="display:none;background:#090b0f;border:1px solid #242933;border-radius:6px;padding:12px;height:220px;overflow-y:auto;font-family:'PT Mono',monospace;font-size:12px;line-height:1.5;white-space:pre-wrap;"></div>
+    </div>
+
     <div class="settings-box" style="margin:20px auto 0;border-color:#6e2b2f;">
       <h2 style="margin:0;color:#f87171;" data-i18n="dz_title">Danger Zone</h2>
       <div class="setting-row">
@@ -1135,7 +1146,13 @@
 
     function selectChatAgent(agentId) {
       const conv = chatConversations.find(c => c.id === activeChatId);
-      if (conv) { conv.agentId = agentId; saveChats(); renderChat(); }
+      if (conv && conv.agentId !== agentId) {
+        conv.agentId = agentId;
+        conv.sessionId = null;
+        conv._bootPromise = null;
+        saveChats();
+        renderChat();
+      }
     }
 
     async function ensureChatSessionReady(conv) {
@@ -1149,7 +1166,7 @@
         }
         let createdNew = false;
         if (!sessId) {
-          const wd = document.getElementById('workdirInput').value.trim();
+          const wd = document.getElementById('workdirInput').value.replace(/[\r\n]+/g, '');
           const rp = document.getElementById('repoInput').value.trim();
           const res = await fetch('/api/sessions', {
             method: 'POST',
@@ -1161,6 +1178,9 @@
             sessId = created.id;
             createdNew = true;
             await loadSessions();
+          } else {
+            const errTxt = await res.text();
+            showToast(errTxt || `HTTP ${res.status}`, true);
           }
         }
         if (createdNew && sessId) {
@@ -1178,10 +1198,13 @@
               stable = 0;
             }
           }
+          await new Promise(r => setTimeout(r, 1000));
         }
         if (sessId) {
           conv.sessionId = sessId;
           saveChats();
+        } else {
+          conv._bootPromise = null;
         }
         return sessId;
       })();
@@ -1271,15 +1294,24 @@
     async function sendChatMessage() {
       const inp = document.getElementById('chatInput');
       const text = inp.value.trim();
-      const conv = chatConversations.find(c => c.id === activeChatId);
-      if (!text || !conv) return;
+      if (!text) return;
+      let conv = chatConversations.find(c => c.id === activeChatId);
+      if (!conv) {
+        const sel = document.getElementById('chatAgentSelect');
+        const agentId = sel ? sel.value : '';
+        if (!agentId) return;
+        const id = 'chat-' + Date.now();
+        conv = { id, agentId, title: `@${agentId}`, messages: [] };
+        chatConversations.unshift(conv);
+        activeChatId = id;
+      }
       inp.value = '';
       conv.messages.push({ role: 'user', text });
       saveChats();
       renderChat();
 
       const sessId = await ensureChatSessionReady(conv);
-      if (!sessId) { showToast('Erro ao iniciar sessão do agente.'); return; }
+      if (!sessId) { showToast('Erro ao iniciar sessão do agente.', true); return; }
 
       const beforeLines = new Set(extractCleanTerminalText(sessId, 0).split('\n').map(l => l.trim()).filter(Boolean));
       await fetch(`/api/sessions/${sessId}/input`, {
@@ -1319,7 +1351,52 @@
       setTimeout(() => clearInterval(timer), 60000);
     }
 
-    function showToast(msg) {
+    const systemLogs = [];
+    function addSystemLog(level, msg) {
+      const now = new Date().toTimeString().slice(0, 8);
+      systemLogs.push({ time: now, level, msg: String(msg || '') });
+      if (systemLogs.length > 200) systemLogs.shift();
+      renderSystemLogs();
+    }
+
+    function renderSystemLogs() {
+      const el = document.getElementById('logsConsole');
+      if (!el) return;
+      el.innerHTML = '';
+      if (!systemLogs.length) {
+        el.textContent = 'Nenhum log registrado.';
+        return;
+      }
+      systemLogs.forEach(l => {
+        const line = document.createElement('div');
+        const color = l.level === 'ERROR' ? '#f87171' : l.level === 'WARN' ? '#fbbf24' : '#9ca3af';
+        line.style.color = color;
+        line.textContent = `[${l.time}] [${l.level}] ${l.msg}`;
+        el.appendChild(line);
+      });
+      el.scrollTop = el.scrollHeight;
+    }
+
+    function toggleLogsPanel() {
+      const el = document.getElementById('logsConsole');
+      const btn = document.getElementById('toggleLogsBtn');
+      if (!el) return;
+      const show = el.style.display === 'none';
+      el.style.display = show ? 'block' : 'none';
+      if (btn) btn.textContent = show ? 'Ocultar Logs' : 'Ver Logs';
+      if (show) renderSystemLogs();
+    }
+
+    function clearSystemLogs() {
+      systemLogs.length = 0;
+      renderSystemLogs();
+    }
+
+    window.addEventListener('error', (e) => addSystemLog('ERROR', e.message));
+    window.addEventListener('unhandledrejection', (e) => addSystemLog('ERROR', e.reason));
+
+    function showToast(msg, isErr) {
+      addSystemLog(isErr ? 'ERROR' : 'INFO', msg);
       const t = document.getElementById('toast');
       t.textContent = msg;
       t.style.display = 'block';
@@ -1338,7 +1415,7 @@
 
     function closeRepoModal() {
       document.getElementById('repoModal').style.display = 'none';
-      const wd = document.getElementById('workdirInput').value.trim();
+      const wd = document.getElementById('workdirInput').value.replace(/[\r\n]+/g, '');
       const rp = document.getElementById('repoInput').value.trim();
       const label = rp || (wd ? wd.split('/').filter(Boolean).pop() : t('btn_repo'));
       const repoLabel = document.querySelector('#repoBtn span');
@@ -1735,7 +1812,7 @@
     async function startAgent(agent_id, repoOverride, workdirOverride) {
       if (starting || !agent_id) return;
       const repo = repoOverride || document.getElementById('repoInput').value.trim();
-      const workdir = workdirOverride || document.getElementById('workdirInput').value.trim();
+      const workdir = workdirOverride || document.getElementById('workdirInput').value.replace(/[\r\n]+/g, '');
 
       if (repoOverride) {
         const res = await fetch('/api/sessions');
@@ -1981,6 +2058,8 @@
     }
 
     async function killSession(id) {
+      const entry = terms.get(id);
+      const agentId = entry ? entry.agentId : '';
       await fetch(`/api/sessions/${id}`, { method: 'DELETE' });
       const before = chatConversations.length;
       chatConversations = chatConversations.filter(c => c.sessionId !== id);
@@ -1988,6 +2067,15 @@
         if (!chatConversations.some(c => c.id === activeChatId)) activeChatId = chatConversations[0]?.id || null;
         saveChats();
         renderChat();
+      }
+      if (agentId) {
+        const wd = document.getElementById('workdirInput').value.replace(/[\r\n]+/g, '');
+        await fetch('/api/history', {
+          method: 'DELETE',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ agent_id: agentId, workdir: wd })
+        });
+        loadHistory();
       }
       loadSessions();
     }

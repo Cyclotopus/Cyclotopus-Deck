@@ -17,6 +17,7 @@ type AgentConfig struct {
 	Category       string   `toml:"category"`
 	Binary         string   `toml:"binary"`
 	Args           []string `toml:"args"`
+	ChatArgs       []string `toml:"chat_args"`
 	EnvPassthrough []string `toml:"env_passthrough"`
 }
 

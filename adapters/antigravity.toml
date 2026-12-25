@@ -6,6 +6,7 @@ name = "Antigravity"
 category = "hybrid_ide"
 binary = "agy"
 args = []
+chat_args = ["-p", "{prompt}", "--mode", "auto"]
 env_passthrough = []
 
 [transport]

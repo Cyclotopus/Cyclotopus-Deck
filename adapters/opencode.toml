@@ -6,6 +6,7 @@ name = "OpenCode"
 category = "cli_tui"
 binary = "opencode"
 args = []
+chat_args = ["run", "{prompt}"]
 env_passthrough = ["OPENAI_API_KEY", "ANTHROPIC_API_KEY"]
 
 [transport]

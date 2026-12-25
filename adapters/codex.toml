@@ -6,6 +6,7 @@ name = "OpenAI Codex CLI"
 category = "cli_tui"
 binary = "codex"
 args = []
+chat_args = ["exec", "--skip-git-repo-check", "{prompt}"]
 env_passthrough = ["OPENAI_API_KEY"]
 
 [transport]
