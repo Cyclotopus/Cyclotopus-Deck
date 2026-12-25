@@ -5,6 +5,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Cyclotopus Deck</title>
+  <link rel="icon" type="image/x-icon" href="/assets/favicon/favicon.ico" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon/favicon-16x16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/apple-touch-icon.png" />
   <link rel="stylesheet" href="/vendor/xterm.min.css" />
   <script src="/vendor/xterm.min.js"></script>
   <script src="/vendor/addon-fit.min.js"></script>
@@ -362,6 +366,11 @@
 
     #view-settings .setting-row select {
       width: 50%;
+    }
+
+    #view-settings .setting-row > span:first-child {
+      font-weight: 300;
+      color: #ffffff;
     }
 
     .danger-zone-btn {
@@ -784,11 +793,11 @@
 
   <!-- MONITOR ATIVO -->
   <section id="view-monitor" style="display:none;">
-    <div style="display:flex;align-items:center;margin-bottom:14px;gap:10px;">
+    <div style="position:relative;display:flex;justify-content:center;align-items:center;margin-bottom:20px;">
       <button onclick="switchView('home')" title="Voltar para Home"
-        style="padding:8px 10px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;"><img
+        style="position:absolute;left:0;padding:8px 10px;display:inline-flex;align-items:center;justify-content:center;"><img
           src="/assets/caret-left.svg" width="16" height="16" alt="Voltar" style="filter: invert(1);" /></button>
-      <div id="maestroBox" class="maestro-box" onmousedown="focusMaestro()" style="flex:1;">
+      <div id="maestroBox" class="maestro-box" onmousedown="focusMaestro()" style="width:100%;max-width:720px;">
         <select id="maestroTarget" style="max-width:170px;">
           <option value="@all">@all</option>
         </select>
@@ -944,7 +953,7 @@
   </section>
 
   <div id="dangerConfirmModal" class="modal-backdrop" onclick="if(event.target===this) closeDangerConfirmModal()">
-    <div class="modal-card" style="width:460px;max-width:92vw;border-color:#6e2b2f;">
+    <div class="modal-box" style="width:460px;max-width:92vw;border-color:#6e2b2f;">
       <h3 id="dangerConfirmTitle" style="margin:0;color:#f87171;">Confirmar exclusão</h3>
       <p id="dangerConfirmDesc" style="margin:0;font-size:13px;color:#d1d5db;line-height:1.45;"></p>
       <div style="font-size:12px;color:#9ca3af;">
@@ -968,20 +977,20 @@
   <div id="repoModal" class="modal-backdrop" onclick="if(event.target===this) closeRepoModal()">
     <div class="modal-box" style="width:480px;">
       <div style="display:flex;justify-content:space-between;align-items:center;">
-        <h2 style="margin:0;">Repositório / Pasta do Projeto</h2>
+        <h2 style="margin:0;" data-i18n="repo_modal_title">Repositório / Pasta do Projeto</h2>
         <button onclick="closeRepoModal()" title="Fechar" style="padding:4px 10px;">✕</button>
       </div>
       <div id="repoLocalSection" style="display:flex;flex-direction:column;gap:12px;">
         <div style="display:flex;flex-direction:column;gap:8px;">
-          <label style="font-size:12px;color:#9ca3af;">Pasta local</label>
+          <label style="font-size:12px;color:#9ca3af;" data-i18n="repo_local_lbl">Pasta local</label>
           <div style="display:flex;gap:8px;">
-            <input id="workdirInput" class="path-input" style="flex:1;" placeholder="/caminho/do/projeto" />
+            <input id="workdirInput" class="path-input" style="flex:1;" data-i18n-placeholder="repo_path_ph" placeholder="/caminho/do/projeto" />
             <button onclick="pickFolder()">📁 Finder</button>
           </div>
         </div>
         <div style="display:flex;flex-direction:column;gap:8px;">
-          <label style="font-size:12px;color:#9ca3af;">Nome do projeto (opcional)</label>
-          <input id="repoInput" class="repo-input" style="width:100%;" placeholder="meu-projeto" />
+          <label style="font-size:12px;color:#9ca3af;" data-i18n="repo_name_lbl">Nome do projeto (opcional)</label>
+          <input id="repoInput" class="repo-input" style="width:100%;" data-i18n-placeholder="repo_name_ph" placeholder="meu-projeto" />
         </div>
         <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px;">
           <button onclick="toggleRepoMode('github')" style="display:flex;align-items:center;gap:6px;">
@@ -989,19 +998,19 @@
               <path
                 d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z" />
             </svg>
-            Clonar com GitHub
+            <span data-i18n="repo_clone_gh">Clonar com GitHub</span>
           </button>
-          <button class="primary" onclick="closeRepoModal()">Confirmar</button>
+          <button class="primary" onclick="closeRepoModal()" data-i18n="btn_confirm">Confirmar</button>
         </div>
       </div>
       <div id="repoGithubSection" style="display:none;flex-direction:column;gap:12px;">
         <div style="display:flex;flex-direction:column;gap:8px;">
-          <label style="font-size:12px;color:#9ca3af;">URL do repositório GitHub</label>
+          <label style="font-size:12px;color:#9ca3af;" data-i18n="repo_gh_url">URL do repositório GitHub</label>
           <input id="cloneUrlInput" style="width:100%;" placeholder="https://github.com/usuario/repo" />
         </div>
         <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px;">
-          <button onclick="toggleRepoMode('local')">Voltar</button>
-          <button id="cloneBtn" class="primary" onclick="cloneRepo()">Clonar</button>
+          <button onclick="toggleRepoMode('local')" data-i18n="btn_back">Voltar</button>
+          <button id="cloneBtn" class="primary" onclick="cloneRepo()" data-i18n="btn_clone">Clonar</button>
         </div>
       </div>
     </div>
@@ -1299,11 +1308,11 @@
       const btn = document.getElementById('scanBtn');
       const label = btn.querySelector('span');
       btn.disabled = true;
-      if (label) label.textContent = 'Escaneando...';
+      if (label) label.textContent = t('scan_running');
       try {
         const data = await loadAdapters();
         const inst = data.filter(a => a.installed).length;
-        showToast(`Scan concluído: ${data.length} verificados • ${inst} instalados • ${data.length - inst} não encontrados.`);
+        showToast(t('scan_done').replace('{total}', data.length).replace('{inst}', inst).replace('{miss}', data.length - inst));
       } finally {
         btn.disabled = false;
         if (label) label.textContent = 'Scan';
@@ -2179,6 +2188,12 @@
         voice_title: 'Histórico de Voz e Pedidos', voice_prompts: 'Somente Pedidos', voice_all: 'Pedidos + Respostas',
         exp_md: 'Exportar .MD', exp_txt: 'Exportar .TXT', exp_json: 'Exportar .JSON', voice_del_sel: 'Apagar Selecionados',
         btn_start_agent: 'Iniciar Agente', btn_unavail_path: 'Indisponível no PATH', btn_resume: 'Retomar', btn_kill: 'Encerrar', btn_dictate: 'Ditar',
+        scan_running: 'Escaneando...', scan_done: 'Scan concluído: {total} verificados • {inst} instalados • {miss} não encontrados.',
+        repo_modal_title: 'Repositório / Pasta do Projeto', repo_local_lbl: 'Pasta local', repo_path_ph: '/caminho/do/projeto', repo_name_lbl: 'Nome do projeto (opcional)', repo_name_ph: 'meu-projeto', repo_clone_gh: 'Clonar com GitHub', btn_confirm: 'Confirmar', repo_gh_url: 'URL do repositório GitHub', btn_back: 'Voltar', btn_clone: 'Clonar',
+        dz_type: 'Digite', dz_to_confirm: 'para confirmar:', btn_cancel: 'Cancelar', dz_confirm_btn: 'Confirmar e Deletar',
+        dz_m_pk_title: 'Deletar Modelo Parakeet Ultra', dz_m_pk_desc: 'Esta ação apagará permanentemente os arquivos do modelo Parakeet Ultra (~706 MB) do seu disco. Não será possível restaurar sem baixar novamente.',
+        dz_m_sess_title: 'Limpar Histórico de Sessões', dz_m_sess_desc: 'Esta ação apagará permanentemente todo o histórico de sessões registradas. Os dados não poderão ser recuperados.',
+        dz_m_voice_title: 'Apagar Histórico de Voz', dz_m_voice_desc: 'Esta ação apagará permanentemente todo o histórico de ditados por voz e respostas salvas. Os dados não poderão ser recuperados.',
         dz_del_parakeet: 'Deletar modelo Parakeet Ultra (~706 MB)', dz_btn_parakeet: 'Deletar Modelo',
         pk_not_downloaded: 'Parakeet: Não baixado', pk_downloaded: 'Parakeet Ultra v3: Baixado', pk_error: 'Parakeet: Erro', pk_offline: 'Parakeet: Offline',
         btn_download: 'Baixar', btn_downloaded: 'Baixado', btn_downloading: 'Baixando...',
@@ -2200,6 +2215,12 @@
         voice_title: 'Voice & Prompt History', voice_prompts: 'Prompts Only', voice_all: 'Prompts + Responses',
         exp_md: 'Export .MD', exp_txt: 'Export .TXT', exp_json: 'Export .JSON', voice_del_sel: 'Delete Selected',
         btn_start_agent: 'Start Agent', btn_unavail_path: 'Unavailable in PATH', btn_resume: 'Resume', btn_kill: 'Stop', btn_dictate: 'Dictate',
+        scan_running: 'Scanning...', scan_done: 'Scan complete: {total} checked • {inst} installed • {miss} not found.',
+        repo_modal_title: 'Repository / Project Folder', repo_local_lbl: 'Local folder', repo_path_ph: '/path/to/project', repo_name_lbl: 'Project name (optional)', repo_name_ph: 'my-project', repo_clone_gh: 'Clone from GitHub', btn_confirm: 'Confirm', repo_gh_url: 'GitHub repository URL', btn_back: 'Back', btn_clone: 'Clone',
+        dz_type: 'Type', dz_to_confirm: 'to confirm:', btn_cancel: 'Cancel', dz_confirm_btn: 'Confirm and Delete',
+        dz_m_pk_title: 'Delete Parakeet Ultra Model', dz_m_pk_desc: 'This action will permanently delete the Parakeet Ultra model files (~706 MB) from your disk. You will need to download it again to restore.',
+        dz_m_sess_title: 'Clear Session History', dz_m_sess_desc: 'This action will permanently delete all recorded session history. Data cannot be recovered.',
+        dz_m_voice_title: 'Delete Voice History', dz_m_voice_desc: 'This action will permanently delete all voice dictation history and saved responses. Data cannot be recovered.',
         dz_del_parakeet: 'Delete Parakeet Ultra Model (~706 MB)', dz_btn_parakeet: 'Delete Model',
         pk_not_downloaded: 'Parakeet: Not downloaded', pk_downloaded: 'Parakeet Ultra v3: Downloaded', pk_error: 'Parakeet: Error', pk_offline: 'Parakeet: Offline',
         btn_download: 'Download', btn_downloaded: 'Downloaded', btn_downloading: 'Downloading...',
@@ -2221,6 +2242,12 @@
         voice_title: 'Historial de Voz y Pedidos', voice_prompts: 'Solo Pedidos', voice_all: 'Pedidos + Respuestas',
         exp_md: 'Exportar .MD', exp_txt: 'Exportar .TXT', exp_json: 'Exportar .JSON', voice_del_sel: 'Borrar Seleccionados',
         btn_start_agent: 'Iniciar Agente', btn_unavail_path: 'No disponible en PATH', btn_resume: 'Reanudar', btn_kill: 'Finalizar', btn_dictate: 'Dictar',
+        scan_running: 'Escaneando...', scan_done: 'Escaneo completado: {total} verificados • {inst} instalados • {miss} no encontrados.',
+        repo_modal_title: 'Repositorio / Carpeta del Proyecto', repo_local_lbl: 'Carpeta local', repo_path_ph: '/ruta/del/proyecto', repo_name_lbl: 'Nombre del proyecto (opcional)', repo_name_ph: 'mi-proyecto', repo_clone_gh: 'Clonar con GitHub', btn_confirm: 'Confirmar', repo_gh_url: 'URL del repositorio GitHub', btn_back: 'Volver', btn_clone: 'Clonar',
+        dz_type: 'Escribe', dz_to_confirm: 'para confirmar:', btn_cancel: 'Cancelar', dz_confirm_btn: 'Confirmar y Eliminar',
+        dz_m_pk_title: 'Eliminar Modelo Parakeet Ultra', dz_m_pk_desc: 'Esta acción eliminará permanentemente los archivos del modelo Parakeet Ultra (~706 MB) de tu disco. No se podrá restaurar sin volver a descargarlo.',
+        dz_m_sess_title: 'Limpiar Historial de Sesiones', dz_m_sess_desc: 'Esta acción eliminará permanentemente todo el historial de sesiones registradas. Los datos no se podrán recuperar.',
+        dz_m_voice_title: 'Eliminar Historial de Voz', dz_m_voice_desc: 'Esta acción eliminará permanentemente todo el historial de dictados por voz y respuestas guardadas. Los datos no se podrán recuperar.',
         dz_del_parakeet: 'Eliminar modelo Parakeet Ultra (~706 MB)', dz_btn_parakeet: 'Eliminar Modelo',
         pk_not_downloaded: 'Parakeet: No descargado', pk_downloaded: 'Parakeet Ultra v3: Descargado', pk_error: 'Parakeet: Error', pk_offline: 'Parakeet: Offline',
         btn_download: 'Descargar', btn_downloaded: 'Descargado', btn_downloading: 'Descargando...',
@@ -2242,6 +2269,12 @@
         voice_title: 'Historique Vocal et Requêtes', voice_prompts: 'Requêtes uniquement', voice_all: 'Requêtes + Réponses',
         exp_md: 'Exporter .MD', exp_txt: 'Exporter .TXT', exp_json: 'Exporter .JSON', voice_del_sel: 'Supprimer la sélection',
         btn_start_agent: 'Démarrer l’agent', btn_unavail_path: 'Indisponible dans le PATH', btn_resume: 'Reprendre', btn_kill: 'Arrêter', btn_dictate: 'Dicter',
+        scan_running: 'Analyse...', scan_done: 'Analyse terminée : {total} vérifiés • {inst} installés • {miss} introuvables.',
+        repo_modal_title: 'Dépôt / Dossier du Projet', repo_local_lbl: 'Dossier local', repo_path_ph: '/chemin/du/projet', repo_name_lbl: 'Nom du projet (optionnel)', repo_name_ph: 'mon-projet', repo_clone_gh: 'Cloner avec GitHub', btn_confirm: 'Confirmer', repo_gh_url: 'URL du dépôt GitHub', btn_back: 'Retour', btn_clone: 'Cloner',
+        dz_type: 'Tapez', dz_to_confirm: 'pour confirmer :', btn_cancel: 'Annuler', dz_confirm_btn: 'Confirmer et Supprimer',
+        dz_m_pk_title: 'Supprimer le modèle Parakeet Ultra', dz_m_pk_desc: 'Cette action supprimera définitivement les fichiers du modèle Parakeet Ultra (~706 Mo) de votre disque. Il faudra le retélécharger pour le restaurer.',
+        dz_m_sess_title: 'Effacer l’historique des sessions', dz_m_sess_desc: 'Cette action supprimera définitivement tout l’historique des sessions enregistrées. Les données ne pourront pas être récupérées.',
+        dz_m_voice_title: 'Supprimer l’historique vocal', dz_m_voice_desc: 'Cette action supprimera définitivement tout l’historique des dictées vocales et réponses enregistrées. Les données ne pourront pas être récupérées.',
         dz_del_parakeet: 'Supprimer le modèle Parakeet Ultra (~706 Mo)', dz_btn_parakeet: 'Supprimer',
         pk_not_downloaded: 'Parakeet : Non téléchargé', pk_downloaded: 'Parakeet Ultra v3 : Téléchargé', pk_error: 'Parakeet : Erreur', pk_offline: 'Parakeet : Hors ligne',
         btn_download: 'Télécharger', btn_downloaded: 'Téléchargé', btn_downloading: 'Téléchargement...',
@@ -2263,6 +2296,12 @@
         voice_title: 'Sprach- & Befehlsverlauf', voice_prompts: 'Nur Befehle', voice_all: 'Befehle + Antworten',
         exp_md: '.MD exportieren', exp_txt: '.TXT exportieren', exp_json: '.JSON exportieren', voice_del_sel: 'Auswahl löschen',
         btn_start_agent: 'Agent starten', btn_unavail_path: 'Nicht im PATH verfügbar', btn_resume: 'Fortsetzen', btn_kill: 'Beenden', btn_dictate: 'Diktieren',
+        scan_running: 'Scannen...', scan_done: 'Scan abgeschlossen: {total} geprüft • {inst} installiert • {miss} nicht gefunden.',
+        repo_modal_title: 'Repository / Projektordner', repo_local_lbl: 'Lokaler Ordner', repo_path_ph: '/pfad/zum/projekt', repo_name_lbl: 'Projektname (optional)', repo_name_ph: 'mein-projekt', repo_clone_gh: 'Von GitHub klonen', btn_confirm: 'Bestätigen', repo_gh_url: 'GitHub-Repository-URL', btn_back: 'Zurück', btn_clone: 'Klonen',
+        dz_type: 'Tippe', dz_to_confirm: 'zur Bestätigung:', btn_cancel: 'Abbrechen', dz_confirm_btn: 'Bestätigen und Löschen',
+        dz_m_pk_title: 'Parakeet Ultra Modell löschen', dz_m_pk_desc: 'Diese Aktion löscht die Parakeet Ultra Modelldateien (~706 MB) dauerhaft von der Festplatte. Eine Wiederherstellung erfordert einen erneuten Download.',
+        dz_m_sess_title: 'Sitzungsverlauf löschen', dz_m_sess_desc: 'Diese Aktion löscht den gesamten aufgezeichneten Sitzungsverlauf dauerhaft. Daten können nicht wiederhergestellt werden.',
+        dz_m_voice_title: 'Sprachverlauf löschen', dz_m_voice_desc: 'Diese Aktion löscht den gesamten Sprachdiktat-Verlauf und gespeicherte Antworten dauerhaft. Daten können nicht wiederhergestellt werden.',
         dz_del_parakeet: 'Parakeet Ultra Modell löschen (~706 MB)', dz_btn_parakeet: 'Modell löschen',
         pk_not_downloaded: 'Parakeet: Nicht heruntergeladen', pk_downloaded: 'Parakeet Ultra v3: Heruntergeladen', pk_error: 'Parakeet: Fehler', pk_offline: 'Parakeet: Offline',
         btn_download: 'Herunterladen', btn_downloaded: 'Heruntergeladen', btn_downloading: 'Lädt...',
@@ -2284,6 +2323,12 @@
         voice_title: 'Cronologia Voce e Richieste', voice_prompts: 'Solo Richieste', voice_all: 'Richieste + Risposte',
         exp_md: 'Esporta .MD', exp_txt: 'Esporta .TXT', exp_json: 'Esporta .JSON', voice_del_sel: 'Elimina Selezionati',
         btn_start_agent: 'Avvia Agente', btn_unavail_path: 'Non disponibile nel PATH', btn_resume: 'Riprendi', btn_kill: 'Termina', btn_dictate: 'Dettare',
+        scan_running: 'Scansione...', scan_done: 'Scansione completata: {total} verificati • {inst} installati • {miss} non trovati.',
+        repo_modal_title: 'Repository / Cartella Progetto', repo_local_lbl: 'Cartella locale', repo_path_ph: '/percorso/del/progetto', repo_name_lbl: 'Nome progetto (opzionale)', repo_name_ph: 'mio-progetto', repo_clone_gh: 'Clona da GitHub', btn_confirm: 'Conferma', repo_gh_url: 'URL repository GitHub', btn_back: 'Indietro', btn_clone: 'Clona',
+        dz_type: 'Digita', dz_to_confirm: 'per confermare:', btn_cancel: 'Annulla', dz_confirm_btn: 'Conferma ed Elimina',
+        dz_m_pk_title: 'Elimina Modello Parakeet Ultra', dz_m_pk_desc: 'Questa azione eliminerà permanentemente i file del modello Parakeet Ultra (~706 MB) dal disco. Sarà necessario scaricarlo nuovamente per ripristinarlo.',
+        dz_m_sess_title: 'Cancella Cronologia Sessioni', dz_m_sess_desc: 'Questa azione eliminerà permanentemente tutta la cronologia delle sessioni registrate. I dati non potranno essere recuperati.',
+        dz_m_voice_title: 'Elimina Cronologia Vocale', dz_m_voice_desc: 'Questa azione eliminerà permanentemente tutta la cronologia delle dettature vocali e le risposte salvate. I dati non potranno essere recuperati.',
         dz_del_parakeet: 'Elimina modello Parakeet Ultra (~706 MB)', dz_btn_parakeet: 'Elimina Modello',
         pk_not_downloaded: 'Parakeet: Non scaricato', pk_downloaded: 'Parakeet Ultra v3: Scaricato', pk_error: 'Parakeet: Errore', pk_offline: 'Parakeet: Offline',
         btn_download: 'Scarica', btn_downloaded: 'Scaricato', btn_downloading: 'Scaricamento...',
