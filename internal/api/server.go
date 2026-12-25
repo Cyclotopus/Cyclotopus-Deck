@@ -1,6 +1,8 @@
 package api
 
 import (
+	"bytes"
+	"context"
 	"encoding/base64"
 	"encoding/json"
 	"fmt"
@@ -153,6 +155,7 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("/api/sessions", s.handleSessions)
 	mux.HandleFunc("/api/sessions/", s.handleSessionAction)
 	mux.HandleFunc("/api/maestro", s.handleMaestro)
+	mux.HandleFunc("/api/chat", s.handleChat)
 	mux.HandleFunc("/api/events", s.handleSSE)
 	mux.Handle("/", http.FileServer(http.FS(s.webFS)))
 	return originGuard(mux)
@@ -569,6 +572,101 @@ func (s *Server) loadAdapters() ([]*adapter.Adapter, error) {
 		return nil, err
 	}
 	return adapter.LoadFS(sub)
+}
+
+func (s *Server) handleChat(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodPost {
+		http.Error(w, "method not allowed", http.StatusMethodNotAllowed)
+		return
+	}
+	var req struct {
+		AgentID string `json:"agent_id"`
+		Workdir string `json:"workdir"`
+		Prompt  string `json:"prompt"`
+	}
+	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
+		http.Error(w, "invalid json", http.StatusBadRequest)
+		return
+	}
+	prompt := strings.TrimSpace(req.Prompt)
+	if prompt == "" {
+		http.Error(w, "prompt vazio", http.StatusBadRequest)
+		return
+	}
+	wd := strings.Trim(req.Workdir, "\r\n")
+	if wd != "" {
+		st, err := os.Stat(wd)
+		if err != nil {
+			http.Error(w, fmt.Sprintf("erro ao acessar diretório %q: %v", wd, err), http.StatusBadRequest)
+			return
+		}
+		if !st.IsDir() {
+			http.Error(w, fmt.Sprintf("o caminho não é um diretório: %q", wd), http.StatusBadRequest)
+			return
+		}
+	}
+
+	ctx, cancel := context.WithTimeout(r.Context(), 5*time.Minute)
+	defer cancel()
+	out, err := s.runHeadlessChat(ctx, req.AgentID, wd, prompt)
+	if err != nil {
+		http.Error(w, err.Error(), http.StatusBadRequest)
+		return
+	}
+	writeJSON(w, http.StatusOK, map[string]string{"text": out})
+}
+
+func (s *Server) runHeadlessChat(ctx context.Context, agentID, workdir, prompt string) (string, error) {
+	adapters, err := s.loadAdapters()
+	if err != nil {
+		return "", err
+	}
+	var target *adapter.Adapter
+	for _, a := range adapters {
+		if a.Agent.ID == agentID {
+			target = a
+			break
+		}
+	}
+	if target == nil {
+		return "", fmt.Errorf("adapter %q not found", agentID)
+	}
+	if len(target.Agent.ChatArgs) == 0 {
+		return "", fmt.Errorf("agente %q não possui chat_args configurado para modo headless", agentID)
+	}
+	if _, err := exec.LookPath(target.Agent.Binary); err != nil {
+		return "", fmt.Errorf("binary %q not found in PATH", target.Agent.Binary)
+	}
+
+	if workdir == "" {
+		workdir, _ = os.Getwd()
+	}
+	args := make([]string, 0, len(target.Agent.ChatArgs))
+	for _, arg := range target.Agent.ChatArgs {
+		args = append(args, strings.ReplaceAll(arg, "{prompt}", prompt))
+	}
+
+	cmd := exec.CommandContext(ctx, target.Agent.Binary, args...)
+	cmd.Dir = workdir
+	var stdout, stderr bytes.Buffer
+	cmd.Stdout = &stdout
+	cmd.Stderr = &stderr
+	if err := cmd.Run(); err != nil {
+		errOut := strings.TrimSpace(stripANSI(stderr.String()))
+		if errOut == "" {
+			errOut = strings.TrimSpace(stripANSI(stdout.String()))
+		}
+		if errOut != "" {
+			return "", fmt.Errorf("%s: %s", target.Agent.ID, errOut)
+		}
+		return "", fmt.Errorf("%s failed: %w", target.Agent.ID, err)
+	}
+
+	text := strings.TrimSpace(stripANSI(stdout.String()))
+	if text == "" {
+		text = strings.TrimSpace(stripANSI(stderr.String()))
+	}
+	return text, nil
 }
 
 func (s *Server) handleMaestro(w http.ResponseWriter, r *http.Request) {

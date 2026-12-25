@@ -1155,63 +1155,7 @@
       }
     }
 
-    async function ensureChatSessionReady(conv) {
-      if (conv._bootPromise) return conv._bootPromise;
-      conv._bootPromise = (async () => {
-        let sessId = conv.sessionId && terms.has(conv.sessionId) ? conv.sessionId : null;
-        if (!sessId) {
-          for (const [sid, entry] of terms.entries()) {
-            if (entry.agentId === conv.agentId) { sessId = sid; break; }
-          }
-        }
-        let createdNew = false;
-        if (!sessId) {
-          const wd = document.getElementById('workdirInput').value.replace(/[\r\n]+/g, '');
-          const rp = document.getElementById('repoInput').value.trim();
-          const res = await fetch('/api/sessions', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ agent_id: conv.agentId, repo: rp, workdir: wd })
-          });
-          if (res.ok) {
-            const created = await res.json();
-            sessId = created.id;
-            createdNew = true;
-            await loadSessions();
-          } else {
-            const errTxt = await res.text();
-            showToast(errTxt || `HTTP ${res.status}`, true);
-          }
-        }
-        if (createdNew && sessId) {
-          // Wait until initial CLI boot output settles (up to 5s)
-          let prev = '';
-          let stable = 0;
-          for (let i = 0; i < 16; i++) {
-            await new Promise(r => setTimeout(r, 300));
-            const cur = extractCleanTerminalText(sessId, 0);
-            if (cur && cur === prev) {
-              stable++;
-              if (stable >= 3) break;
-            } else {
-              prev = cur;
-              stable = 0;
-            }
-          }
-          await new Promise(r => setTimeout(r, 1000));
-        }
-        if (sessId) {
-          conv.sessionId = sessId;
-          saveChats();
-        } else {
-          conv._bootPromise = null;
-        }
-        return sessId;
-      })();
-      return conv._bootPromise;
-    }
-
-    async function newChatConversation() {
+    function newChatConversation() {
       const sel = document.getElementById('chatAgentSelect');
       const agentId = sel ? sel.value : '';
       if (!agentId) return;
@@ -1221,7 +1165,6 @@
       activeChatId = id;
       saveChats();
       renderChat();
-      await ensureChatSessionReady(conv);
     }
 
     function saveChats() {
@@ -1307,48 +1250,41 @@
       }
       inp.value = '';
       conv.messages.push({ role: 'user', text });
+      const assistantMsg = { role: 'assistant', text: '...' };
+      conv.messages.push(assistantMsg);
       saveChats();
       renderChat();
 
-      const sessId = await ensureChatSessionReady(conv);
-      if (!sessId) { showToast('Erro ao iniciar sessão do agente.', true); return; }
+      const wd = document.getElementById('workdirInput').value.replace(/[\r\n]+/g, '');
+      const historyContext = conv.messages
+        .slice(0, -2)
+        .slice(-6)
+        .map(m => `${m.role === 'user' ? 'User' : 'Assistant'}: ${m.text}`)
+        .join('\n\n');
+      const fullPrompt = historyContext
+        ? `Previous conversation:\n${historyContext}\n\nCurrent request:\n${text}`
+        : text;
 
-      const beforeLines = new Set(extractCleanTerminalText(sessId, 0).split('\n').map(l => l.trim()).filter(Boolean));
-      await fetch(`/api/sessions/${sessId}/input`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ data: text })
-      });
-      await new Promise(r => setTimeout(r, 80));
-      await fetch(`/api/sessions/${sessId}/input`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ data: '\r' })
-      });
-
-      const assistantMsg = { role: 'assistant', text: '...' };
-      conv.messages.push(assistantMsg);
-      renderChat();
-
-      let lastText = '';
-      let stableTicks = 0;
-      const timer = setInterval(() => {
-        const allLines = extractCleanTerminalText(sessId, 0).split('\n');
-        const cur = allLines.filter(l => l.trim() && !beforeLines.has(l.trim()) && l.trim() !== text).join('\n');
-        if (cur && cur !== lastText) {
-          lastText = cur;
-          stableTicks = 0;
-          assistantMsg.text = cur;
-          renderChat();
-        } else if (cur) {
-          stableTicks++;
-          if (stableTicks >= 10) {
-            clearInterval(timer);
-            saveChats();
-          }
+      try {
+        const res = await fetch('/api/chat', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ agent_id: conv.agentId, workdir: wd, prompt: fullPrompt })
+        });
+        if (!res.ok) {
+          const errTxt = await res.text();
+          assistantMsg.text = `Erro: ${errTxt}`;
+          showToast(errTxt, true);
+        } else {
+          const data = await res.json();
+          assistantMsg.text = data.text || '(sem resposta)';
         }
-      }, 600);
-      setTimeout(() => clearInterval(timer), 60000);
+      } catch (err) {
+        assistantMsg.text = `Erro: ${err.message}`;
+        showToast(err.message, true);
+      }
+      saveChats();
+      renderChat();
     }
 
     const systemLogs = [];
