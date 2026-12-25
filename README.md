@@ -42,4 +42,10 @@ go build ./...
 go test -v ./...
 ```
 
+
+### Icons
+
+[Phospor Icons](https://phosphoricons.com/?q=write)
+[Dashboard Icons](https://dashboardicons.com/) 
+
 See [CHANGELOG.md](CHANGELOG.md) for version history.
