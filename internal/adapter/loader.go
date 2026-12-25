@@ -2,6 +2,7 @@ package adapter
 
 import (
 	"fmt"
+	"io/fs"
 	"os"
 	"path/filepath"
 	"regexp"
@@ -46,6 +47,33 @@ func LoadDir(dir string) ([]*Adapter, error) {
 			return nil, err
 		}
 		adapters = append(adapters, a)
+	}
+	return adapters, nil
+}
+
+// LoadFS loads all .toml adapter files from an fs.FS.
+func LoadFS(fsys fs.FS) ([]*Adapter, error) {
+	entries, err := fs.ReadDir(fsys, ".")
+	if err != nil {
+		return nil, fmt.Errorf("read adapters fs: %w", err)
+	}
+	var adapters []*Adapter
+	for _, entry := range entries {
+		if entry.IsDir() || !strings.HasSuffix(entry.Name(), ".toml") {
+			continue
+		}
+		data, err := fs.ReadFile(fsys, entry.Name())
+		if err != nil {
+			return nil, fmt.Errorf("read adapter %s: %w", entry.Name(), err)
+		}
+		var a Adapter
+		if _, err := toml.Decode(string(data), &a); err != nil {
+			return nil, fmt.Errorf("parse adapter %s: %w", entry.Name(), err)
+		}
+		if err := validate(&a); err != nil {
+			return nil, fmt.Errorf("validate adapter %s: %w", entry.Name(), err)
+		}
+		adapters = append(adapters, &a)
 	}
 	return adapters, nil
 }

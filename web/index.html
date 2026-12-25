@@ -811,9 +811,10 @@
       </div>
     </div>
     <div id="grid" class="grid"></div>
-    <div id="empty" class="empty" style="display:none;" data-i18n="mon_empty">Nenhuma sessão ativa. Volte para a Home
-      e
-      clique em "Iniciar Agente".</div>
+    <div id="empty" class="empty" style="display:none;text-align:center;margin:80px auto;max-width:460px;">
+      <img src="/assets/warning.svg" width="32" height="32" alt="" style="filter: brightness(0) saturate(100%) invert(82%) sepia(43%) saturate(1000%) hue-rotate(358deg) brightness(102%) contrast(98%); opacity: 0.9; margin-bottom: 12px;" />
+      <div data-i18n="mon_empty">Nenhuma sessão ativa. Volte para a Home e clique em "Iniciar Agente".</div>
+    </div>
   </section>
 
   <!-- HISTÓRICO DE VOZ / PEDIDOS -->
@@ -1247,7 +1248,7 @@
       await fetch('/api/voice/model', { method: 'DELETE' });
       refreshParakeetStatus();
       detectVoiceCapabilities();
-      showToast('Modelo Parakeet Ultra removido.');
+      showToast(t('toast_pk_removed'));
     }
 
     let pendingDangerAction = null;
@@ -1463,7 +1464,7 @@
         delBtn.addEventListener('click', async () => {
           await fetch(`/api/history?agent_id=${encodeURIComponent(h.agent_id)}&repo=${encodeURIComponent(h.repo)}&workdir=${encodeURIComponent(h.workdir)}`, { method: 'DELETE' });
           loadHistory();
-          showToast('Sessão removida do histórico.');
+          showToast(t('toast_sess_removed'));
         });
         menu.appendChild(delBtn);
 
@@ -1482,7 +1483,7 @@
     async function clearHistory() {
       await fetch('/api/history', { method: 'DELETE' });
       loadHistory();
-      showToast('Histórico limpo.');
+      showToast(t('toast_hist_cleared'));
     }
 
     async function startAgent(agent_id, repoOverride, workdirOverride) {
@@ -1537,6 +1538,8 @@
 
       const grid = document.getElementById('grid');
       document.getElementById('empty').style.display = sessions.length ? 'none' : 'block';
+      const maestroBoxEl = document.getElementById('maestroBox');
+      if (maestroBoxEl) maestroBoxEl.style.display = sessions.length ? 'flex' : 'none';
       const defaultTermH = sessions.length <= 2 ? 'calc(100vh - 250px)' : 'calc((100vh - 250px) * 0.66)';
       setColumns(localStorage.getItem('cockpit_cols') || 'auto', sessions.length);
 
@@ -2019,7 +2022,17 @@
       if (!items.length) {
         const emp = document.createElement('div');
         emp.className = 'empty';
-        emp.textContent = 'Nenhum comando de voz registrado ainda.';
+        emp.style.cssText = 'text-align:center;margin:80px auto;max-width:460px;grid-column:1 / -1;';
+        const wImg = document.createElement('img');
+        wImg.src = '/assets/warning.svg';
+        wImg.width = 32;
+        wImg.height = 32;
+        wImg.alt = '';
+        wImg.style.cssText = 'filter: brightness(0) saturate(100%) invert(82%) sepia(43%) saturate(1000%) hue-rotate(358deg) brightness(102%) contrast(98%); opacity: 0.9; margin-bottom: 12px;';
+        const wTxt = document.createElement('div');
+        wTxt.setAttribute('data-i18n', 'voice_empty');
+        wTxt.textContent = t('voice_empty');
+        emp.append(wImg, wTxt);
         list.appendChild(emp);
         return;
       }
@@ -2095,7 +2108,7 @@
     async function clearAllVoice() {
       await fetch('/api/voice/history', { method: 'DELETE' });
       loadVoiceHistory();
-      showToast('Histórico de voz limpo.');
+      showToast(t('toast_voice_cleared'));
     }
 
     function exportVoiceHistory(format) {
@@ -2194,6 +2207,7 @@
         dz_m_pk_title: 'Deletar Modelo Parakeet Ultra', dz_m_pk_desc: 'Esta ação apagará permanentemente os arquivos do modelo Parakeet Ultra (~706 MB) do seu disco. Não será possível restaurar sem baixar novamente.',
         dz_m_sess_title: 'Limpar Histórico de Sessões', dz_m_sess_desc: 'Esta ação apagará permanentemente todo o histórico de sessões registradas. Os dados não poderão ser recuperados.',
         dz_m_voice_title: 'Apagar Histórico de Voz', dz_m_voice_desc: 'Esta ação apagará permanentemente todo o histórico de ditados por voz e respostas salvas. Os dados não poderão ser recuperados.',
+        toast_pk_removed: 'Modelo Parakeet Ultra removido.', toast_sess_removed: 'Sessão removida do histórico.', toast_hist_cleared: 'Histórico limpo.', toast_voice_cleared: 'Histórico de voz limpo.', voice_empty: 'Nenhum comando de voz registrado ainda.',
         dz_del_parakeet: 'Deletar modelo Parakeet Ultra (~706 MB)', dz_btn_parakeet: 'Deletar Modelo',
         pk_not_downloaded: 'Parakeet: Não baixado', pk_downloaded: 'Parakeet Ultra v3: Baixado', pk_error: 'Parakeet: Erro', pk_offline: 'Parakeet: Offline',
         btn_download: 'Baixar', btn_downloaded: 'Baixado', btn_downloading: 'Baixando...',
@@ -2221,6 +2235,7 @@
         dz_m_pk_title: 'Delete Parakeet Ultra Model', dz_m_pk_desc: 'This action will permanently delete the Parakeet Ultra model files (~706 MB) from your disk. You will need to download it again to restore.',
         dz_m_sess_title: 'Clear Session History', dz_m_sess_desc: 'This action will permanently delete all recorded session history. Data cannot be recovered.',
         dz_m_voice_title: 'Delete Voice History', dz_m_voice_desc: 'This action will permanently delete all voice dictation history and saved responses. Data cannot be recovered.',
+        toast_pk_removed: 'Parakeet Ultra model removed.', toast_sess_removed: 'Session removed from history.', toast_hist_cleared: 'Session history cleared.', toast_voice_cleared: 'Voice history cleared.', voice_empty: 'No voice commands recorded yet.',
         dz_del_parakeet: 'Delete Parakeet Ultra Model (~706 MB)', dz_btn_parakeet: 'Delete Model',
         pk_not_downloaded: 'Parakeet: Not downloaded', pk_downloaded: 'Parakeet Ultra v3: Downloaded', pk_error: 'Parakeet: Error', pk_offline: 'Parakeet: Offline',
         btn_download: 'Download', btn_downloaded: 'Downloaded', btn_downloading: 'Downloading...',
@@ -2248,6 +2263,7 @@
         dz_m_pk_title: 'Eliminar Modelo Parakeet Ultra', dz_m_pk_desc: 'Esta acción eliminará permanentemente los archivos del modelo Parakeet Ultra (~706 MB) de tu disco. No se podrá restaurar sin volver a descargarlo.',
         dz_m_sess_title: 'Limpiar Historial de Sesiones', dz_m_sess_desc: 'Esta acción eliminará permanentemente todo el historial de sesiones registradas. Los datos no se podrán recuperar.',
         dz_m_voice_title: 'Eliminar Historial de Voz', dz_m_voice_desc: 'Esta acción eliminará permanentemente todo el historial de dictados por voz y respuestas guardadas. Los datos no se podrán recuperar.',
+        toast_pk_removed: 'Modelo Parakeet Ultra eliminado.', toast_sess_removed: 'Sesión eliminada del historial.', toast_hist_cleared: 'Historial limpiado.', toast_voice_cleared: 'Historial de voz limpiado.', voice_empty: 'Ningún comando de voz registrado aún.',
         dz_del_parakeet: 'Eliminar modelo Parakeet Ultra (~706 MB)', dz_btn_parakeet: 'Eliminar Modelo',
         pk_not_downloaded: 'Parakeet: No descargado', pk_downloaded: 'Parakeet Ultra v3: Descargado', pk_error: 'Parakeet: Error', pk_offline: 'Parakeet: Offline',
         btn_download: 'Descargar', btn_downloaded: 'Descargado', btn_downloading: 'Descargando...',
@@ -2275,6 +2291,7 @@
         dz_m_pk_title: 'Supprimer le modèle Parakeet Ultra', dz_m_pk_desc: 'Cette action supprimera définitivement les fichiers du modèle Parakeet Ultra (~706 Mo) de votre disque. Il faudra le retélécharger pour le restaurer.',
         dz_m_sess_title: 'Effacer l’historique des sessions', dz_m_sess_desc: 'Cette action supprimera définitivement tout l’historique des sessions enregistrées. Les données ne pourront pas être récupérées.',
         dz_m_voice_title: 'Supprimer l’historique vocal', dz_m_voice_desc: 'Cette action supprimera définitivement tout l’historique des dictées vocales et réponses enregistrées. Les données ne pourront pas être récupérées.',
+        toast_pk_removed: 'Modèle Parakeet Ultra supprimé.', toast_sess_removed: 'Session supprimée de l’historique.', toast_hist_cleared: 'Historique effacé.', toast_voice_cleared: 'Historique vocal effacé.', voice_empty: 'Aucune commande vocale enregistrée pour le moment.',
         dz_del_parakeet: 'Supprimer le modèle Parakeet Ultra (~706 Mo)', dz_btn_parakeet: 'Supprimer',
         pk_not_downloaded: 'Parakeet : Non téléchargé', pk_downloaded: 'Parakeet Ultra v3 : Téléchargé', pk_error: 'Parakeet : Erreur', pk_offline: 'Parakeet : Hors ligne',
         btn_download: 'Télécharger', btn_downloaded: 'Téléchargé', btn_downloading: 'Téléchargement...',
@@ -2302,6 +2319,7 @@
         dz_m_pk_title: 'Parakeet Ultra Modell löschen', dz_m_pk_desc: 'Diese Aktion löscht die Parakeet Ultra Modelldateien (~706 MB) dauerhaft von der Festplatte. Eine Wiederherstellung erfordert einen erneuten Download.',
         dz_m_sess_title: 'Sitzungsverlauf löschen', dz_m_sess_desc: 'Diese Aktion löscht den gesamten aufgezeichneten Sitzungsverlauf dauerhaft. Daten können nicht wiederhergestellt werden.',
         dz_m_voice_title: 'Sprachverlauf löschen', dz_m_voice_desc: 'Diese Aktion löscht den gesamten Sprachdiktat-Verlauf und gespeicherte Antworten dauerhaft. Daten können nicht wiederhergestellt werden.',
+        toast_pk_removed: 'Parakeet Ultra Modell entfernt.', toast_sess_removed: 'Sitzung aus dem Verlauf entfernt.', toast_hist_cleared: 'Verlauf gelöscht.', toast_voice_cleared: 'Sprachverlauf gelöscht.', voice_empty: 'Noch keine Sprachbefehle aufgezeichnet.',
         dz_del_parakeet: 'Parakeet Ultra Modell löschen (~706 MB)', dz_btn_parakeet: 'Modell löschen',
         pk_not_downloaded: 'Parakeet: Nicht heruntergeladen', pk_downloaded: 'Parakeet Ultra v3: Heruntergeladen', pk_error: 'Parakeet: Fehler', pk_offline: 'Parakeet: Offline',
         btn_download: 'Herunterladen', btn_downloaded: 'Heruntergeladen', btn_downloading: 'Lädt...',
@@ -2329,6 +2347,7 @@
         dz_m_pk_title: 'Elimina Modello Parakeet Ultra', dz_m_pk_desc: 'Questa azione eliminerà permanentemente i file del modello Parakeet Ultra (~706 MB) dal disco. Sarà necessario scaricarlo nuovamente per ripristinarlo.',
         dz_m_sess_title: 'Cancella Cronologia Sessioni', dz_m_sess_desc: 'Questa azione eliminerà permanentemente tutta la cronologia delle sessioni registrate. I dati non potranno essere recuperati.',
         dz_m_voice_title: 'Elimina Cronologia Vocale', dz_m_voice_desc: 'Questa azione eliminerà permanentemente tutta la cronologia delle dettature vocali e le risposte salvate. I dati non potranno essere recuperati.',
+        toast_pk_removed: 'Modello Parakeet Ultra rimosso.', toast_sess_removed: 'Sessione rimossa dalla cronologia.', toast_hist_cleared: 'Cronologia cancellata.', toast_voice_cleared: 'Cronologia vocale cancellata.', voice_empty: 'Nessun comando vocale ancora registrato.',
         dz_del_parakeet: 'Elimina modello Parakeet Ultra (~706 MB)', dz_btn_parakeet: 'Elimina Modello',
         pk_not_downloaded: 'Parakeet: Non scaricato', pk_downloaded: 'Parakeet Ultra v3: Scaricato', pk_error: 'Parakeet: Errore', pk_offline: 'Parakeet: Offline',
         btn_download: 'Scarica', btn_downloaded: 'Scaricato', btn_downloading: 'Scaricamento...',

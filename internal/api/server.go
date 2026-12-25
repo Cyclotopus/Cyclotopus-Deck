@@ -16,6 +16,7 @@ import (
 
 	"github.com/creack/pty"
 
+	"agent-room"
 	"agent-room/internal/adapter"
 	"agent-room/internal/approval"
 	"agent-room/internal/voice"
@@ -87,9 +88,15 @@ type VoiceEntry struct {
 func NewServer(adaptersDir, webDir string) (*Server, error) {
 	home, _ := os.UserHomeDir()
 	baseDir := filepath.Join(home, ".agent-room")
+	var webFS fs.FS = os.DirFS(webDir)
+	if _, err := os.Stat(webDir); err != nil {
+		if sub, err := fs.Sub(agentroom.EmbeddedAssets, "web"); err == nil {
+			webFS = sub
+		}
+	}
 	s := &Server{
 		adaptersDir:      adaptersDir,
-		webFS:            os.DirFS(webDir),
+		webFS:            webFS,
 		historyPath:      filepath.Join(baseDir, "history.json"),
 		voiceHistoryPath: filepath.Join(baseDir, "voice-history.json"),
 		logsDir:          filepath.Join(baseDir, "logs"),
@@ -495,7 +502,7 @@ func (s *Server) saveHistory(entry HistoryEntry) {
 }
 
 func (s *Server) handleAdapters(w http.ResponseWriter, r *http.Request) {
-	adapters, err := adapter.LoadDir(s.adaptersDir)
+	adapters, err := s.loadAdapters()
 	if err != nil {
 		http.Error(w, err.Error(), http.StatusInternalServerError)
 		return
@@ -516,6 +523,17 @@ func (s *Server) handleAdapters(w http.ResponseWriter, r *http.Request) {
 		})
 	}
 	writeJSON(w, http.StatusOK, out)
+}
+
+func (s *Server) loadAdapters() ([]*adapter.Adapter, error) {
+	if _, err := os.Stat(s.adaptersDir); err == nil {
+		return adapter.LoadDir(s.adaptersDir)
+	}
+	sub, err := fs.Sub(agentroom.EmbeddedAssets, "adapters")
+	if err != nil {
+		return nil, err
+	}
+	return adapter.LoadFS(sub)
 }
 
 func (s *Server) handleMaestro(w http.ResponseWriter, r *http.Request) {
@@ -801,7 +819,7 @@ func (s *Server) handleSSE(w http.ResponseWriter, r *http.Request) {
 }
 
 func (s *Server) startSession(agentID, repo, workdir string) (*managedSession, error) {
-	adapters, err := adapter.LoadDir(s.adaptersDir)
+	adapters, err := s.loadAdapters()
 	if err != nil {
 		return nil, err
 	}
