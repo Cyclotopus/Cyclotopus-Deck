@@ -9,25 +9,157 @@
   <script src="/vendor/xterm.min.js"></script>
   <script src="/vendor/addon-fit.min.js"></script>
   <style>
-    @font-face { font-family: 'PT Mono'; src: url('/vendor/fonts/PTMono-Regular.ttf') format('truetype'); font-weight: 400; font-style: normal; font-display: swap; }
-    @font-face { font-family: 'Prompt'; src: url('/vendor/fonts/prompt/Prompt-Thin.ttf') format('truetype'); font-weight: 100; font-style: normal; font-display: swap; }
-    @font-face { font-family: 'Prompt'; src: url('/vendor/fonts/prompt/Prompt-ThinItalic.ttf') format('truetype'); font-weight: 100; font-style: italic; font-display: swap; }
-    @font-face { font-family: 'Prompt'; src: url('/vendor/fonts/prompt/Prompt-ExtraLight.ttf') format('truetype'); font-weight: 200; font-style: normal; font-display: swap; }
-    @font-face { font-family: 'Prompt'; src: url('/vendor/fonts/prompt/Prompt-ExtraLightItalic.ttf') format('truetype'); font-weight: 200; font-style: italic; font-display: swap; }
-    @font-face { font-family: 'Prompt'; src: url('/vendor/fonts/prompt/Prompt-Light.ttf') format('truetype'); font-weight: 300; font-style: normal; font-display: swap; }
-    @font-face { font-family: 'Prompt'; src: url('/vendor/fonts/prompt/Prompt-LightItalic.ttf') format('truetype'); font-weight: 300; font-style: italic; font-display: swap; }
-    @font-face { font-family: 'Prompt'; src: url('/vendor/fonts/prompt/Prompt-Regular.ttf') format('truetype'); font-weight: 400; font-style: normal; font-display: swap; }
-    @font-face { font-family: 'Prompt'; src: url('/vendor/fonts/prompt/Prompt-Italic.ttf') format('truetype'); font-weight: 400; font-style: italic; font-display: swap; }
-    @font-face { font-family: 'Prompt'; src: url('/vendor/fonts/prompt/Prompt-Medium.ttf') format('truetype'); font-weight: 500; font-style: normal; font-display: swap; }
-    @font-face { font-family: 'Prompt'; src: url('/vendor/fonts/prompt/Prompt-MediumItalic.ttf') format('truetype'); font-weight: 500; font-style: italic; font-display: swap; }
-    @font-face { font-family: 'Prompt'; src: url('/vendor/fonts/prompt/Prompt-SemiBold.ttf') format('truetype'); font-weight: 600; font-style: normal; font-display: swap; }
-    @font-face { font-family: 'Prompt'; src: url('/vendor/fonts/prompt/Prompt-SemiBoldItalic.ttf') format('truetype'); font-weight: 600; font-style: italic; font-display: swap; }
-    @font-face { font-family: 'Prompt'; src: url('/vendor/fonts/prompt/Prompt-Bold.ttf') format('truetype'); font-weight: 700; font-style: normal; font-display: swap; }
-    @font-face { font-family: 'Prompt'; src: url('/vendor/fonts/prompt/Prompt-BoldItalic.ttf') format('truetype'); font-weight: 700; font-style: italic; font-display: swap; }
-    @font-face { font-family: 'Prompt'; src: url('/vendor/fonts/prompt/Prompt-ExtraBold.ttf') format('truetype'); font-weight: 800; font-style: normal; font-display: swap; }
-    @font-face { font-family: 'Prompt'; src: url('/vendor/fonts/prompt/Prompt-ExtraBoldItalic.ttf') format('truetype'); font-weight: 800; font-style: italic; font-display: swap; }
-    @font-face { font-family: 'Prompt'; src: url('/vendor/fonts/prompt/Prompt-Black.ttf') format('truetype'); font-weight: 900; font-style: normal; font-display: swap; }
-    @font-face { font-family: 'Prompt'; src: url('/vendor/fonts/prompt/Prompt-BlackItalic.ttf') format('truetype'); font-weight: 900; font-style: italic; font-display: swap; }
+    @font-face {
+      font-family: 'PT Mono';
+      src: url('/vendor/fonts/PTMono-Regular.ttf') format('truetype');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: 'Prompt';
+      src: url('/vendor/fonts/prompt/Prompt-Thin.ttf') format('truetype');
+      font-weight: 100;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: 'Prompt';
+      src: url('/vendor/fonts/prompt/Prompt-ThinItalic.ttf') format('truetype');
+      font-weight: 100;
+      font-style: italic;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: 'Prompt';
+      src: url('/vendor/fonts/prompt/Prompt-ExtraLight.ttf') format('truetype');
+      font-weight: 200;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: 'Prompt';
+      src: url('/vendor/fonts/prompt/Prompt-ExtraLightItalic.ttf') format('truetype');
+      font-weight: 200;
+      font-style: italic;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: 'Prompt';
+      src: url('/vendor/fonts/prompt/Prompt-Light.ttf') format('truetype');
+      font-weight: 300;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: 'Prompt';
+      src: url('/vendor/fonts/prompt/Prompt-LightItalic.ttf') format('truetype');
+      font-weight: 300;
+      font-style: italic;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: 'Prompt';
+      src: url('/vendor/fonts/prompt/Prompt-Regular.ttf') format('truetype');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: 'Prompt';
+      src: url('/vendor/fonts/prompt/Prompt-Italic.ttf') format('truetype');
+      font-weight: 400;
+      font-style: italic;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: 'Prompt';
+      src: url('/vendor/fonts/prompt/Prompt-Medium.ttf') format('truetype');
+      font-weight: 500;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: 'Prompt';
+      src: url('/vendor/fonts/prompt/Prompt-MediumItalic.ttf') format('truetype');
+      font-weight: 500;
+      font-style: italic;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: 'Prompt';
+      src: url('/vendor/fonts/prompt/Prompt-SemiBold.ttf') format('truetype');
+      font-weight: 600;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: 'Prompt';
+      src: url('/vendor/fonts/prompt/Prompt-SemiBoldItalic.ttf') format('truetype');
+      font-weight: 600;
+      font-style: italic;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: 'Prompt';
+      src: url('/vendor/fonts/prompt/Prompt-Bold.ttf') format('truetype');
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: 'Prompt';
+      src: url('/vendor/fonts/prompt/Prompt-BoldItalic.ttf') format('truetype');
+      font-weight: 700;
+      font-style: italic;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: 'Prompt';
+      src: url('/vendor/fonts/prompt/Prompt-ExtraBold.ttf') format('truetype');
+      font-weight: 800;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: 'Prompt';
+      src: url('/vendor/fonts/prompt/Prompt-ExtraBoldItalic.ttf') format('truetype');
+      font-weight: 800;
+      font-style: italic;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: 'Prompt';
+      src: url('/vendor/fonts/prompt/Prompt-Black.ttf') format('truetype');
+      font-weight: 900;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: 'Prompt';
+      src: url('/vendor/fonts/prompt/Prompt-BlackItalic.ttf') format('truetype');
+      font-weight: 900;
+      font-style: italic;
+      font-display: swap;
+    }
 
     * {
       box-sizing: border-box;
@@ -167,7 +299,7 @@
       font-weight: 600;
     }
 
-    .card-header > div:first-child > div > div {
+    .card-header>div:first-child>div>div {
       font-family: 'PT Mono', monospace;
     }
 
@@ -331,11 +463,11 @@
 
     .agent-meta .bin,
     .history-item span,
-    .history-item > div:first-child > div {
+    .history-item>div:first-child>div {
       font-family: 'PT Mono', monospace;
     }
 
-    .history-item > div:first-child > div {
+    .history-item>div:first-child>div {
       margin-top: 10px;
     }
 
@@ -416,11 +548,35 @@
     }
 
     .card-header {
+      position: relative;
       display: flex;
       justify-content: space-between;
       align-items: center;
       cursor: grab;
       gap: 8px;
+    }
+
+    .card-voice-btn {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .card-close-btn {
+      background: transparent;
+      border-color: transparent;
+      padding: 4px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0.45;
+    }
+
+    .card.focused .card-close-btn {
+      opacity: 0.95;
     }
 
     .resize-x {
@@ -584,7 +740,7 @@
       <div class="nav-tabs">
         <button class="nav-tab active" id="tab-home" onclick="switchView('home')"><img src="/assets/gauge.svg"
             width="15" height="15" alt="" style="filter: invert(1); vertical-align: -2px; margin-right: 5px;" /><span
-            data-i18n="tab_home">Dashboard (Home)</span></button>
+            data-i18n="tab_home">Dashboard</span></button>
         <button class="nav-tab" id="tab-monitor" onclick="switchView('monitor')"><img src="/assets/robot.svg" width="15"
             height="15" alt="" style="filter: invert(1); vertical-align: -2px; margin-right: 5px;" /><span
             data-i18n="tab_monitor">Monitor Ativo</span> (<span id="activeCount">0</span>)</button>
@@ -602,9 +758,6 @@
           src="/assets/folders.svg" width="15" height="15" alt=""
           style="filter: invert(1); vertical-align: -2px; margin-right: 5px;" /><span data-i18n="btn_repo">Repositório /
           Pasta</span></button>
-      <button id="scanBtn" onclick="scanWithFeedback()"><img src="/assets/list-magnifying-glass.svg" width="15"
-          height="15" alt=""
-          style="filter: invert(1); vertical-align: -2px; margin-right: 5px;" /><span>Scan</span></button>
     </div>
   </header>
 
@@ -631,12 +784,11 @@
 
   <!-- MONITOR ATIVO -->
   <section id="view-monitor" style="display:none;">
-    <div
-      style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px;">
-      <button onclick="switchView('home')"><img src="/assets/caret-left.svg" width="14" height="14" alt=""
-          style="filter: invert(1); vertical-align: -2px; margin-right: 4px;" /><span data-i18n="mon_back">Voltar para
-          Home</span></button>
-      <div id="maestroBox" class="maestro-box" onmousedown="focusMaestro()">
+    <div style="display:flex;align-items:center;margin-bottom:14px;gap:10px;">
+      <button onclick="switchView('home')" title="Voltar para Home"
+        style="padding:8px 10px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;"><img
+          src="/assets/caret-left.svg" width="16" height="16" alt="Voltar" style="filter: invert(1);" /></button>
+      <div id="maestroBox" class="maestro-box" onmousedown="focusMaestro()" style="flex:1;">
         <select id="maestroTarget" style="max-width:170px;">
           <option value="@all">@all</option>
         </select>
@@ -650,7 +802,8 @@
       </div>
     </div>
     <div id="grid" class="grid"></div>
-    <div id="empty" class="empty" style="display:none;" data-i18n="mon_empty">Nenhuma sessão ativa. Volte para a Home e
+    <div id="empty" class="empty" style="display:none;" data-i18n="mon_empty">Nenhuma sessão ativa. Volte para a Home
+      e
       clique em "Iniciar Agente".</div>
   </section>
 
@@ -681,6 +834,12 @@
   <section id="view-settings" style="display:none;">
     <div class="settings-box">
       <h2 style="margin:0;" data-i18n="cfg_title">Configurações do Cockpit</h2>
+      <div class="setting-row">
+        <span data-i18n="cfg_scan">Escanear novas instalações de terminal</span>
+        <button id="scanBtn" onclick="scanWithFeedback()"><img src="/assets/list-magnifying-glass.svg" width="15"
+            height="15" alt=""
+            style="filter: invert(1); vertical-align: -2px; margin-right: 5px;" /><span>Scan</span></button>
+      </div>
       <div class="setting-row">
         <span data-i18n="ui_lang">Idioma da interface (i18n)</span>
         <select id="cfgLang" onchange="setLanguage(this.value)">
@@ -1332,6 +1491,7 @@
           if (entry) {
             document.querySelectorAll('.card.focused').forEach(c => c.classList.remove('focused'));
             entry.card.classList.add('focused');
+            updateCardVoiceIcons();
             entry.term.focus();
           }
           return;
@@ -1436,19 +1596,24 @@
 
           const voiceBtn = document.createElement('button');
           voiceBtn.className = 'card-voice-btn';
-          voiceBtn.textContent = '🎙️ Ditar';
-          voiceBtn.title = `Ditar (${formatVoiceKey(voiceKey)})`;
+          voiceBtn.append(createBtnIcon('/assets/microphone-slash.svg'), document.createTextNode(t('btn_dictate')));
+          voiceBtn.title = `${t('btn_dictate')} (${formatVoiceKey(voiceKey)})`;
           voiceBtn.style.display = isVoiceAvailable() ? '' : 'none';
 
           const right = document.createElement('div');
           right.style.cssText = 'display:flex;gap:8px;align-items:center;';
-          const badge = document.createElement('span');
-          badge.id = `badge-${s.id}`;
           const killBtn = document.createElement('button');
-          killBtn.className = 'danger';
-          killBtn.textContent = t('btn_kill');
+          killBtn.className = 'card-close-btn';
+          killBtn.title = t('btn_kill');
+          const closeIcon = document.createElement('img');
+          closeIcon.src = '/assets/x-circle.svg';
+          closeIcon.width = 18;
+          closeIcon.height = 18;
+          closeIcon.alt = t('btn_kill');
+          closeIcon.style.cssText = 'filter: brightness(0) invert(1);';
+          killBtn.appendChild(closeIcon);
           killBtn.addEventListener('click', () => killSession(s.id));
-          right.append(badge, killBtn);
+          right.append(killBtn);
           header.append(left, voiceBtn, right);
 
           const termBox = document.createElement('div');
@@ -1477,6 +1642,7 @@
             document.getElementById('maestroBox').classList.remove('focused');
             document.querySelectorAll('.card.focused').forEach(c => c.classList.remove('focused'));
             card.classList.add('focused');
+            updateCardVoiceIcons();
           };
           card.addEventListener('mousedown', focusCard);
           if (term.textarea) term.textarea.addEventListener('focus', focusCard);
@@ -1613,6 +1779,15 @@
       return (voiceEngine === 'parakeet' && parakeetDownloaded) || (voiceEngine === 'webspeech' && webSpeechSupported);
     }
 
+    function updateCardVoiceIcons() {
+      if (listening) return;
+      document.querySelectorAll('.card-voice-btn').forEach((b) => {
+        const isFocused = b.closest('.card')?.classList.contains('focused');
+        const img = b.querySelector('img');
+        if (img) img.src = isFocused ? '/assets/microphone.svg' : '/assets/microphone-slash.svg';
+      });
+    }
+
     function updateVoiceButtonsVisibility() {
       const show = isVoiceAvailable();
       const maestroBtn = document.getElementById('maestroVoiceBtn');
@@ -1677,7 +1852,8 @@
           btn.append(createBtnIcon('/assets/pencil-line.svg'), document.createTextNode('Transcrevendo...'));
           btn.classList.remove('primary');
         } else {
-          btn.textContent = '🎙️ Ditar';
+          const isFocused = btn.closest('.card')?.classList.contains('focused');
+          btn.append(createBtnIcon(isFocused ? '/assets/microphone.svg' : '/assets/microphone-slash.svg'), document.createTextNode(t('btn_dictate')));
           btn.classList.remove('primary');
         }
       };
@@ -1988,7 +2164,7 @@
 
     const I18N = {
       pt: {
-        tab_home: 'Dashboard (Home)', tab_monitor: 'Monitor Ativo', tab_voice: 'Histórico de Voz', tab_settings: 'Configurações',
+        tab_home: 'Painel', tab_monitor: 'Monitor Ativo', tab_voice: 'Histórico de Voz', tab_settings: 'Configurações',
         ui_lang: 'Idioma da interface (i18n)', cfg_title: 'Configurações', cfg_cols: 'Colunas padrão no Monitor',
         cfg_font: 'Tamanho da fonte do terminal', col_1: '1 Coluna', col_2: '2 Colunas', cfg_voice_engine: 'Motor de voz', cfg_parakeet: 'Modelo Parakeet Ultra (~706 MB)',
         btn_download: 'Baixar', btn_uninstall: 'Desinstalar', cfg_voice_lang: 'Idioma do ditado por voz',
@@ -2002,14 +2178,14 @@
         cols_auto: 'Colunas: Auto', mon_empty: 'Nenhuma sessão ativa. Volte para a Home e clique em "Iniciar Agente".',
         voice_title: 'Histórico de Voz e Pedidos', voice_prompts: 'Somente Pedidos', voice_all: 'Pedidos + Respostas',
         exp_md: 'Exportar .MD', exp_txt: 'Exportar .TXT', exp_json: 'Exportar .JSON', voice_del_sel: 'Apagar Selecionados',
-        btn_start_agent: 'Iniciar Agente', btn_unavail_path: 'Indisponível no PATH', btn_resume: 'Retomar', btn_kill: 'Encerrar',
+        btn_start_agent: 'Iniciar Agente', btn_unavail_path: 'Indisponível no PATH', btn_resume: 'Retomar', btn_kill: 'Encerrar', btn_dictate: 'Ditar',
         dz_del_parakeet: 'Deletar modelo Parakeet Ultra (~706 MB)', dz_btn_parakeet: 'Deletar Modelo',
         pk_not_downloaded: 'Parakeet: Não baixado', pk_downloaded: 'Parakeet Ultra v3: Baixado', pk_error: 'Parakeet: Erro', pk_offline: 'Parakeet: Offline',
         btn_download: 'Baixar', btn_downloaded: 'Baixado', btn_downloading: 'Baixando...',
         badge_installed: 'Instalado', badge_not_found: 'Não encontrado', btn_copy: 'Copiar', btn_delete: 'Apagar'
       },
       en: {
-        tab_home: 'Dashboard (Home)', tab_monitor: 'Active Monitor', tab_voice: 'Voice History', tab_settings: 'Settings',
+        tab_home: 'Dashboard', tab_monitor: 'Active Monitor', tab_voice: 'Voice History', tab_settings: 'Settings',
         ui_lang: 'Interface Language (i18n)', cfg_title: 'Settings', cfg_cols: 'Default Monitor Columns',
         cfg_font: 'Terminal Font Size', col_1: '1 Column', col_2: '2 Columns', cfg_voice_engine: 'Voice Engine', cfg_parakeet: 'Parakeet Ultra Model (~706 MB)',
         btn_download: 'Download', btn_uninstall: 'Uninstall', cfg_voice_lang: 'Voice Dictation Language',
@@ -2023,14 +2199,14 @@
         cols_auto: 'Columns: Auto', mon_empty: 'No active session. Go back Home and click "Start Agent".',
         voice_title: 'Voice & Prompt History', voice_prompts: 'Prompts Only', voice_all: 'Prompts + Responses',
         exp_md: 'Export .MD', exp_txt: 'Export .TXT', exp_json: 'Export .JSON', voice_del_sel: 'Delete Selected',
-        btn_start_agent: 'Start Agent', btn_unavail_path: 'Unavailable in PATH', btn_resume: 'Resume', btn_kill: 'Stop',
+        btn_start_agent: 'Start Agent', btn_unavail_path: 'Unavailable in PATH', btn_resume: 'Resume', btn_kill: 'Stop', btn_dictate: 'Dictate',
         dz_del_parakeet: 'Delete Parakeet Ultra Model (~706 MB)', dz_btn_parakeet: 'Delete Model',
         pk_not_downloaded: 'Parakeet: Not downloaded', pk_downloaded: 'Parakeet Ultra v3: Downloaded', pk_error: 'Parakeet: Error', pk_offline: 'Parakeet: Offline',
         btn_download: 'Download', btn_downloaded: 'Downloaded', btn_downloading: 'Downloading...',
         badge_installed: 'Installed', badge_not_found: 'Not found', btn_copy: 'Copy', btn_delete: 'Delete'
       },
       es: {
-        tab_home: 'Panel (Inicio)', tab_monitor: 'Monitor Activo', tab_voice: 'Historial de Voz', tab_settings: 'Configuración',
+        tab_home: 'Tablero', tab_monitor: 'Monitor Activo', tab_voice: 'Historial de Voz', tab_settings: 'Configuración',
         ui_lang: 'Idioma de la interfaz (i18n)', cfg_title: 'Configuración', cfg_cols: 'Columnas predeterminadas',
         cfg_font: 'Tamaño de fuente', col_1: '1 Columna', col_2: '2 Columnas', cfg_voice_engine: 'Motor de voz', cfg_parakeet: 'Modelo Parakeet Ultra (~706 MB)',
         btn_download: 'Descargar', btn_uninstall: 'Desinstalar', cfg_voice_lang: 'Idioma de dictado',
@@ -2044,7 +2220,7 @@
         cols_auto: 'Columnas: Auto', mon_empty: 'Ninguna sesión activa. Vuelve al Inicio y haz clic en "Iniciar Agente".',
         voice_title: 'Historial de Voz y Pedidos', voice_prompts: 'Solo Pedidos', voice_all: 'Pedidos + Respuestas',
         exp_md: 'Exportar .MD', exp_txt: 'Exportar .TXT', exp_json: 'Exportar .JSON', voice_del_sel: 'Borrar Seleccionados',
-        btn_start_agent: 'Iniciar Agente', btn_unavail_path: 'No disponible en PATH', btn_resume: 'Reanudar', btn_kill: 'Finalizar',
+        btn_start_agent: 'Iniciar Agente', btn_unavail_path: 'No disponible en PATH', btn_resume: 'Reanudar', btn_kill: 'Finalizar', btn_dictate: 'Dictar',
         dz_del_parakeet: 'Eliminar modelo Parakeet Ultra (~706 MB)', dz_btn_parakeet: 'Eliminar Modelo',
         pk_not_downloaded: 'Parakeet: No descargado', pk_downloaded: 'Parakeet Ultra v3: Descargado', pk_error: 'Parakeet: Error', pk_offline: 'Parakeet: Offline',
         btn_download: 'Descargar', btn_downloaded: 'Descargado', btn_downloading: 'Descargando...',
@@ -2065,14 +2241,14 @@
         cols_auto: 'Colonnes : Auto', mon_empty: 'Aucune session active. Retournez à l’accueil et cliquez sur "Démarrer l’agent".',
         voice_title: 'Historique Vocal et Requêtes', voice_prompts: 'Requêtes uniquement', voice_all: 'Requêtes + Réponses',
         exp_md: 'Exporter .MD', exp_txt: 'Exporter .TXT', exp_json: 'Exporter .JSON', voice_del_sel: 'Supprimer la sélection',
-        btn_start_agent: 'Démarrer l’agent', btn_unavail_path: 'Indisponible dans le PATH', btn_resume: 'Reprendre', btn_kill: 'Arrêter',
+        btn_start_agent: 'Démarrer l’agent', btn_unavail_path: 'Indisponible dans le PATH', btn_resume: 'Reprendre', btn_kill: 'Arrêter', btn_dictate: 'Dicter',
         dz_del_parakeet: 'Supprimer le modèle Parakeet Ultra (~706 Mo)', dz_btn_parakeet: 'Supprimer',
         pk_not_downloaded: 'Parakeet : Non téléchargé', pk_downloaded: 'Parakeet Ultra v3 : Téléchargé', pk_error: 'Parakeet : Erreur', pk_offline: 'Parakeet : Hors ligne',
         btn_download: 'Télécharger', btn_downloaded: 'Téléchargé', btn_downloading: 'Téléchargement...',
         badge_installed: 'Installé', badge_not_found: 'Introuvable', btn_copy: 'Copier', btn_delete: 'Supprimer'
       },
       de: {
-        tab_home: 'Dashboard (Start)', tab_monitor: 'Aktiver Monitor', tab_voice: 'Sprachverlauf', tab_settings: 'Einstellungen',
+        tab_home: 'Übersicht', tab_monitor: 'Aktiver Monitor', tab_voice: 'Sprachverlauf', tab_settings: 'Einstellungen',
         ui_lang: 'Oberflächensprache (i18n)', cfg_title: 'Einstellungen', cfg_cols: 'Standardspalten',
         cfg_font: 'Schriftgröße', col_1: '1 Spalte', col_2: '2 Spalten', cfg_voice_engine: 'Sprach-Engine', cfg_parakeet: 'Parakeet Ultra Modell (~706 MB)',
         btn_download: 'Herunterladen', btn_uninstall: 'Deinstallieren', cfg_voice_lang: 'Diktiersprache',
@@ -2086,14 +2262,14 @@
         cols_auto: 'Spalten: Auto', mon_empty: 'Keine aktive Sitzung. Gehen Sie zurück und klicken Sie auf "Agent starten".',
         voice_title: 'Sprach- & Befehlsverlauf', voice_prompts: 'Nur Befehle', voice_all: 'Befehle + Antworten',
         exp_md: '.MD exportieren', exp_txt: '.TXT exportieren', exp_json: '.JSON exportieren', voice_del_sel: 'Auswahl löschen',
-        btn_start_agent: 'Agent starten', btn_unavail_path: 'Nicht im PATH verfügbar', btn_resume: 'Fortsetzen', btn_kill: 'Beenden',
+        btn_start_agent: 'Agent starten', btn_unavail_path: 'Nicht im PATH verfügbar', btn_resume: 'Fortsetzen', btn_kill: 'Beenden', btn_dictate: 'Diktieren',
         dz_del_parakeet: 'Parakeet Ultra Modell löschen (~706 MB)', dz_btn_parakeet: 'Modell löschen',
         pk_not_downloaded: 'Parakeet: Nicht heruntergeladen', pk_downloaded: 'Parakeet Ultra v3: Heruntergeladen', pk_error: 'Parakeet: Fehler', pk_offline: 'Parakeet: Offline',
         btn_download: 'Herunterladen', btn_downloaded: 'Heruntergeladen', btn_downloading: 'Lädt...',
         badge_installed: 'Installiert', badge_not_found: 'Nicht gefunden', btn_copy: 'Kopieren', btn_delete: 'Löschen'
       },
       it: {
-        tab_home: 'Dashboard (Home)', tab_monitor: 'Monitor Attivo', tab_voice: 'Cronologia Voce', tab_settings: 'Impostazioni',
+        tab_home: 'Cruscotto', tab_monitor: 'Monitor Attivo', tab_voice: 'Cronologia Voce', tab_settings: 'Impostazioni',
         ui_lang: 'Lingua interfaccia (i18n)', cfg_title: 'Impostazioni', cfg_cols: 'Colonne predefinite',
         cfg_font: 'Dimensione font', col_1: '1 Colonna', col_2: '2 Colonne', cfg_voice_engine: 'Motore vocale', cfg_parakeet: 'Modello Parakeet Ultra (~706 MB)',
         btn_download: 'Scarica', btn_uninstall: 'Disinstalla', cfg_voice_lang: 'Lingua dettatura',
@@ -2107,7 +2283,7 @@
         cols_auto: 'Colonne: Auto', mon_empty: 'Nessuna sessione attiva. Torna alla Home e clicca su "Avvia Agente".',
         voice_title: 'Cronologia Voce e Richieste', voice_prompts: 'Solo Richieste', voice_all: 'Richieste + Risposte',
         exp_md: 'Esporta .MD', exp_txt: 'Esporta .TXT', exp_json: 'Esporta .JSON', voice_del_sel: 'Elimina Selezionati',
-        btn_start_agent: 'Avvia Agente', btn_unavail_path: 'Non disponibile nel PATH', btn_resume: 'Riprendi', btn_kill: 'Termina',
+        btn_start_agent: 'Avvia Agente', btn_unavail_path: 'Non disponibile nel PATH', btn_resume: 'Riprendi', btn_kill: 'Termina', btn_dictate: 'Dettare',
         dz_del_parakeet: 'Elimina modello Parakeet Ultra (~706 MB)', dz_btn_parakeet: 'Elimina Modello',
         pk_not_downloaded: 'Parakeet: Non scaricato', pk_downloaded: 'Parakeet Ultra v3: Scaricato', pk_error: 'Parakeet: Errore', pk_offline: 'Parakeet: Offline',
         btn_download: 'Scarica', btn_downloaded: 'Scaricato', btn_downloading: 'Scaricamento...',
