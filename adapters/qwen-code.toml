@@ -6,6 +6,7 @@ name = "Qwen Code"
 category = "cli_tui"
 binary = "qwen"
 args = []
+chat_args = ["-p", "{prompt}"]
 env_passthrough = ["DASHSCOPE_API_KEY"]
 
 [transport]
