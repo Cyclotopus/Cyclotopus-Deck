@@ -23,6 +23,20 @@ Cockpit local-first em Go (tmux + Web PTY) para gerenciar agentes de IA com voz 
 - `sherpa-onnx` (opcional, para voz offline no Mac de dev: `pipx install sherpa-onnx && pipx inject sherpa-onnx click`)
 
 ## Como rodar
+
+### Opção A: Binário Pré-compilado (macOS, Linux, Windows)
+Baixe o binário para o seu sistema em [GitHub Releases](https://github.com/flavioconca/cyclotopus-deck/releases/latest):
+- **macOS (Apple Silicon):** `cyclotopus-deck-darwin-arm64`
+- **macOS (Intel):** `cyclotopus-deck-darwin-amd64`
+- **Linux (x86_64 / ARM64):** `cyclotopus-deck-linux-amd64` / `cyclotopus-deck-linux-arm64`
+- **Windows (x86_64):** `cyclotopus-deck-windows-amd64.exe`
+
+```bash
+chmod +x cyclotopus-deck-darwin-arm64   # macOS / Linux
+./cyclotopus-deck-darwin-arm64
+```
+
+### Opção B: A partir do código-fonte
 ```bash
 go run ./cmd/agentd
 ```

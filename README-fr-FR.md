@@ -13,6 +13,20 @@ Cockpit local-first en Go (tmux + Web PTY) pour gérer des agents IA avec voix h
 - **CLI / TUI (`go run ./cmd/agentctl`) :** `scan`, `sessions`, `start`, `attach`, `kill` sur `tmux`.
 
 ## Démarrage rapide
+
+### Option A : Binaire Précompilé (macOS, Linux, Windows)
+Téléchargez le binaire pour votre système depuis [GitHub Releases](https://github.com/flavioconca/cyclotopus-deck/releases/latest) :
+- **macOS (Apple Silicon) :** `cyclotopus-deck-darwin-arm64`
+- **macOS (Intel) :** `cyclotopus-deck-darwin-amd64`
+- **Linux (x86_64 / ARM64) :** `cyclotopus-deck-linux-amd64` / `cyclotopus-deck-linux-arm64`
+- **Windows (x86_64) :** `cyclotopus-deck-windows-amd64.exe`
+
+```bash
+chmod +x cyclotopus-deck-darwin-arm64   # macOS / Linux
+./cyclotopus-deck-darwin-arm64
+```
+
+### Option B : Depuis les sources
 ```bash
 go run ./cmd/agentd
 ```
