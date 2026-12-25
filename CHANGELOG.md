@@ -4,10 +4,20 @@ Todas as mudanças notáveis deste projeto serão documentadas neste arquivo, se
 
 ## [0.3.2] - 2026-12-25
 
+### Adicionado
+- **`web/index.html`:** adicionado botão **Selecionar Todas** (`toggleSelectAllVoice()`) no Histórico de Voz para marcar/desmarcar todas as conversas de uma vez antes de exportar ou apagar.
+
 ### Corrigido
+- **`web/index.html`:** detecção automática de disponibilidade de voz (`detectVoiceCapabilities` e `isVoiceAvailable`): oculta a opção `Web Speech API (Online)` no seletor quando offline ou em navegadores sem suporte (Brave/Arc), faz fallback para `parakeet` e oculta os botões de microfone/ditado no Maestro e nos cards de sessão quando nenhum motor de voz estiver disponível.
+- **`web/index.html`:** tratado erro `network` e `not-allowed` na Web Speech API (`recognition.onerror`), resetando o estado do botão e orientando o uso do motor **Parakeet Ultra (Offline)** nas Configurações.
 - **`web/index.html`:** adicionados atributos `data-i18n` faltantes nas opções de colunas (`col_1`, `col_2`) e no botão `Gravar Atalho` (`btn_record_key`) para tradução completa em todos os idiomas, além da tradução completa das telas **Home** (incluindo badges `Instalado`/`Não encontrado`), **Monitor Ativo** (incluindo barra do Maestro e botões de sessão), **Histórico de Voz** (incluindo `Copiar`/`Apagar`), **Configurações** (selo/botão do Parakeet e Danger Zone) e botão **Repositório / Pasta** nos 6 idiomas suportados.
 
 ### Alterado
+- **`web/index.html`:** nos cards de agentes instalados na Home, removida a tag verde `Instalado` e exibido o ícone SVG do agente (`agent--agy.svg`, `agent--claude-code.svg`, `agent--openai-codex.svg` ou `robot.svg` como fallback).
+- **`web/index.html`:** nos cards de agentes instalados na Home, substituído `${a.binary} (${a.id})` por `@${a.id}` para exibir exatamente a menção usada no Maestro.
+- **`web/index.html`:** ampliadas as opções de idioma do ditado por voz (`#cfgVoiceLang`) para incluir `pt-PT`, `en-GB`, `fr-FR`, `de-DE`, `it-IT`, `nl-NL`, `pl-PL`, `ru-RU`, `tr-TR`, `ja-JP`, `ko-KR`, `zh-CN`, `ar-SA` e `hi-IN`.
+- **`web/index.html`:** redesenhado o modal de download do Parakeet Ultra (`#downloadModal`) com ícone de microfone, subtítulo `STT Offline • v3 Multilíngue`, barra de progresso com transição suave, status dinâmico (`Progresso` / `Concluído`) e botão primário **Concluir**.
+- **`web/index.html`:** substituído o ícone/emoji do `#repoBtn` por `folders.svg` e adicionados ícones SVG locais aos botões `#scanBtn` (`list-magnifying-glass.svg`), **Retomar** (`arrow-clockwise.svg`) e **Iniciar Agente** (`play.svg`).
 - **`web/index.html`:** adicionados ícones SVG locais de `web/assets/` nos botões principais da barra superior (`gauge.svg` em Dashboard, `robot.svg` em Monitor Ativo, `user-sound.svg` em Histórico de Voz, `gear-six.svg` em Configurações e `folder-open.svg` em Repositório / Pasta).
 - **`web/index.html`:** movido o botão de deletar o modelo Parakeet Ultra para a **Danger Zone**, bloqueando o botão de download após baixado (`Baixado`) com indicação do modelo instalado, movido o selo `#voicePill` (`Parakeet: Não baixado` / `Parakeet Ultra v3: Baixado`) do cabeçalho para frente do botão **Baixar** nas Configurações, e adicionado modal de confirmação estilo GitHub (`#dangerConfirmModal`) exigindo digitação da frase de confirmação para deletar o modelo (`Parakeet-Ultra-Model`), limpar sessões (`clear all sessions`) e apagar histórico de voz (`delete all voice history`).
 
@@ -22,6 +32,9 @@ Todas as mudanças notáveis deste projeto serão documentadas neste arquivo, se
 - **Maestro (`POST /api/maestro`):** barra unificada no Monitor Ativo com seletor `@all` / `@<agente>` e microfone SVG local (`web/assets/microphone.svg`).
 - **Gerenciamento de Histórico e Configurações:** Danger Zone nas Configurações, exclusão individual (`⋮`) no histórico de sessões, captura de resposta limpa do `xterm.js` com idle-debounce e exportação em `.MD`, `.TXT` e `.JSON`.
 - **Abertura automática no navegador:** `cmd/agentd` abre `http://127.0.0.1:7777` automaticamente ao iniciar (com flag `-no-open`).
+
+### Adicionado
+- **`web/index.html`:** adicionado botão **Selecionar Todas** (`toggleSelectAllVoice()`) no Histórico de Voz para marcar/desmarcar todas as conversas de uma vez antes de exportar ou apagar.
 
 ### Corrigido
 - **SSE multiplexado (`web/index.html`):** unificado todo o streaming de PTY em um único `EventSource('/api/events')` com fechamento no `beforeunload`, eliminando o travamento de requisições `fetch` causado pelo limite de 6 conexões HTTP/1.1 do navegador.

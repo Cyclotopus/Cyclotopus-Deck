@@ -41,6 +41,7 @@
       flex-wrap: wrap;
       min-width: 0;
     }
+
     .header-center {
       display: flex;
       align-items: center;
@@ -462,17 +463,29 @@
     </div>
     <div class="header-center">
       <div class="nav-tabs">
-        <button class="nav-tab active" id="tab-home" onclick="switchView('home')"><img src="/assets/gauge.svg" width="15" height="15" alt="" style="filter: invert(1); vertical-align: -2px; margin-right: 5px;" /><span data-i18n="tab_home">Dashboard (Home)</span></button>
-        <button class="nav-tab" id="tab-monitor" onclick="switchView('monitor')"><img src="/assets/robot.svg" width="15" height="15" alt="" style="filter: invert(1); vertical-align: -2px; margin-right: 5px;" /><span data-i18n="tab_monitor">Monitor Ativo</span> (<span
-            id="activeCount">0</span>)</button>
-        <button class="nav-tab" id="tab-voice" onclick="switchView('voice')"><img src="/assets/user-sound.svg" width="15" height="15" alt="" style="filter: invert(1); vertical-align: -2px; margin-right: 5px;" /><span data-i18n="tab_voice">Histórico de Voz</span></button>
-        <button class="nav-tab" id="tab-settings" onclick="switchView('settings')"><img src="/assets/gear-six.svg" width="15" height="15" alt="" style="filter: invert(1); vertical-align: -2px; margin-right: 5px;" /><span data-i18n="tab_settings">Configurações</span></button>
+        <button class="nav-tab active" id="tab-home" onclick="switchView('home')"><img src="/assets/gauge.svg"
+            width="15" height="15" alt="" style="filter: invert(1); vertical-align: -2px; margin-right: 5px;" /><span
+            data-i18n="tab_home">Dashboard (Home)</span></button>
+        <button class="nav-tab" id="tab-monitor" onclick="switchView('monitor')"><img src="/assets/robot.svg" width="15"
+            height="15" alt="" style="filter: invert(1); vertical-align: -2px; margin-right: 5px;" /><span
+            data-i18n="tab_monitor">Monitor Ativo</span> (<span id="activeCount">0</span>)</button>
+        <button class="nav-tab" id="tab-voice" onclick="switchView('voice')"><img src="/assets/user-sound.svg"
+            width="15" height="15" alt="" style="filter: invert(1); vertical-align: -2px; margin-right: 5px;" /><span
+            data-i18n="tab_voice">Histórico de Voz</span></button>
+        <button class="nav-tab" id="tab-settings" onclick="switchView('settings')"><img src="/assets/gear-six.svg"
+            width="15" height="15" alt="" style="filter: invert(1); vertical-align: -2px; margin-right: 5px;" /><span
+            data-i18n="tab_settings">Configurações</span></button>
       </div>
       <span id="pendingPill" class="pill warn" style="display:none;">0 aprovações</span>
     </div>
     <div class="controls">
-      <button id="repoBtn" onclick="openRepoModal()" title="Selecionar pasta local ou clonar repositório GitHub"><img src="/assets/folder-open.svg" width="15" height="15" alt="" style="filter: invert(1); vertical-align: -2px; margin-right: 5px;" /><span data-i18n="btn_repo">Repositório / Pasta</span></button>
-      <button id="scanBtn" onclick="scanWithFeedback()">Scan</button>
+      <button id="repoBtn" onclick="openRepoModal()" title="Selecionar pasta local ou clonar repositório GitHub"><img
+          src="/assets/folders.svg" width="15" height="15" alt=""
+          style="filter: invert(1); vertical-align: -2px; margin-right: 5px;" /><span data-i18n="btn_repo">Repositório /
+          Pasta</span></button>
+      <button id="scanBtn" onclick="scanWithFeedback()"><img src="/assets/list-magnifying-glass.svg" width="15"
+          height="15" alt=""
+          style="filter: invert(1); vertical-align: -2px; margin-right: 5px;" /><span>Scan</span></button>
     </div>
   </header>
 
@@ -486,7 +499,8 @@
     <div
       style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:12px;flex-wrap:wrap;">
       <h2 style="margin:0;" data-i18n="home_installed">Agentes Instalados (PATH)</h2>
-      <input id="agentSearch" data-i18n-placeholder="home_filter" placeholder="Filtrar agente..." oninput="renderCatalog()" style="width:220px;" />
+      <input id="agentSearch" data-i18n-placeholder="home_filter" placeholder="Filtrar agente..."
+        oninput="renderCatalog()" style="width:220px;" />
     </div>
     <div id="catalogInstalled" class="catalog-grid"></div>
 
@@ -505,8 +519,8 @@
         <select id="maestroTarget" style="max-width:170px;">
           <option value="@all">@all</option>
         </select>
-        <input id="maestroInput" style="flex:1;border:none;background:transparent;"
-          data-i18n-placeholder="maestro_ph" placeholder="Maestro: digite a ordem (Enter para enviar)" onkeydown="if(event.key==='Enter') sendMaestro()" />
+        <input id="maestroInput" style="flex:1;border:none;background:transparent;" data-i18n-placeholder="maestro_ph"
+          placeholder="Maestro: digite a ordem (Enter para enviar)" onkeydown="if(event.key==='Enter') sendMaestro()" />
         <button id="maestroVoiceBtn" onclick="toggleVoice('__maestro__')" title="Ditar no Maestro"
           style="display:flex;align-items:center;padding:6px 8px;">
           <img src="/assets/microphone.svg" width="16" height="16" alt="Ditar" style="filter: invert(1);" />
@@ -522,7 +536,8 @@
       </div>
     </div>
     <div id="grid" class="grid"></div>
-    <div id="empty" class="empty" style="display:none;" data-i18n="mon_empty">Nenhuma sessão ativa. Volte para a Home e clique em "Iniciar Agente".</div>
+    <div id="empty" class="empty" style="display:none;" data-i18n="mon_empty">Nenhuma sessão ativa. Volte para a Home e
+      clique em "Iniciar Agente".</div>
   </section>
 
   <!-- HISTÓRICO DE VOZ / PEDIDOS -->
@@ -538,6 +553,8 @@
         <button onclick="exportVoiceHistory('md')" data-i18n="exp_md">Exportar .MD</button>
         <button onclick="exportVoiceHistory('txt')" data-i18n="exp_txt">Exportar .TXT</button>
         <button onclick="exportVoiceHistory('json')" data-i18n="exp_json">Exportar .JSON</button>
+        <button id="voiceSelectAllBtn" onclick="toggleSelectAllVoice()" data-i18n="voice_sel_all">Selecionar
+          Todas</button>
         <button class="danger" onclick="deleteSelectedVoice()" data-i18n="voice_del_sel">Apagar Selecionados</button>
       </div>
     </div>
@@ -593,8 +610,22 @@
         <span data-i18n="cfg_voice_lang">Idioma do ditado por voz</span>
         <select id="cfgVoiceLang" onchange="saveSettings()">
           <option value="pt-BR">Português (BR)</option>
+          <option value="pt-PT">Português (PT)</option>
           <option value="en-US">English (US)</option>
+          <option value="en-GB">English (UK)</option>
           <option value="es-ES">Español</option>
+          <option value="fr-FR">Français</option>
+          <option value="de-DE">Deutsch</option>
+          <option value="it-IT">Italiano</option>
+          <option value="nl-NL">Nederlands</option>
+          <option value="pl-PL">Polski</option>
+          <option value="ru-RU">Русский</option>
+          <option value="tr-TR">Türkçe</option>
+          <option value="ja-JP">日本語</option>
+          <option value="ko-KR">한국어</option>
+          <option value="zh-CN">中文 (简体)</option>
+          <option value="ar-SA">العربية</option>
+          <option value="hi-IN">हिन्दी</option>
         </select>
       </div>
       <div class="setting-row">
@@ -622,15 +653,18 @@
       <h2 style="margin:0;color:#f87171;" data-i18n="dz_title">Danger Zone</h2>
       <div class="setting-row">
         <span data-i18n="dz_clear_sess">Limpar todo o histórico de sessões</span>
-        <button class="danger" onclick="confirmDangerAction('sessions')" data-i18n="dz_btn_sess">Limpar Histórico</button>
+        <button class="danger" onclick="confirmDangerAction('sessions')" data-i18n="dz_btn_sess">Limpar
+          Histórico</button>
       </div>
       <div class="setting-row">
         <span data-i18n="dz_clear_voice">Apagar todo o histórico de voz e pedidos</span>
-        <button class="danger" onclick="confirmDangerAction('voice')" data-i18n="dz_btn_voice">Apagar Histórico de Voz</button>
+        <button class="danger" onclick="confirmDangerAction('voice')" data-i18n="dz_btn_voice">Apagar Histórico de
+          Voz</button>
       </div>
       <div class="setting-row" id="dzParakeetRow">
         <span data-i18n="dz_del_parakeet">Deletar modelo Parakeet Ultra (~706 MB)</span>
-        <button id="removeParakeetBtn" class="danger" onclick="confirmDangerAction('parakeet')" data-i18n="dz_btn_parakeet" disabled>Deletar Modelo</button>
+        <button id="removeParakeetBtn" class="danger" onclick="confirmDangerAction('parakeet')"
+          data-i18n="dz_btn_parakeet" disabled>Deletar Modelo</button>
       </div>
     </div>
   </section>
@@ -640,14 +674,17 @@
       <h3 id="dangerConfirmTitle" style="margin:0;color:#f87171;">Confirmar exclusão</h3>
       <p id="dangerConfirmDesc" style="margin:0;font-size:13px;color:#d1d5db;line-height:1.45;"></p>
       <div style="font-size:12px;color:#9ca3af;">
-        Digite <code id="dangerConfirmPhrase" style="background:#111827;color:#fca5a5;padding:2px 6px;border-radius:4px;border:1px solid #374151;user-select:all;"></code> para confirmar:
+        Digite <code id="dangerConfirmPhrase"
+          style="background:#111827;color:#fca5a5;padding:2px 6px;border-radius:4px;border:1px solid #374151;user-select:all;"></code>
+        para confirmar:
       </div>
       <input type="text" id="dangerConfirmInput" autocomplete="off" spellcheck="false"
         oninput="checkDangerConfirmInput()"
         style="width:100%;box-sizing:border-box;padding:8px 10px;background:#111827;color:#f3f4f6;border:1px solid #374151;border-radius:6px;font-size:13px;" />
       <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:4px;">
         <button onclick="closeDangerConfirmModal()">Cancelar</button>
-        <button id="dangerConfirmBtn" class="danger" disabled onclick="executeDangerAction()">Confirmar e Deletar</button>
+        <button id="dangerConfirmBtn" class="danger" disabled onclick="executeDangerAction()">Confirmar e
+          Deletar</button>
       </div>
     </div>
   </div>
@@ -695,16 +732,30 @@
   </div>
 
   <div id="downloadModal" class="modal-backdrop">
-    <div class="modal-box">
-      <h2 style="margin:0;">Baixando Parakeet Ultra</h2>
-      <div style="font-size:13px;color:#9ca3af;">Aguarde, não feche esta janela. Se a internet oscilar, o download
-        retoma automaticamente.</div>
-      <div class="progress-track">
-        <div id="modalProgress" class="progress-fill"></div>
+    <div class="modal-box" style="gap:14px;">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <div
+          style="width:36px;height:36px;border-radius:10px;background:rgba(35,134,54,0.16);border:1px solid rgba(63,185,80,0.35);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+          <img src="/assets/microphone.svg" width="18" height="18" alt="" style="filter:invert(1);" />
+        </div>
+        <div>
+          <h2 id="downloadModalTitle" style="margin:0;font-size:16px;">Baixando Parakeet Ultra</h2>
+          <div style="font-size:11px;color:#3fb950;font-weight:600;margin-top:2px;">STT Offline • v3 Multilíngue</div>
+        </div>
       </div>
-      <div id="modalPct" style="font-size:13px;font-weight:600;">0%</div>
-      <button id="modalCloseBtn" style="display:none;"
-        onclick="document.getElementById('downloadModal').style.display='none'">Fechar</button>
+      <div id="downloadModalDesc" style="font-size:13px;color:#9ca3af;line-height:1.45;">Aguarde, não feche esta janela.
+        Se a internet oscilar, o download retoma automaticamente.</div>
+      <div style="display:flex;flex-direction:column;gap:6px;">
+        <div class="progress-track" style="height:10px;">
+          <div id="modalProgress" class="progress-fill" style="transition:width 0.25s ease;"></div>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;">
+          <span id="downloadModalStatus" style="color:#9ca3af;">Progresso</span>
+          <span id="modalPct" style="font-weight:600;color:#e6edf3;">0%</span>
+        </div>
+      </div>
+      <button id="modalCloseBtn" class="primary" style="display:none;width:100%;justify-content:center;"
+        onclick="document.getElementById('downloadModal').style.display='none'">Concluir</button>
     </div>
   </div>
 
@@ -714,6 +765,8 @@
     let starting = false;
     let fontSize = parseInt(localStorage.getItem('cockpit_font') || '13', 10);
     let voiceEngine = localStorage.getItem('cockpit_voice_engine') || 'parakeet';
+    let parakeetDownloaded = false;
+    let webSpeechSupported = false;
     let voiceLang = localStorage.getItem('cockpit_voice_lang') || 'en-US';
     let voiceKey = localStorage.getItem('cockpit_voice_key') || 'alt+space';
     let saveVoiceHist = localStorage.getItem('cockpit_save_voice') !== 'false';
@@ -766,8 +819,9 @@
       document.getElementById('repoModal').style.display = 'none';
       const wd = document.getElementById('workdirInput').value.trim();
       const rp = document.getElementById('repoInput').value.trim();
-      const label = rp || (wd ? wd.split('/').filter(Boolean).pop() : 'Repositório / Pasta');
-      document.getElementById('repoBtn').textContent = `📁 ${label}`;
+      const label = rp || (wd ? wd.split('/').filter(Boolean).pop() : t('btn_repo'));
+      const repoLabel = document.querySelector('#repoBtn span');
+      if (repoLabel) repoLabel.textContent = label;
     }
 
     async function cloneRepo() {
@@ -851,6 +905,8 @@
         const res = await fetch('/api/voice/status');
         if (!res.ok) throw new Error('status');
         const st = await res.json();
+        parakeetDownloaded = !!st.downloaded;
+        updateVoiceButtonsVisibility();
         if (st.downloaded) {
           pill.textContent = t('pk_downloaded');
           pill.className = 'pill ok';
@@ -862,7 +918,13 @@
           rmBtn.disabled = false;
           fill.style.width = '100%';
           pct.textContent = '100%';
-          closeBtn.style.display = 'inline-block';
+          const mTitle = document.getElementById('downloadModalTitle');
+          const mDesc = document.getElementById('downloadModalDesc');
+          const mStatus = document.getElementById('downloadModalStatus');
+          if (mTitle) mTitle.textContent = 'Parakeet Ultra pronto';
+          if (mDesc) mDesc.textContent = 'Modelo instalado localmente e pronto para ditado offline.';
+          if (mStatus) mStatus.textContent = 'Concluído';
+          closeBtn.style.display = 'inline-flex';
         } else if (st.downloading) {
           pill.textContent = `Parakeet: ${st.progress}%`;
           pill.className = 'pill warn';
@@ -895,11 +957,13 @@
       document.getElementById('modalCloseBtn').style.display = 'none';
       await fetch('/api/voice/download', { method: 'POST' });
       refreshParakeetStatus();
+      detectVoiceCapabilities();
     }
 
     async function removeParakeet() {
       await fetch('/api/voice/model', { method: 'DELETE' });
       refreshParakeetStatus();
+      detectVoiceCapabilities();
       showToast('Modelo Parakeet Ultra removido.');
     }
 
@@ -959,16 +1023,27 @@
 
     async function scanWithFeedback() {
       const btn = document.getElementById('scanBtn');
+      const label = btn.querySelector('span');
       btn.disabled = true;
-      btn.textContent = 'Escaneando...';
+      if (label) label.textContent = 'Escaneando...';
       try {
         const data = await loadAdapters();
         const inst = data.filter(a => a.installed).length;
         showToast(`Scan concluído: ${data.length} verificados • ${inst} instalados • ${data.length - inst} não encontrados.`);
       } finally {
         btn.disabled = false;
-        btn.textContent = 'Scan';
+        if (label) label.textContent = 'Scan';
       }
+    }
+
+    function createBtnIcon(src) {
+      const img = document.createElement('img');
+      img.src = src;
+      img.width = 15;
+      img.height = 15;
+      img.alt = '';
+      img.style.cssText = 'filter: invert(1); vertical-align: -2px; margin-right: 5px;';
+      return img;
     }
 
     async function loadAdapters() {
@@ -978,6 +1053,25 @@
       return allAdapters;
     }
 
+    const AGENT_ICONS = {
+      aider: '/assets/agent--aider-agent.svg',
+      'amazon-q': '/assets/agent--amazon-q-dev.svg',
+      antigravity: '/assets/agent--agy.svg',
+      'claude-code': '/assets/agent--claude-code.svg',
+      cline: '/assets/agent--cline.svg',
+      codex: '/assets/agent--openai-codex.svg',
+      cursor: '/assets/agent--cursor.svg',
+      'gemini-cli': '/assets/agent--gemini-cli.png',
+      'github-copilot': '/assets/agent-github-copilot.svg',
+      goose: '/assets/agent--goose.png',
+      'grok-build': '/assets/agent--grok-build.svg',
+      hermes: '/assets/agent--hermes.svg',
+      'kimi-code': '/assets/agent--kimi-code.svg',
+      opencode: '/assets/agent--opencode.svg',
+      'qwen-code': '/assets/agent--qwen-code.svg',
+      windsurf: '/assets/agent-windsurf.svg',
+    };
+
     function buildAgentCard(a) {
       const card = document.createElement('div');
       card.className = 'agent-card';
@@ -986,22 +1080,25 @@
       top.style.cssText = 'display:flex;justify-content:space-between;align-items:center;gap:8px;';
       const title = document.createElement('strong');
       title.textContent = a.name;
-      const badge = document.createElement('span');
-      badge.className = `badge ${a.installed ? 'installed' : 'missing'}`;
-      badge.textContent = a.installed ? t('badge_installed') : t('badge_not_found');
-      top.append(title, badge);
+      const icon = document.createElement('img');
+      icon.src = AGENT_ICONS[a.id] || '/assets/robot.svg';
+      icon.width = 22;
+      icon.height = 22;
+      icon.alt = a.name;
+      icon.style.cssText = `opacity: ${a.installed ? '0.9' : '0.45'}; object-fit: contain;`;
+      top.append(title, icon);
 
       const meta = document.createElement('div');
       meta.className = 'agent-meta';
       const binSpan = document.createElement('span');
       binSpan.className = 'bin';
-      binSpan.textContent = `${a.binary} (${a.id})`;
+      binSpan.textContent = `@${a.id}`;
       meta.appendChild(binSpan);
 
       const btn = document.createElement('button');
       if (a.installed) {
         btn.className = 'primary';
-        btn.textContent = t('btn_start_agent');
+        btn.append(createBtnIcon('/assets/play.svg'), document.createTextNode(t('btn_start_agent')));
         btn.addEventListener('click', () => startAgent(a.id));
       } else {
         btn.disabled = true;
@@ -1062,7 +1159,7 @@
 
         const btn = document.createElement('button');
         btn.className = 'primary';
-        btn.textContent = t('btn_resume');
+        btn.append(createBtnIcon('/assets/arrow-clockwise.svg'), document.createTextNode(t('btn_resume')));
         btn.addEventListener('click', () => startAgent(h.agent_id, h.repo, h.workdir));
 
         const menuBtn = document.createElement('button');
@@ -1208,6 +1305,7 @@
           voiceBtn.className = 'card-voice-btn';
           voiceBtn.textContent = '🎙️ Ditar';
           voiceBtn.title = `Ditar (${formatVoiceKey(voiceKey)})`;
+          voiceBtn.style.display = isVoiceAvailable() ? '' : 'none';
 
           const right = document.createElement('div');
           right.style.cssText = 'display:flex;gap:8px;align-items:center;';
@@ -1378,6 +1476,49 @@
       return card ? card.querySelector('.card-voice-btn') : null;
     }
 
+    function isVoiceAvailable() {
+      return (voiceEngine === 'parakeet' && parakeetDownloaded) || (voiceEngine === 'webspeech' && webSpeechSupported);
+    }
+
+    function updateVoiceButtonsVisibility() {
+      const show = isVoiceAvailable();
+      const maestroBtn = document.getElementById('maestroVoiceBtn');
+      if (maestroBtn) maestroBtn.style.display = show ? 'flex' : 'none';
+      document.querySelectorAll('.card-voice-btn').forEach((b) => {
+        b.style.display = show ? '' : 'none';
+      });
+    }
+
+    async function detectVoiceCapabilities() {
+      const hasSR = !!(window.SpeechRecognition || window.webkitSpeechRecognition);
+      const isOnline = navigator.onLine !== false;
+      let isBrave = false;
+      if (navigator.brave && typeof navigator.brave.isBrave === 'function') {
+        try { isBrave = await navigator.brave.isBrave(); } catch { }
+      }
+      const isArc = /\bArc\b/i.test(navigator.userAgent) || !!getComputedStyle(document.documentElement).getPropertyValue('--arc-palette-background');
+      webSpeechSupported = hasSR && isOnline && !isBrave && !isArc;
+
+      const sel = document.getElementById('cfgVoiceEngine');
+      if (sel) {
+        const wsOpt = sel.querySelector('option[value="webspeech"]');
+        if (wsOpt) {
+          wsOpt.hidden = !webSpeechSupported;
+          wsOpt.disabled = !webSpeechSupported;
+          wsOpt.textContent = 'Web Speech API (Online)';
+        }
+        if (voiceEngine === 'webspeech' && !webSpeechSupported) {
+          voiceEngine = 'parakeet';
+          sel.value = 'parakeet';
+          localStorage.setItem('cockpit_voice_engine', 'parakeet');
+        }
+      }
+      updateVoiceButtonsVisibility();
+    }
+
+    window.addEventListener('online', detectVoiceCapabilities);
+    window.addEventListener('offline', detectVoiceCapabilities);
+
     async function toggleVoice(explicitId) {
       const focused = document.querySelector('.card.focused');
       const targetId = explicitId || (focused ? focused.dataset.id : Array.from(terms.keys())[0]);
@@ -1455,7 +1596,17 @@
           saveVoiceHistoryEntry(targetId, text, 'webspeech');
         }
       };
-      recognition.onerror = (e) => showToast(`Erro no ditado (${e.error})`);
+      recognition.onerror = (e) => {
+        listening = false;
+        if (btn) { btn.textContent = '🎙️ Ditar'; btn.classList.remove('primary'); }
+        if (e.error === 'network') {
+          showToast('Erro no ditado (network): Web Speech API exige conexão com o servidor do navegador. Use "Parakeet Ultra (Offline)" nas Configurações.', true);
+        } else if (e.error === 'not-allowed') {
+          showToast('Erro no ditado: permissão de microfone negada.', true);
+        } else {
+          showToast(`Erro no ditado (${e.error})`, true);
+        }
+      };
       recognition.onend = () => { listening = false; if (btn) { btn.textContent = '🎙️ Ditar'; btn.classList.remove('primary'); } };
       recognition.start();
       listening = true;
@@ -1578,6 +1729,13 @@
     async function deleteVoiceItem(id) {
       await fetch(`/api/voice/history?id=${encodeURIComponent(id)}`, { method: 'DELETE' });
       loadVoiceHistory();
+    }
+
+    function toggleSelectAllVoice() {
+      const boxes = document.querySelectorAll('#voiceHistoryList input[type="checkbox"]');
+      if (!boxes.length) return;
+      const allChecked = Array.from(boxes).every((b) => b.checked);
+      boxes.forEach((b) => { b.checked = !allChecked; });
     }
 
     async function deleteSelectedVoice() {
@@ -1901,6 +2059,7 @@
     loadHistory();
     loadSessions();
     refreshParakeetStatus();
+    detectVoiceCapabilities();
     setLanguage(getInitialLang());
   </script>
 </body>
