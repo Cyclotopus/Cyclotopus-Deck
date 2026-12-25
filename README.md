@@ -1,4 +1,5 @@
-# Cyclotopus Deck — Local-First Terminal & Web PTY for AI Agents
+# Cyclotopus Deck
+## Local-First Terminal & Web PTY for AI Agents
 
 Local-first Go cockpit (tmux + Web PTY) to manage AI agents with optional offline voice—no cloud required.
 
