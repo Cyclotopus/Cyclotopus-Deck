@@ -5,6 +5,7 @@ Todas as mudanças notáveis deste projeto serão documentadas neste arquivo, se
 ## [0.3.2] - 2026-12-25
 
 ### Adicionado
+- **`web/vendor/fonts/PTMono-Regular.ttf` & `web/index.html`:** adicionada localmente a fonte **PT Mono** via `@font-face` para os caminhos/repositórios no histórico de sessões e para o `@<agente>` nos cards de agentes.
 - **`web/index.html`:** adicionado botão **Selecionar Todas** (`toggleSelectAllVoice()`) no Histórico de Voz para marcar/desmarcar todas as conversas de uma vez antes de exportar ou apagar.
 
 ### Corrigido
@@ -34,6 +35,7 @@ Todas as mudanças notáveis deste projeto serão documentadas neste arquivo, se
 - **Abertura automática no navegador:** `cmd/agentd` abre `http://127.0.0.1:7777` automaticamente ao iniciar (com flag `-no-open`).
 
 ### Adicionado
+- **`web/vendor/fonts/PTMono-Regular.ttf` & `web/index.html`:** adicionada localmente a fonte **PT Mono** via `@font-face` para os caminhos/repositórios no histórico de sessões e para o `@<agente>` nos cards de agentes.
 - **`web/index.html`:** adicionado botão **Selecionar Todas** (`toggleSelectAllVoice()`) no Histórico de Voz para marcar/desmarcar todas as conversas de uma vez antes de exportar ou apagar.
 
 ### Corrigido

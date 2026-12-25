@@ -9,6 +9,14 @@
   <script src="/vendor/xterm.min.js"></script>
   <script src="/vendor/addon-fit.min.js"></script>
   <style>
+    @font-face {
+      font-family: 'PT Mono';
+      src: url('/vendor/fonts/PTMono-Regular.ttf') format('truetype');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
@@ -155,8 +163,19 @@
     }
 
     @keyframes maestroRecPulse {
-      0%, 100% { background: rgba(248, 81, 73, 0.9); border-color: #f85149; box-shadow: 0 0 10px rgba(248, 81, 73, 0.55); }
-      50% { background: rgba(248, 81, 73, 0.35); border-color: #f85149; box-shadow: 0 0 2px rgba(248, 81, 73, 0.2); }
+
+      0%,
+      100% {
+        background: rgba(248, 81, 73, 0.9);
+        border-color: #f85149;
+        box-shadow: 0 0 10px rgba(248, 81, 73, 0.55);
+      }
+
+      50% {
+        background: rgba(248, 81, 73, 0.35);
+        border-color: #f85149;
+        box-shadow: 0 0 2px rgba(248, 81, 73, 0.2);
+      }
     }
 
     .maestro-recording {
@@ -164,8 +183,15 @@
     }
 
     @keyframes maestroPencilPulse {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.2; }
+
+      0%,
+      100% {
+        opacity: 1;
+      }
+
+      50% {
+        opacity: 0.2;
+      }
     }
 
     .maestro-transcribing img {
@@ -273,14 +299,25 @@
       white-space: nowrap;
     }
 
+    .agent-meta .bin,
+    .history-item span,
+    .history-item > div:first-child > div {
+      font-family: 'PT Mono', monospace;
+    }
+
+    .history-item > div:first-child > div {
+      margin-top: 10px;
+    }
+
     .history-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
       margin-bottom: 24px;
     }
 
     .history-item {
+      height: 80px;
       background: #14171d;
       border: 1px solid #242933;
       border-radius: 8px;
@@ -508,7 +545,11 @@
 <body>
   <header>
     <div class="header-left">
-      <h1>Cyclotopus Deck</h1>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <img src="/assets/-cyclotopus-brand-logo.png" width="24" height="24" alt="Cyclotopus Deck"
+          style="filter: brightness(0) invert(1); object-fit: contain;" />
+        <h1 style="margin:0;">Cyclotopus Deck</h1>
+      </div>
     </div>
     <div class="header-center">
       <div class="nav-tabs">
@@ -670,8 +711,11 @@
         <span data-i18n="cfg_voice_key">Atalho do ditado por voz</span>
         <div style="display:flex;gap:8px;align-items:center;">
           <span id="voiceKeyDisplay" class="pill" style="padding:10px 20px;">Alt + Space</span>
-          <button id="recordKeyBtn" data-i18n="btn_record_key" onclick="startRecordVoiceKey()" style="display:none;">Gravar Atalho</button>
-          <button id="clearKeyBtn" onclick="clearVoiceKey()" title="Remover atalho" style="padding:6px 8px;"><img src="/assets/trash.svg" width="14" height="14" alt="" style="filter:invert(1);vertical-align:-2px;" /></button>
+          <button id="recordKeyBtn" data-i18n="btn_record_key" onclick="startRecordVoiceKey()"
+            style="display:none;">Gravar Atalho</button>
+          <button id="clearKeyBtn" onclick="clearVoiceKey()" title="Remover atalho" style="padding:6px 8px;"><img
+              src="/assets/trash.svg" width="14" height="14" alt=""
+              style="filter:invert(1);vertical-align:-2px;" /></button>
         </div>
       </div>
       <div class="setting-row">
@@ -692,16 +736,21 @@
       <h2 style="margin:0;color:#f87171;" data-i18n="dz_title">Danger Zone</h2>
       <div class="setting-row">
         <span data-i18n="dz_clear_sess">Limpar todo o histórico de sessões</span>
-        <button class="danger danger-zone-btn" onclick="confirmDangerAction('sessions')"><img src="/assets/trash.svg" width="14" height="14" alt="" style="filter:invert(1);" /><span data-i18n="dz_btn_sess">Limpar Histórico</span></button>
+        <button class="danger danger-zone-btn" onclick="confirmDangerAction('sessions')"><img src="/assets/trash.svg"
+            width="14" height="14" alt="" style="filter:invert(1);" /><span data-i18n="dz_btn_sess">Limpar
+            Histórico</span></button>
       </div>
       <div class="setting-row">
         <span data-i18n="dz_clear_voice">Apagar todo o histórico de voz e pedidos</span>
-        <button class="danger danger-zone-btn" onclick="confirmDangerAction('voice')"><img src="/assets/trash.svg" width="14" height="14" alt="" style="filter:invert(1);" /><span data-i18n="dz_btn_voice">Apagar Histórico de Voz</span></button>
+        <button class="danger danger-zone-btn" onclick="confirmDangerAction('voice')"><img src="/assets/trash.svg"
+            width="14" height="14" alt="" style="filter:invert(1);" /><span data-i18n="dz_btn_voice">Apagar Histórico de
+            Voz</span></button>
       </div>
       <div class="setting-row" id="dzParakeetRow">
         <span data-i18n="dz_del_parakeet">Deletar modelo Parakeet Ultra (~706 MB)</span>
         <button id="removeParakeetBtn" class="danger danger-zone-btn" onclick="confirmDangerAction('parakeet')"
-          disabled><img src="/assets/trash.svg" width="14" height="14" alt="" style="filter:invert(1);" /><span data-i18n="dz_btn_parakeet">Deletar Modelo</span></button>
+          disabled><img src="/assets/trash.svg" width="14" height="14" alt="" style="filter:invert(1);" /><span
+            data-i18n="dz_btn_parakeet">Deletar Modelo</span></button>
       </div>
     </div>
   </section>
@@ -1181,15 +1230,20 @@
         el.className = 'history-item';
 
         const info = document.createElement('div');
-        const strong = document.createElement('strong');
-        strong.textContent = h.agent_name;
+        const agentIcon = document.createElement('img');
+        agentIcon.src = AGENT_ICONS[h.agent_id] || '/assets/robot.svg';
+        agentIcon.width = 20;
+        agentIcon.height = 20;
+        agentIcon.alt = h.agent_name;
+        agentIcon.title = h.agent_name;
+        agentIcon.style.cssText = 'filter: brightness(0) invert(1); opacity: 0.9; object-fit: contain; vertical-align: -4px;';
         const repoSpan = document.createElement('span');
         repoSpan.style.color = '#93c5fd';
-        repoSpan.textContent = ` • ${h.repo}`;
+        repoSpan.textContent = ` > ${h.repo}`;
         const wd = document.createElement('div');
         wd.style.cssText = 'font-size:12px;color:#9ca3af;';
         wd.textContent = h.workdir;
-        info.append(strong, repoSpan, wd);
+        info.append(agentIcon, repoSpan, wd);
 
         const actions = document.createElement('div');
         actions.style.cssText = 'display:flex;gap:6px;align-items:center;position:relative;';
