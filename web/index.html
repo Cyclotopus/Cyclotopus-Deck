@@ -9,13 +9,25 @@
   <script src="/vendor/xterm.min.js"></script>
   <script src="/vendor/addon-fit.min.js"></script>
   <style>
-    @font-face {
-      font-family: 'PT Mono';
-      src: url('/vendor/fonts/PTMono-Regular.ttf') format('truetype');
-      font-weight: 400;
-      font-style: normal;
-      font-display: swap;
-    }
+    @font-face { font-family: 'PT Mono'; src: url('/vendor/fonts/PTMono-Regular.ttf') format('truetype'); font-weight: 400; font-style: normal; font-display: swap; }
+    @font-face { font-family: 'Prompt'; src: url('/vendor/fonts/prompt/Prompt-Thin.ttf') format('truetype'); font-weight: 100; font-style: normal; font-display: swap; }
+    @font-face { font-family: 'Prompt'; src: url('/vendor/fonts/prompt/Prompt-ThinItalic.ttf') format('truetype'); font-weight: 100; font-style: italic; font-display: swap; }
+    @font-face { font-family: 'Prompt'; src: url('/vendor/fonts/prompt/Prompt-ExtraLight.ttf') format('truetype'); font-weight: 200; font-style: normal; font-display: swap; }
+    @font-face { font-family: 'Prompt'; src: url('/vendor/fonts/prompt/Prompt-ExtraLightItalic.ttf') format('truetype'); font-weight: 200; font-style: italic; font-display: swap; }
+    @font-face { font-family: 'Prompt'; src: url('/vendor/fonts/prompt/Prompt-Light.ttf') format('truetype'); font-weight: 300; font-style: normal; font-display: swap; }
+    @font-face { font-family: 'Prompt'; src: url('/vendor/fonts/prompt/Prompt-LightItalic.ttf') format('truetype'); font-weight: 300; font-style: italic; font-display: swap; }
+    @font-face { font-family: 'Prompt'; src: url('/vendor/fonts/prompt/Prompt-Regular.ttf') format('truetype'); font-weight: 400; font-style: normal; font-display: swap; }
+    @font-face { font-family: 'Prompt'; src: url('/vendor/fonts/prompt/Prompt-Italic.ttf') format('truetype'); font-weight: 400; font-style: italic; font-display: swap; }
+    @font-face { font-family: 'Prompt'; src: url('/vendor/fonts/prompt/Prompt-Medium.ttf') format('truetype'); font-weight: 500; font-style: normal; font-display: swap; }
+    @font-face { font-family: 'Prompt'; src: url('/vendor/fonts/prompt/Prompt-MediumItalic.ttf') format('truetype'); font-weight: 500; font-style: italic; font-display: swap; }
+    @font-face { font-family: 'Prompt'; src: url('/vendor/fonts/prompt/Prompt-SemiBold.ttf') format('truetype'); font-weight: 600; font-style: normal; font-display: swap; }
+    @font-face { font-family: 'Prompt'; src: url('/vendor/fonts/prompt/Prompt-SemiBoldItalic.ttf') format('truetype'); font-weight: 600; font-style: italic; font-display: swap; }
+    @font-face { font-family: 'Prompt'; src: url('/vendor/fonts/prompt/Prompt-Bold.ttf') format('truetype'); font-weight: 700; font-style: normal; font-display: swap; }
+    @font-face { font-family: 'Prompt'; src: url('/vendor/fonts/prompt/Prompt-BoldItalic.ttf') format('truetype'); font-weight: 700; font-style: italic; font-display: swap; }
+    @font-face { font-family: 'Prompt'; src: url('/vendor/fonts/prompt/Prompt-ExtraBold.ttf') format('truetype'); font-weight: 800; font-style: normal; font-display: swap; }
+    @font-face { font-family: 'Prompt'; src: url('/vendor/fonts/prompt/Prompt-ExtraBoldItalic.ttf') format('truetype'); font-weight: 800; font-style: italic; font-display: swap; }
+    @font-face { font-family: 'Prompt'; src: url('/vendor/fonts/prompt/Prompt-Black.ttf') format('truetype'); font-weight: 900; font-style: normal; font-display: swap; }
+    @font-face { font-family: 'Prompt'; src: url('/vendor/fonts/prompt/Prompt-BlackItalic.ttf') format('truetype'); font-weight: 900; font-style: italic; font-display: swap; }
 
     * {
       box-sizing: border-box;
@@ -25,6 +37,7 @@
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: 'Prompt', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: #0d0f12;
       color: #e4e6eb;
       padding: 20px;
@@ -132,6 +145,7 @@
     select,
     input,
     button {
+      font-family: 'Prompt', sans-serif;
       background: #181c23;
       color: #e4e6eb;
       border: 1px solid #2e3440;
@@ -139,6 +153,22 @@
       padding: 8px 12px;
       font-size: 13px;
       min-width: 0;
+    }
+
+    button {
+      font-weight: 300;
+    }
+
+    #view-home h2 {
+      font-weight: 300;
+    }
+
+    .agent-card strong {
+      font-weight: 600;
+    }
+
+    .card-header > div:first-child > div > div {
+      font-family: 'PT Mono', monospace;
     }
 
     input:focus,
@@ -545,10 +575,9 @@
 <body>
   <header>
     <div class="header-left">
-      <div style="display:flex;align-items:center;gap:10px;">
-        <img src="/assets/-cyclotopus-brand-logo.png" width="24" height="24" alt="Cyclotopus Deck"
-          style="filter: brightness(0) invert(1); object-fit: contain;" />
-        <h1 style="margin:0;">Cyclotopus Deck</h1>
+      <div id="brand-logo" style="display:flex;align-items:center;gap:10px;">
+        <img src="/assets/-cyclotopus-brand-logo.svg" width="180" alt="Cyclotopus Deck"
+          style="filter: brightness(0) invert(1); object-fit: contain; height: auto;" />
       </div>
     </div>
     <div class="header-center">
@@ -1347,10 +1376,14 @@
       if (mSel) {
         const prev = mSel.value;
         mSel.innerHTML = '<option value="@all">@all</option>';
-        sessions.filter(s => s.status !== 'exited').forEach(s => {
+        const activeSessions = sessions.filter(s => s.status !== 'exited');
+        const agentCounts = {};
+        activeSessions.forEach(s => { agentCounts[s.agent_id] = (agentCounts[s.agent_id] || 0) + 1; });
+        activeSessions.forEach(s => {
           const opt = document.createElement('option');
-          opt.value = `@${s.agent_id}`;
-          opt.textContent = `@${s.agent_id}`;
+          const dup = agentCounts[s.agent_id] > 1;
+          opt.value = dup ? `@${s.id}` : `@${s.agent_id}`;
+          opt.textContent = dup ? `@${s.agent_id} (${s.id})` : `@${s.agent_id}`;
           mSel.appendChild(opt);
         });
         if (Array.from(mSel.options).some(o => o.value === prev)) mSel.value = prev;

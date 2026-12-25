@@ -5,10 +5,12 @@ Todas as mudanças notáveis deste projeto serão documentadas neste arquivo, se
 ## [0.3.2] - 2026-12-25
 
 ### Adicionado
+- **`web/vendor/fonts/prompt/` & `web/index.html`:** baixados localmente todos os 18 pesos/estilos da fonte **Prompt** (Thin 100 até Black 900 Italic) e aplicados globalmente (`body`, `input`, `select`, `modal`, botões com peso `300`, títulos de seção da Home com peso `300`, títulos de cards com peso `600`, e ID da sessão no Monitor Ativo em `PT Mono`).
 - **`web/vendor/fonts/PTMono-Regular.ttf` & `web/index.html`:** adicionada localmente a fonte **PT Mono** via `@font-face` para os caminhos/repositórios no histórico de sessões e para o `@<agente>` nos cards de agentes.
 - **`web/index.html`:** adicionado botão **Selecionar Todas** (`toggleSelectAllVoice()`) no Histórico de Voz para marcar/desmarcar todas as conversas de uma vez antes de exportar ou apagar.
 
 ### Corrigido
+- **`web/index.html`:** quando há múltiplas sessões ativas do mesmo agente, o seletor do Maestro (`#maestroTarget`) exibe `@<agente> (<session_id>)` e envia `@<session_id>`, permitindo direcionar ordens individualmente para cada janela.
 - **`web/index.html`:** detecção automática de disponibilidade de voz (`detectVoiceCapabilities` e `isVoiceAvailable`): oculta a opção `Web Speech API (Online)` no seletor quando offline ou em navegadores sem suporte (Brave/Arc), faz fallback para `parakeet` e oculta os botões de microfone/ditado no Maestro e nos cards de sessão quando nenhum motor de voz estiver disponível.
 - **`web/index.html`:** tratado erro `network` e `not-allowed` na Web Speech API (`recognition.onerror`), resetando o estado do botão e orientando o uso do motor **Parakeet Ultra (Offline)** nas Configurações.
 - **`web/index.html`:** adicionados atributos `data-i18n` faltantes nas opções de colunas (`col_1`, `col_2`) e no botão `Gravar Atalho` (`btn_record_key`) para tradução completa em todos os idiomas, além da tradução completa das telas **Home** (incluindo badges `Instalado`/`Não encontrado`), **Monitor Ativo** (incluindo barra do Maestro e botões de sessão), **Histórico de Voz** (incluindo `Copiar`/`Apagar`), **Configurações** (selo/botão do Parakeet e Danger Zone) e botão **Repositório / Pasta** nos 6 idiomas suportados.
@@ -35,6 +37,7 @@ Todas as mudanças notáveis deste projeto serão documentadas neste arquivo, se
 - **Abertura automática no navegador:** `cmd/agentd` abre `http://127.0.0.1:7777` automaticamente ao iniciar (com flag `-no-open`).
 
 ### Adicionado
+- **`web/vendor/fonts/prompt/` & `web/index.html`:** baixados localmente todos os 18 pesos/estilos da fonte **Prompt** (Thin 100 até Black 900 Italic) e aplicados globalmente (`body`, `input`, `select`, `modal`, botões com peso `300`, títulos de seção da Home com peso `300`, títulos de cards com peso `600`, e ID da sessão no Monitor Ativo em `PT Mono`).
 - **`web/vendor/fonts/PTMono-Regular.ttf` & `web/index.html`:** adicionada localmente a fonte **PT Mono** via `@font-face` para os caminhos/repositórios no histórico de sessões e para o `@<agente>` nos cards de agentes.
 - **`web/index.html`:** adicionado botão **Selecionar Todas** (`toggleSelectAllVoice()`) no Histórico de Voz para marcar/desmarcar todas as conversas de uma vez antes de exportar ou apagar.
 
