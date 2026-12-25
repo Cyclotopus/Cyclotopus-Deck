@@ -86,14 +86,33 @@ Invoke-WebRequest -Uri "https://github.com/Cyclotopus/Cyclotopus-Deck/releases/l
 
 ---
 
-## CLI / TUI (`agentctl`)
-```bash
-go run ./cmd/agentctl scan
-go run ./cmd/agentctl sessions
-go run ./cmd/agentctl start <agent_id>
-go run ./cmd/agentctl attach <session_id>
-go run ./cmd/agentctl kill <session_id>
-```
+## CLI / TUI (`agentctl` — Optional Terminal Control)
+`agentctl` is an optional command-line and TUI companion (built with Bubble Tea / Lip Gloss over `tmux`, using the `ag-` session prefix) for managing agents directly from your terminal without opening the web UI:
+
+- **Interactive TUI (no arguments):**
+  ```bash
+  go run ./cmd/agentctl
+  ```
+- **Scan which agent CLIs are installed in your `PATH`:**
+  ```bash
+  go run ./cmd/agentctl scan
+  ```
+- **List active `tmux` agent sessions (shows each `<session_id>`):**
+  ```bash
+  go run ./cmd/agentctl sessions
+  ```
+- **Start a new agent session** (use an adapter ID from the table above, e.g., `claude-code`, `antigravity`, `opencode`):
+  ```bash
+  go run ./cmd/agentctl start claude-code
+  ```
+- **Attach your terminal to a running session** (get `<session_id>` from `sessions`, e.g., `ag-claude-code-1`):
+  ```bash
+  go run ./cmd/agentctl attach ag-claude-code-1
+  ```
+- **Stop/kill a running session:**
+  ```bash
+  go run ./cmd/agentctl kill ag-claude-code-1
+  ```
 
 ---
 
