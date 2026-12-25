@@ -108,6 +108,10 @@ func (s *Server) handlePipeline(w http.ResponseWriter, r *http.Request) {
 		}
 	}
 
+	if wd == "" {
+		wd, _ = os.Getwd()
+	}
+
 	skillMap := make(map[string]SkillPreset, len(defaultSkills))
 	for _, sk := range defaultSkills {
 		skillMap[sk.ID] = sk
@@ -126,7 +130,9 @@ func (s *Server) handlePipeline(w http.ResponseWriter, r *http.Request) {
 			prompt.WriteString(sk.Prompt)
 			prompt.WriteString("\n\n")
 		}
-		prompt.WriteString("[TAREFA ORIGINAL]\n")
+		prompt.WriteString("[DIRETÓRIO DE TRABALHO]\n")
+		prompt.WriteString(wd)
+		prompt.WriteString("\n\n[TAREFA ORIGINAL]\n")
 		prompt.WriteString(task)
 		if historyCtx.Len() > 0 {
 			prompt.WriteString("\n\n[RESULTADO DAS ETAPAS ANTERIORES]\n")

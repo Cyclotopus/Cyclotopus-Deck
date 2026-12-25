@@ -1145,8 +1145,12 @@
       { agentId: 'codex', skillId: 'cto' },
       { agentId: 'opencode', skillId: 'qa-tester' }
     ];
-    let flowResults = [];
+    let flowResults = JSON.parse(localStorage.getItem('cockpit_flow_results') || '[]');
     let flowRunning = false;
+
+    function saveFlowResults() {
+      localStorage.setItem('cockpit_flow_results', JSON.stringify(flowResults));
+    }
 
     async function loadSkills() {
       if (allSkills.length) return allSkills;
@@ -1283,6 +1287,7 @@
       flowRunning = true;
       inp.value = '';
       flowResults = [{ step: 1, agent_id: flowSteps[0].agentId, skill_id: flowSteps[0].skillId, output: 'Executando etapa 1...' }];
+      saveFlowResults();
       renderFlow();
 
       const wd = document.getElementById('workdirInput').value.replace(/[\r\n]+/g, '');
@@ -1304,6 +1309,7 @@
           const data = await res.json();
           if (Array.isArray(data.steps)) {
             flowResults = data.steps;
+            saveFlowResults();
             renderFlow();
           }
         }
@@ -1537,13 +1543,19 @@
       document.getElementById('repoModal').style.display = 'flex';
     }
 
-    function closeRepoModal() {
-      document.getElementById('repoModal').style.display = 'none';
+    function updateRepoBtnLabel() {
       const wd = document.getElementById('workdirInput').value.replace(/[\r\n]+/g, '');
       const rp = document.getElementById('repoInput').value.trim();
+      localStorage.setItem('cockpit_workdir', wd);
+      localStorage.setItem('cockpit_repo', rp);
       const label = rp || (wd ? wd.split('/').filter(Boolean).pop() : t('btn_repo'));
       const repoLabel = document.querySelector('#repoBtn span');
       if (repoLabel) repoLabel.textContent = label;
+    }
+
+    function closeRepoModal() {
+      document.getElementById('repoModal').style.display = 'none';
+      updateRepoBtnLabel();
     }
 
     async function cloneRepo() {
@@ -1576,7 +1588,10 @@
     async function pickFolder() {
       const res = await fetch('/api/pick-folder');
       const data = await res.json();
-      if (data.path) document.getElementById('workdirInput').value = data.path;
+      if (data.path) {
+        document.getElementById('workdirInput').value = data.path;
+        updateRepoBtnLabel();
+      }
     }
 
     function setColumns(val, sessionCount) {
@@ -2867,6 +2882,7 @@
             const next = flowSteps[stepRes.step];
             flowResults.push({ step: stepRes.step + 1, agent_id: next.agentId, skill_id: next.skillId, output: `Executando etapa ${stepRes.step + 1}...` });
           }
+          saveFlowResults();
           if (chatMode === 'flow') renderFlow();
         } catch {}
       } else if (e.data.startsWith('pty:')) {
@@ -2957,6 +2973,11 @@
     loadAdapters();
     loadHistory();
     loadSessions();
+    const savedWd = localStorage.getItem('cockpit_workdir') || '';
+    const savedRp = localStorage.getItem('cockpit_repo') || '';
+    if (savedWd) document.getElementById('workdirInput').value = savedWd;
+    if (savedRp) document.getElementById('repoInput').value = savedRp;
+    updateRepoBtnLabel();
     refreshParakeetStatus();
     detectVoiceCapabilities();
     setLanguage(getInitialLang());
