@@ -86,11 +86,8 @@ Invoke-WebRequest -Uri "https://github.com/Cyclotopus/Cyclotopus-Deck/releases/l
 
 ---
 
-## CLI / TUI (`agentctl`)
-- `go run ./cmd/agentctl` — opens the interactive terminal TUI.
-- `go run ./cmd/agentctl scan` — scans which agent CLIs are installed in your `PATH`.
-- `go run ./cmd/agentctl sessions` — lists active `tmux` agent sessions.
-- `go run ./cmd/agentctl kill <session_id>` — stops a running `tmux` session.
+## CLI / TUI (`agentctl` — Terminal Only)
+- `go run ./cmd/agentctl` — opens the interactive TUI directly in the terminal (terminal-only mode, separate from the Web Cockpit).
 
 ---
 
