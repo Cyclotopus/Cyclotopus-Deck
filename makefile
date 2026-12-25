@@ -8,10 +8,9 @@ VERSION     ?= $(shell git describe --tags --always --dirty 2>/dev/null || echo 
 BUILD_DATE  ?= $(shell date -u +%Y-%m-%d)
 MODULE      := $(shell go list -m 2>/dev/null)
 
-# Ajuste o package path caso seu internal/license use outro nome de módulo
 LDFLAGS     := -s -w \
-	-X '$(MODULE)/internal/license.Version=$(VERSION)' \
-	-X '$(MODULE)/internal/license.BuildDate=$(BUILD_DATE)'
+	-X 'main.Version=$(VERSION)' \
+	-X 'main.BuildDate=$(BUILD_DATE)'
 
 .PHONY: help build build-daemon build-cli test test-race scan sessions clean cross-build
 
@@ -49,12 +48,11 @@ sessions: build-cli
 
 cross-build:
 	@mkdir -p $(DIST_DIR)
-	GOOS=linux   GOARCH=amd64 go build -ldflags "$(LDFLAGS)" -o $(DIST_DIR)/$(APP_CLI)-linux-amd64 ./cmd/$(APP_CLI)
-	GOOS=linux   GOARCH=arm64 go build -ldflags "$(LDFLAGS)" -o $(DIST_DIR)/$(APP_CLI)-linux-arm64 ./cmd/$(APP_CLI)
-	GOOS=darwin  GOARCH=arm64 go build -ldflags "$(LDFLAGS)" -o $(DIST_DIR)/$(APP_CLI)-darwin-arm64 ./cmd/$(APP_CLI)
-	GOOS=darwin  GOARCH=amd64 go build -ldflags "$(LDFLAGS)" -o $(DIST_DIR)/$(APP_CLI)-darwin-amd64 ./cmd/$(APP_CLI)
-	GOOS=linux   GOARCH=amd64 go build -ldflags "$(LDFLAGS)" -o $(DIST_DIR)/$(APP_DAEMON)-linux-amd64 ./cmd/$(APP_DAEMON)
-	GOOS=darwin  GOARCH=arm64 go build -ldflags "$(LDFLAGS)" -o $(DIST_DIR)/$(APP_DAEMON)-darwin-arm64 ./cmd/$(APP_DAEMON)
+	GOOS=darwin  GOARCH=arm64 go build -ldflags "$(LDFLAGS)" -o $(DIST_DIR)/cyclotopus-deck-darwin-arm64 ./cmd/$(APP_DAEMON)
+	GOOS=darwin  GOARCH=amd64 go build -ldflags "$(LDFLAGS)" -o $(DIST_DIR)/cyclotopus-deck-darwin-amd64 ./cmd/$(APP_DAEMON)
+	GOOS=linux   GOARCH=amd64 go build -ldflags "$(LDFLAGS)" -o $(DIST_DIR)/cyclotopus-deck-linux-amd64 ./cmd/$(APP_DAEMON)
+	GOOS=linux   GOARCH=arm64 go build -ldflags "$(LDFLAGS)" -o $(DIST_DIR)/cyclotopus-deck-linux-arm64 ./cmd/$(APP_DAEMON)
+	GOOS=windows GOARCH=amd64 go build -ldflags "$(LDFLAGS)" -o $(DIST_DIR)/cyclotopus-deck-windows-amd64.exe ./cmd/$(APP_DAEMON)
 
 clean:
 	rm -rf $(BIN_DIR) $(DIST_DIR)
