@@ -531,15 +531,33 @@
 
     .maestro-box {
       display: flex;
-      gap: 8px;
+      gap: 10px;
       align-items: center;
       flex: 1;
-      max-width: 700px;
+      height: 70px;
+      max-width: 720px;
       min-width: 260px;
-      padding: 4px 6px;
+      padding: 0 14px;
       border: 1px solid #242933;
       border-radius: 8px;
       background: #14171d;
+    }
+
+    .maestro-box select,
+    .maestro-box button {
+      height: 40px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .maestro-box #maestroVoiceBtn {
+      width: 40px;
+      padding: 0;
+    }
+
+    .maestro-box button.primary {
+      padding: 0 16px;
     }
 
     .card .card-voice-btn {

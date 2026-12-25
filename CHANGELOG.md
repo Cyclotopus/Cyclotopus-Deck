@@ -5,14 +5,19 @@ Todas as mudanças notáveis deste projeto serão documentadas neste arquivo, se
 ## [0.3.2] - 2026-12-25
 
 ### Adicionado
-- **`web/vendor/fonts/prompt/` & `web/index.html`:** baixados localmente todos os 18 pesos/estilos da fonte **Prompt** (Thin 100 até Black 900 Italic) e aplicados globalmente (`body`, `input`, `select`, `modal`, botões com peso `300`, títulos de seção da Home com peso `300`, títulos de cards com peso `600`, e ID da sessão no Monitor Ativo em `PT Mono`).
-- **`web/vendor/fonts/PTMono-Regular.ttf` & `web/index.html`:** adicionada localmente a fonte **PT Mono** via `@font-face` para os caminhos/repositórios no histórico de sessões e para o `@<agente>` nos cards de agentes.
-- **`web/index.html`:** adicionado botão **Selecionar Todas** (`toggleSelectAllVoice()`) no Histórico de Voz para marcar/desmarcar todas as conversas de uma vez antes de exportar ou apagar.
+- **Fontes locais (`web/vendor/fonts/`):** adicionada a fonte **PT Mono** (caminhos de diretório, `@<agente>` nos cards e ID da sessão no Monitor Ativo) e todos os 18 pesos/estilos da fonte **Prompt** (global, botões/títulos de seção com peso `300`, títulos de cards com peso `600`).
+- **Identidade visual & favicons (`web/index.html`):** adicionado logo `/assets/-cyclotopus-brand-logo.svg` (`#brand-logo`, `180px`, branco) no cabeçalho e favicons de `web/assets/favicon/`.
+- **Ícones de agentes (`web/index.html`):** mapeados os ícones individuais brancos de todos os 16 agentes (`AGENT_ICONS`) nos cards da Home, histórico de sessões e cabeçalhos do Monitor Ativo.
+- **Histórico de Voz (`web/index.html`):** adicionado botão **Selecionar Todas** (`toggleSelectAllVoice()`) e ampliadas as opções de idioma de ditado (`#cfgVoiceLang`) para 17 idiomas.
+
+### Alterado
+- **Monitor Ativo & Maestro (`web/index.html`):** barra do Maestro centralizada horizontalmente com `70px` de altura, botão **Voltar** apenas com `/assets/caret-left.svg` à esquerda, animações de gravação (`/assets/record.svg` com pulso vermelho) e transcrição (`/assets/pencil-line.svg` piscando), botão **Ditar** centralizado nos cards com `/assets/microphone-slash.svg` / `/assets/microphone.svg` conforme foco, e botão de encerrar com `/assets/x-circle.svg` (removidos `#colsSelect` e badge `Running`).
+- **Configurações & Danger Zone (`web/index.html`):** botão **Scan** movido para Configurações, dropdowns com `50%` de largura, textos de configurações em branco com peso `300`, pílulas com `padding: 10px 20px`, botão de download do Parakeet ocultado após conclusão, atalho de voz com botão de lixeira para limpar, e botões da Danger Zone alinhados com `/assets/trash.svg` na cor `#f87171`.
 
 ### Corrigido
-- **`web/index.html`:** quando há múltiplas sessões ativas do mesmo agente, o seletor do Maestro (`#maestroTarget`) exibe `@<agente> (<session_id>)` e envia `@<session_id>`, permitindo direcionar ordens individualmente para cada janela.
-- **`web/index.html`:** detecção automática de disponibilidade de voz (`detectVoiceCapabilities` e `isVoiceAvailable`): oculta a opção `Web Speech API (Online)` no seletor quando offline ou em navegadores sem suporte (Brave/Arc), faz fallback para `parakeet` e oculta os botões de microfone/ditado no Maestro e nos cards de sessão quando nenhum motor de voz estiver disponível.
-- **`web/index.html`:** tratado erro `network` e `not-allowed` na Web Speech API (`recognition.onerror`), resetando o estado do botão e orientando o uso do motor **Parakeet Ultra (Offline)** nas Configurações.
+- **Maestro multi-sessão (`web/index.html`):** quando há múltiplas sessões ativas do mesmo agente, `#maestroTarget` exibe `@<agente> (<session_id>)` e roteia individualmente.
+- **Internacionalização & Modais (`web/index.html`):** internacionalizados `#repoModal`, `#dangerConfirmModal` (com `modal-box` e foco vermelho `#f85149`) e mensagens do botão **Scan** nos 6 idiomas (`pt`, `en`, `es`, `fr`, `de`, `it`).
+- **Voz offline (`web/index.html`):** detecção automática de disponibilidade da Web Speech API (oculta a opção quando offline ou em Brave/Arc) e ocultação dos botões de voz quando nenhum motor está disponível.
 - **`web/index.html`:** adicionados atributos `data-i18n` faltantes nas opções de colunas (`col_1`, `col_2`) e no botão `Gravar Atalho` (`btn_record_key`) para tradução completa em todos os idiomas, além da tradução completa das telas **Home** (incluindo badges `Instalado`/`Não encontrado`), **Monitor Ativo** (incluindo barra do Maestro e botões de sessão), **Histórico de Voz** (incluindo `Copiar`/`Apagar`), **Configurações** (selo/botão do Parakeet e Danger Zone) e botão **Repositório / Pasta** nos 6 idiomas suportados.
 
 ### Alterado
