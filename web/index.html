@@ -1138,15 +1138,67 @@
       if (conv) { conv.agentId = agentId; saveChats(); renderChat(); }
     }
 
-    function newChatConversation() {
+    async function ensureChatSessionReady(conv) {
+      if (conv._bootPromise) return conv._bootPromise;
+      conv._bootPromise = (async () => {
+        let sessId = conv.sessionId && terms.has(conv.sessionId) ? conv.sessionId : null;
+        if (!sessId) {
+          for (const [sid, entry] of terms.entries()) {
+            if (entry.agentId === conv.agentId) { sessId = sid; break; }
+          }
+        }
+        let createdNew = false;
+        if (!sessId) {
+          const wd = document.getElementById('workdirInput').value.trim();
+          const rp = document.getElementById('repoInput').value.trim();
+          const res = await fetch('/api/sessions', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ agent_id: conv.agentId, repo: rp, workdir: wd })
+          });
+          if (res.ok) {
+            const created = await res.json();
+            sessId = created.id;
+            createdNew = true;
+            await loadSessions();
+          }
+        }
+        if (createdNew && sessId) {
+          // Wait until initial CLI boot output settles (up to 5s)
+          let prev = '';
+          let stable = 0;
+          for (let i = 0; i < 16; i++) {
+            await new Promise(r => setTimeout(r, 300));
+            const cur = extractCleanTerminalText(sessId, 0);
+            if (cur && cur === prev) {
+              stable++;
+              if (stable >= 3) break;
+            } else {
+              prev = cur;
+              stable = 0;
+            }
+          }
+        }
+        if (sessId) {
+          conv.sessionId = sessId;
+          saveChats();
+        }
+        return sessId;
+      })();
+      return conv._bootPromise;
+    }
+
+    async function newChatConversation() {
       const sel = document.getElementById('chatAgentSelect');
       const agentId = sel ? sel.value : '';
       if (!agentId) return;
       const id = 'chat-' + Date.now();
-      chatConversations.unshift({ id, agentId, title: `@${agentId}`, messages: [] });
+      const conv = { id, agentId, title: `@${agentId}`, messages: [] };
+      chatConversations.unshift(conv);
       activeChatId = id;
       saveChats();
       renderChat();
+      await ensureChatSessionReady(conv);
     }
 
     function saveChats() {
@@ -1226,34 +1278,20 @@
       saveChats();
       renderChat();
 
-      let sessId = conv.sessionId && terms.has(conv.sessionId) ? conv.sessionId : null;
-      if (!sessId) {
-        for (const [id, entry] of terms.entries()) {
-          if (entry.agentId === conv.agentId) { sessId = id; break; }
-        }
-      }
-      if (!sessId) {
-        const wd = document.getElementById('workdirInput').value.trim();
-        const rp = document.getElementById('repoInput').value.trim();
-        const res = await fetch('/api/sessions', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ agent_id: conv.agentId, repo: rp, workdir: wd })
-        });
-        if (!res.ok) { showToast(await res.text()); return; }
-        const created = await res.json();
-        sessId = created.id;
-        await loadSessions();
-        await new Promise(r => setTimeout(r, 2000));
-      }
-      conv.sessionId = sessId;
-      saveChats();
+      const sessId = await ensureChatSessionReady(conv);
+      if (!sessId) { showToast('Erro ao iniciar sessão do agente.'); return; }
 
-      const startLine = getTerminalLineCount(sessId);
+      const beforeLines = new Set(extractCleanTerminalText(sessId, 0).split('\n').map(l => l.trim()).filter(Boolean));
       await fetch(`/api/sessions/${sessId}/input`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ data: text + '\r' })
+        body: JSON.stringify({ data: text })
+      });
+      await new Promise(r => setTimeout(r, 80));
+      await fetch(`/api/sessions/${sessId}/input`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ data: '\r' })
       });
 
       const assistantMsg = { role: 'assistant', text: '...' };
@@ -1263,7 +1301,8 @@
       let lastText = '';
       let stableTicks = 0;
       const timer = setInterval(() => {
-        const cur = extractCleanTerminalText(sessId, startLine);
+        const allLines = extractCleanTerminalText(sessId, 0).split('\n');
+        const cur = allLines.filter(l => l.trim() && !beforeLines.has(l.trim()) && l.trim() !== text).join('\n');
         if (cur && cur !== lastText) {
           lastText = cur;
           stableTicks = 0;
@@ -1271,7 +1310,7 @@
           renderChat();
         } else if (cur) {
           stableTicks++;
-          if (stableTicks >= 5) {
+          if (stableTicks >= 10) {
             clearInterval(timer);
             saveChats();
           }
@@ -1943,6 +1982,13 @@
 
     async function killSession(id) {
       await fetch(`/api/sessions/${id}`, { method: 'DELETE' });
+      const before = chatConversations.length;
+      chatConversations = chatConversations.filter(c => c.sessionId !== id);
+      if (chatConversations.length !== before) {
+        if (!chatConversations.some(c => c.id === activeChatId)) activeChatId = chatConversations[0]?.id || null;
+        saveChats();
+        renderChat();
+      }
       loadSessions();
     }
 
