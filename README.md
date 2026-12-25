@@ -10,34 +10,22 @@
 
 ### macOS (Apple Silicon)
 ```bash
-curl -fsSL -o cyclotopus-deck https://github.com/Cyclotopus/Cyclotopus-Deck/releases/latest/download/cyclotopus-deck-darwin-arm64 \
-  && chmod +x cyclotopus-deck \
-  && sudo mv cyclotopus-deck /usr/local/bin/cyclotopus-deck \
-  && cyclotopus-deck
+curl -fsSL -o cyclotopus-deck https://github.com/Cyclotopus/Cyclotopus-Deck/releases/latest/download/cyclotopus-deck-darwin-arm64 && chmod +x cyclotopus-deck && sudo mv cyclotopus-deck /usr/local/bin/cyclotopus-deck && cyclotopus-deck
 ```
 
 ### macOS (Intel)
 ```bash
-curl -fsSL -o cyclotopus-deck https://github.com/Cyclotopus/Cyclotopus-Deck/releases/latest/download/cyclotopus-deck-darwin-amd64 \
-  && chmod +x cyclotopus-deck \
-  && sudo mv cyclotopus-deck /usr/local/bin/cyclotopus-deck \
-  && cyclotopus-deck
+curl -fsSL -o cyclotopus-deck https://github.com/Cyclotopus/Cyclotopus-Deck/releases/latest/download/cyclotopus-deck-darwin-amd64 && chmod +x cyclotopus-deck && sudo mv cyclotopus-deck /usr/local/bin/cyclotopus-deck && cyclotopus-deck
 ```
 
 ### Linux (x86_64)
 ```bash
-curl -fsSL -o cyclotopus-deck https://github.com/Cyclotopus/Cyclotopus-Deck/releases/latest/download/cyclotopus-deck-linux-amd64 \
-  && chmod +x cyclotopus-deck \
-  && sudo mv cyclotopus-deck /usr/local/bin/cyclotopus-deck \
-  && cyclotopus-deck
+curl -fsSL -o cyclotopus-deck https://github.com/Cyclotopus/Cyclotopus-Deck/releases/latest/download/cyclotopus-deck-linux-amd64 && chmod +x cyclotopus-deck && sudo mv cyclotopus-deck /usr/local/bin/cyclotopus-deck && cyclotopus-deck
 ```
 
 ### Linux (ARM64)
 ```bash
-curl -fsSL -o cyclotopus-deck https://github.com/Cyclotopus/Cyclotopus-Deck/releases/latest/download/cyclotopus-deck-linux-arm64 \
-  && chmod +x cyclotopus-deck \
-  && sudo mv cyclotopus-deck /usr/local/bin/cyclotopus-deck \
-  && cyclotopus-deck
+curl -fsSL -o cyclotopus-deck https://github.com/Cyclotopus/Cyclotopus-Deck/releases/latest/download/cyclotopus-deck-linux-arm64 && chmod +x cyclotopus-deck && sudo mv cyclotopus-deck /usr/local/bin/cyclotopus-deck && cyclotopus-deck
 ```
 
 ### Windows (PowerShell)
