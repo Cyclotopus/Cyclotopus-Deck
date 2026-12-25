@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"net/http"
 	"os"
+	"path/filepath"
 	"strings"
 	"time"
 )
@@ -16,6 +17,8 @@ type SkillPreset struct {
 	Name        string `json:"name"`
 	Description string `json:"description"`
 	Prompt      string `json:"prompt"`
+	Builtin     bool   `json:"builtin,omitempty"`
+	Modified    bool   `json:"modified,omitempty"`
 }
 
 var defaultSkills = []SkillPreset{
@@ -44,6 +47,30 @@ var defaultSkills = []SkillPreset{
 		Prompt:      "Você é um Code Reviewer rigoroso. Revise os arquivos do projeto buscando bugs, lógica duplicada, falhas de tratamento de erro e oportunidades de simplificação, corrigindo ou listando ações concretas.",
 	},
 	{
+		ID:          "project-structure",
+		Name:        "Organizador de Pastas & Assets",
+		Description: "Verifica e organiza estrutura de diretórios (assets, js, css, images, files).",
+		Prompt:      "Você é um especialista em organização de projetos. Verifique a estrutura de pastas e arquivos no diretório de trabalho (como assets, js, css, images, files), garantindo nomes limpos, sem arquivos soltos ou duplicados.",
+	},
+	{
+		ID:          "changelog-semver",
+		Name:        "Verificador de CHANGELOG & SemVer",
+		Description: "Valida ou atualiza CHANGELOG.md seguindo Semantic Versioning.",
+		Prompt:      "Verifique se o projeto possui CHANGELOG.md atualizado seguindo Semantic Versioning (MAJOR.MINOR.PATCH) e Keep a Changelog, documentando as mudanças recentes de forma clara.",
+	},
+	{
+		ID:          "security-audit",
+		Name:        "Auditor de Segurança",
+		Description: "Procura credenciais expostas, XSS, injeção de comandos e falhas de permissão.",
+		Prompt:      "Você é um Auditor de Segurança. Inspecione o código no diretório de trabalho em busca de chaves/segredos expostos, XSS, command injection, path traversal e validações ausentes, reportando e corrigindo riscos.",
+	},
+	{
+		ID:          "docs-readme",
+		Name:        "Documentação & README",
+		Description: "Cria ou atualiza README.md com instruções claras de uso e instalação.",
+		Prompt:      "Você é um Technical Writer. Crie ou atualize o README.md do projeto no diretório de trabalho com descrição clara, pré-requisitos, comandos de execução e exemplos de uso.",
+	},
+	{
 		ID:          "devops",
 		Name:        "DevOps / Release",
 		Description: "Configura build, scripts, CI/CD, Docker e documentação de deploy.",
@@ -51,12 +78,114 @@ var defaultSkills = []SkillPreset{
 	},
 }
 
-func (s *Server) handleSkills(w http.ResponseWriter, r *http.Request) {
-	if r.Method != http.MethodGet {
-		http.Error(w, "method not allowed", http.StatusMethodNotAllowed)
-		return
+func (s *Server) skillsPath() string {
+	return filepath.Join(filepath.Dir(s.historyPath), "skills.json")
+}
+
+func (s *Server) loadAllSkills() []SkillPreset {
+	customMap := make(map[string]SkillPreset)
+	if data, err := os.ReadFile(s.skillsPath()); err == nil {
+		var list []SkillPreset
+		if json.Unmarshal(data, &list) == nil {
+			for _, sk := range list {
+				customMap[sk.ID] = sk
+			}
+		}
 	}
-	writeJSON(w, http.StatusOK, defaultSkills)
+	out := make([]SkillPreset, 0, len(defaultSkills)+len(customMap))
+	seen := make(map[string]bool)
+	for _, def := range defaultSkills {
+		seen[def.ID] = true
+		if ov, ok := customMap[def.ID]; ok {
+			ov.Builtin = true
+			ov.Modified = true
+			out = append(out, ov)
+		} else {
+			def.Builtin = true
+			out = append(out, def)
+		}
+	}
+	for _, sk := range customMap {
+		if !seen[sk.ID] {
+			sk.Builtin = false
+			out = append(out, sk)
+		}
+	}
+	return out
+}
+
+func (s *Server) saveCustomSkills(list []SkillPreset) error {
+	_ = os.MkdirAll(filepath.Dir(s.skillsPath()), 0o755)
+	data, err := json.MarshalIndent(list, "", "  ")
+	if err != nil {
+		return err
+	}
+	return os.WriteFile(s.skillsPath(), data, 0o644)
+}
+
+func (s *Server) handleSkills(w http.ResponseWriter, r *http.Request) {
+	switch r.Method {
+	case http.MethodGet:
+		writeJSON(w, http.StatusOK, s.loadAllSkills())
+	case http.MethodPost:
+		var req SkillPreset
+		if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
+			http.Error(w, "invalid json", http.StatusBadRequest)
+			return
+		}
+		req.Name = strings.TrimSpace(req.Name)
+		req.Prompt = strings.TrimSpace(req.Prompt)
+		if req.Name == "" || req.Prompt == "" {
+			http.Error(w, "nome e prompt são obrigatórios", http.StatusBadRequest)
+			return
+		}
+		if req.ID == "" {
+			req.ID = strings.ToLower(strings.ReplaceAll(req.Name, " ", "-"))
+		}
+		var custom []SkillPreset
+		if data, err := os.ReadFile(s.skillsPath()); err == nil {
+			_ = json.Unmarshal(data, &custom)
+		}
+		updated := false
+		for i := range custom {
+			if custom[i].ID == req.ID {
+				custom[i] = req
+				updated = true
+				break
+			}
+		}
+		if !updated {
+			custom = append(custom, req)
+		}
+		if err := s.saveCustomSkills(custom); err != nil {
+			http.Error(w, err.Error(), http.StatusInternalServerError)
+			return
+		}
+		writeJSON(w, http.StatusOK, s.loadAllSkills())
+	case http.MethodDelete:
+		id := strings.TrimSpace(r.URL.Query().Get("id"))
+		if id == "" {
+			http.Error(w, "id obrigatório", http.StatusBadRequest)
+			return
+		}
+		var custom []SkillPreset
+		if data, err := os.ReadFile(s.skillsPath()); err == nil {
+			_ = json.Unmarshal(data, &custom)
+		}
+		filtered := make([]SkillPreset, 0, len(custom))
+		for _, sk := range custom {
+			if sk.ID != id {
+				filtered = append(filtered, sk)
+			}
+		}
+		if err := s.saveCustomSkills(filtered); err != nil {
+			http.Error(w, err.Error(), http.StatusInternalServerError)
+			return
+		}
+		writeJSON(w, http.StatusOK, s.loadAllSkills())
+	default:
+		http.Error(w, "method not allowed", http.StatusMethodNotAllowed)
+	}
 }
 
 type pipelineStepReq struct {
@@ -112,8 +241,9 @@ func (s *Server) handlePipeline(w http.ResponseWriter, r *http.Request) {
 		wd, _ = os.Getwd()
 	}
 
-	skillMap := make(map[string]SkillPreset, len(defaultSkills))
-	for _, sk := range defaultSkills {
+	allSkills := s.loadAllSkills()
+	skillMap := make(map[string]SkillPreset, len(allSkills))
+	for _, sk := range allSkills {
 		skillMap[sk.ID] = sk
 	}
 

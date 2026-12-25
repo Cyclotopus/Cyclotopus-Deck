@@ -755,6 +755,8 @@
             data-i18n="tab_monitor">Monitor Ativo</span> (<span id="activeCount">0</span>)</button>
         <button class="nav-tab" id="tab-chat" onclick="switchView('chat')"><img src="/assets/pencil-line.svg" width="15"
             height="15" alt="" style="filter: invert(1); vertical-align: -2px; margin-right: 5px;" /><span>Chat</span></button>
+        <button class="nav-tab" id="tab-flow" onclick="switchView('flow')"><img src="/assets/play.svg" width="15"
+            height="15" alt="" style="filter: invert(1); vertical-align: -2px; margin-right: 5px;" /><span>Fluxo (Pipeline)</span></button>
         <button class="nav-tab" id="tab-voice" onclick="switchView('voice')"><img src="/assets/user-sound.svg"
             width="15" height="15" alt="" style="filter: invert(1); vertical-align: -2px; margin-right: 5px;" /><span
             data-i18n="tab_voice">Histórico de Voz</span></button>
@@ -854,28 +856,39 @@
         <div id="chatConvList" style="flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:6px;"></div>
       </aside>
       <div style="flex:1;background:#14171d;border:1px solid #242933;border-radius:8px;display:flex;flex-direction:column;overflow:hidden;">
-        <div id="chatHeader" style="padding:12px 16px;border-bottom:1px solid #242933;display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:600;">
+        <div id="chatHeader" style="padding:12px 16px;border-bottom:1px solid #242933;display:flex;align-items:center;gap:10px;font-weight:600;">
           <div id="chatHeaderTitle" style="display:flex;align-items:center;gap:10px;">Chat</div>
-          <div style="display:flex;gap:6px;">
-            <button id="chatModeBtn" class="primary" onclick="setChatMode('chat')" style="padding:5px 10px;font-size:12px;">Chat 1:1</button>
-            <button id="flowModeBtn" onclick="setChatMode('flow')" style="padding:5px 10px;font-size:12px;">Fluxo (Pipeline)</button>
-          </div>
         </div>
         <div id="chatMessages" style="flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px;"></div>
-        <div id="flowPanel" style="display:none;flex:1;overflow-y:auto;padding:16px;flex-direction:column;gap:16px;">
-          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
-            <span style="font-size:13px;color:#9ca3af;">Conecte agentes e skills na sequência em que devem trabalhar na pasta selecionada:</span>
-            <button onclick="addFlowStep()">+ Adicionar Etapa</button>
-          </div>
-          <div id="flowNodes" style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;"></div>
-          <div id="flowResults" style="display:flex;flex-direction:column;gap:10px;"></div>
-        </div>
         <div style="padding:12px;border-top:1px solid #242933;display:flex;gap:10px;align-items:center;">
           <select id="chatAgentSelect" onchange="selectChatAgent(this.value)" style="max-width:210px;"></select>
           <input id="chatInput" style="flex:1;" placeholder="Digite sua mensagem para o agente (Enter para enviar)..."
-            onkeydown="if(event.key==='Enter') handleChatOrFlowSubmit()" />
-          <button id="chatSendBtn" class="primary" onclick="handleChatOrFlowSubmit()" data-i18n="btn_send">Enviar</button>
+            onkeydown="if(event.key==='Enter') sendChatMessage()" />
+          <button id="chatSendBtn" class="primary" onclick="sendChatMessage()" data-i18n="btn_send">Enviar</button>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FLUXO (PIPELINE) -->
+  <section id="view-flow" style="display:none;">
+    <div style="background:#14171d;border:1px solid #242933;border-radius:8px;display:flex;flex-direction:column;height:calc(100vh - 115px);overflow:hidden;">
+      <div style="padding:12px 16px;border-bottom:1px solid #242933;display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:600;">
+        <span>Fluxo Multi-Agente (Pipeline)</span>
+        <div style="display:flex;gap:8px;">
+          <button onclick="openSkillsModal()">Gerenciar Skills</button>
+          <button onclick="addFlowStep()">+ Adicionar Etapa</button>
+          <button class="danger" onclick="clearFlowResults()" title="Limpar resultados do fluxo"><img src="/assets/trash.svg" width="14" height="14" alt="" style="vertical-align:-2px;margin-right:4px;" />Limpar</button>
+        </div>
+      </div>
+      <div style="flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:16px;">
+        <div id="flowNodes" style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;"></div>
+        <div id="flowResults" style="display:flex;flex-direction:column;gap:10px;"></div>
+      </div>
+      <div style="padding:12px;border-top:1px solid #242933;display:flex;gap:10px;align-items:center;">
+        <input id="flowInput" style="flex:1;" placeholder="Descreva a tarefa do projeto para executar no fluxo (Enter para iniciar)..."
+          onkeydown="if(event.key==='Enter') runFlowPipeline()" />
+        <button class="primary" onclick="runFlowPipeline()" data-i18n="btn_send">Enviar</button>
       </div>
     </div>
   </section>
@@ -1004,6 +1017,28 @@
     </div>
   </section>
 
+  <div id="skillsModal" class="modal-backdrop" onclick="if(event.target===this) closeSkillsModal()">
+    <div class="modal-box" style="width:620px;max-width:94vw;max-height:86vh;overflow-y:auto;">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h2 style="margin:0;">Skills de Desenvolvimento</h2>
+        <button onclick="closeSkillsModal()" style="padding:4px 10px;">✕</button>
+      </div>
+      <div id="skillsList" style="display:flex;flex-direction:column;gap:8px;"></div>
+      <div style="border-top:1px solid #242933;padding-top:12px;display:flex;flex-direction:column;gap:8px;">
+        <strong id="skillFormTitle" style="font-size:13px;">Nova Skill</strong>
+        <input id="skillIdInput" type="hidden" />
+        <input id="skillNameInput" placeholder="Nome da skill (ex.: Verificador de CHANGELOG)" />
+        <input id="skillDescInput" placeholder="Descrição curta (opcional)" />
+        <textarea id="skillPromptInput" rows="3" placeholder="Prompt de instrução da skill..."
+          style="background:#181c23;color:#e4e6eb;border:1px solid #2e3440;border-radius:6px;padding:8px 12px;font-family:'Prompt',sans-serif;font-size:13px;resize:vertical;"></textarea>
+        <div style="display:flex;justify-content:flex-end;gap:8px;">
+          <button onclick="resetSkillForm()">Limpar</button>
+          <button class="primary" onclick="saveSkillForm()">Salvar Skill</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <div id="dangerConfirmModal" class="modal-backdrop" onclick="if(event.target===this) closeDangerConfirmModal()">
     <div class="modal-box" style="width:460px;max-width:92vw;border-color:#6e2b2f;">
       <h3 id="dangerConfirmTitle" style="margin:0;color:#f87171;">Confirmar exclusão</h3>
@@ -1127,12 +1162,14 @@
     let pcmChunks = [];
 
     function switchView(view) {
-      ['home', 'monitor', 'chat', 'voice', 'settings'].forEach(v => {
+      localStorage.setItem('cockpit_active_view', view);
+      ['home', 'monitor', 'chat', 'flow', 'voice', 'settings'].forEach(v => {
         document.getElementById(`view-${v}`).style.display = v === view ? 'block' : 'none';
         document.getElementById(`tab-${v}`).classList.toggle('active', v === view);
       });
       if (view === 'monitor') setTimeout(fitAll, 50);
       if (view === 'chat') initChatView();
+      if (view === 'flow') initFlowView();
       if (view === 'voice') loadVoiceHistory();
     }
 
@@ -1152,8 +1189,99 @@
       localStorage.setItem('cockpit_flow_results', JSON.stringify(flowResults));
     }
 
-    async function loadSkills() {
-      if (allSkills.length) return allSkills;
+    async function openSkillsModal() {
+      await loadSkills(true);
+      renderSkillsModal();
+      document.getElementById('skillsModal').style.display = 'flex';
+    }
+
+    function closeSkillsModal() {
+      document.getElementById('skillsModal').style.display = 'none';
+      renderFlow();
+    }
+
+    function resetSkillForm() {
+      document.getElementById('skillFormTitle').textContent = 'Nova Skill';
+      document.getElementById('skillIdInput').value = '';
+      document.getElementById('skillNameInput').value = '';
+      document.getElementById('skillDescInput').value = '';
+      document.getElementById('skillPromptInput').value = '';
+    }
+
+    function editSkillInForm(sk) {
+      document.getElementById('skillFormTitle').textContent = `Editar Skill: ${sk.name}`;
+      document.getElementById('skillIdInput').value = sk.id;
+      document.getElementById('skillNameInput').value = sk.name;
+      document.getElementById('skillDescInput').value = sk.description || '';
+      document.getElementById('skillPromptInput').value = sk.prompt;
+    }
+
+    async function saveSkillForm() {
+      const id = document.getElementById('skillIdInput').value.trim();
+      const name = document.getElementById('skillNameInput').value.trim();
+      const description = document.getElementById('skillDescInput').value.trim();
+      const prompt = document.getElementById('skillPromptInput').value.trim();
+      if (!name || !prompt) { showToast('Informe nome e prompt da skill.', true); return; }
+      const res = await fetch('/api/skills', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id, name, description, prompt })
+      });
+      if (!res.ok) { showToast(await res.text(), true); return; }
+      allSkills = await res.json();
+      resetSkillForm();
+      renderSkillsModal();
+      renderFlow();
+      showToast('Skill salva.');
+    }
+
+    async function resetOrDeleteSkill(id) {
+      const res = await fetch(`/api/skills?id=${encodeURIComponent(id)}`, { method: 'DELETE' });
+      if (!res.ok) { showToast(await res.text(), true); return; }
+      allSkills = await res.json();
+      renderSkillsModal();
+      renderFlow();
+      showToast('Skill atualizada.');
+    }
+
+    function renderSkillsModal() {
+      const list = document.getElementById('skillsList');
+      if (!list) return;
+      list.innerHTML = '';
+      allSkills.forEach(sk => {
+        const row = document.createElement('div');
+        row.style.cssText = 'background:#181c23;border:1px solid #2e3440;border-radius:6px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:10px;';
+        const info = document.createElement('div');
+        info.innerHTML = `<div style="font-weight:600;font-size:13px;">${sk.name}</div><div style="font-size:12px;color:#9ca3af;">${sk.description || ''}</div>`;
+        const btns = document.createElement('div');
+        btns.style.cssText = 'display:flex;gap:6px;flex-shrink:0;';
+
+        const editBtn = document.createElement('button');
+        editBtn.title = 'Editar';
+        editBtn.style.padding = '6px 8px';
+        editBtn.appendChild(createBtnIcon('/assets/pencil-line.svg'));
+        editBtn.querySelector('img').style.marginRight = '0';
+        editBtn.onclick = () => editSkillInForm(sk);
+        btns.appendChild(editBtn);
+
+        if (sk.modified || !sk.builtin) {
+          const rstBtn = document.createElement('button');
+          rstBtn.title = sk.builtin ? 'Restaurar padrão' : 'Excluir';
+          rstBtn.style.padding = '6px 8px';
+          if (!sk.builtin) rstBtn.className = 'danger';
+          rstBtn.appendChild(createBtnIcon(sk.builtin ? '/assets/arrow-clockwise.svg' : '/assets/trash.svg'));
+          rstBtn.querySelector('img').style.marginRight = '0';
+          rstBtn.onclick = () => resetOrDeleteSkill(sk.id);
+          btns.appendChild(rstBtn);
+        }
+
+        row.append(info, btns);
+        list.appendChild(row);
+      });
+    }
+
+    async function loadSkills(force) {
+      if (allSkills.length && !force) return allSkills;
       try {
         const res = await fetch('/api/skills');
         if (res.ok) allSkills = await res.json();
@@ -1280,8 +1408,19 @@
       else sendChatMessage();
     }
 
+    function clearFlowResults() {
+      flowResults = [];
+      saveFlowResults();
+      renderFlow();
+    }
+
+    async function initFlowView() {
+      await loadSkills();
+      renderFlow();
+    }
+
     async function runFlowPipeline() {
-      const inp = document.getElementById('chatInput');
+      const inp = document.getElementById('flowInput');
       const task = inp.value.trim();
       if (!task || flowRunning) return;
       flowRunning = true;
@@ -2978,6 +3117,8 @@
     if (savedWd) document.getElementById('workdirInput').value = savedWd;
     if (savedRp) document.getElementById('repoInput').value = savedRp;
     updateRepoBtnLabel();
+    const savedView = localStorage.getItem('cockpit_active_view') || 'home';
+    if (savedView !== 'home') switchView(savedView);
     refreshParakeetStatus();
     detectVoiceCapabilities();
     setLanguage(getInitialLang());
