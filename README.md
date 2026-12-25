@@ -86,6 +86,14 @@ Invoke-WebRequest -Uri "https://github.com/Cyclotopus/Cyclotopus-Deck/releases/l
 
 ---
 
+## CLI / TUI (`agentctl`)
+- `go run ./cmd/agentctl` — opens the interactive terminal TUI.
+- `go run ./cmd/agentctl scan` — scans which agent CLIs are installed in your `PATH`.
+- `go run ./cmd/agentctl sessions` — lists active `tmux` agent sessions.
+- `go run ./cmd/agentctl kill <session_id>` — stops a running `tmux` session.
+
+---
+
 ## Local Storage (`~/.agent-room/`)
 - `~/.agent-room/history.json` — recent projects/agents for resuming sessions.
 - `~/.agent-room/voice-history.json` — voice/prompt and response history.
@@ -95,13 +103,32 @@ Invoke-WebRequest -Uri "https://github.com/Cyclotopus/Cyclotopus-Deck/releases/l
 ---
 
 ## Development & Tests
-- **Prerequisites:** Go 1.22+, `tmux` (optional, for `agentctl`), `sherpa-onnx` (optional, for offline voice: `pipx install sherpa-onnx && pipx inject sherpa-onnx click`).
-```bash
-go run ./cmd/agentd
-go build ./...
-go vet ./...
-go test -v ./...
-```
+- **Prerequisites:** Go 1.22+, `sherpa-onnx` (optional, for offline voice: `pipx install sherpa-onnx && pipx inject sherpa-onnx click`).
+
+- **Clone & install Go dependencies:**
+  ```bash
+  git clone https://github.com/Cyclotopus/Cyclotopus-Deck.git && cd Cyclotopus-Deck && go mod download
+  ```
+- **Run the local Web Cockpit (`cmd/agentd`):**
+  ```bash
+  go run ./cmd/agentd
+  ```
+  - `-addr 127.0.0.1:7777` — sets the local HTTP listen address and port (default `127.0.0.1:7777`).
+  - `-no-open` — starts the server without automatically opening a browser tab.
+  - `-adapters adapters` — sets the path to the `.toml` adapters directory (uses embedded assets if omitted/missing).
+  - `-web web` — sets the path to the web UI directory (uses embedded assets if omitted/missing).
+- **Build all packages:** checks compilation across the entire Go module:
+  ```bash
+  go build ./...
+  ```
+- **Static analysis (`go vet`):** checks for suspicious constructs and common Go mistakes:
+  ```bash
+  go vet ./...
+  ```
+- **Run unit tests (`-v` prints each test case):**
+  ```bash
+  go test -v ./...
+  ```
 
 ---
 
