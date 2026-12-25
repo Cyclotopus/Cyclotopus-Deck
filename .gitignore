@@ -1,0 +1,54 @@
+# Binários compilados e artefatos de build
+/bin/
+/dist/
+agentd
+agentctl
+*.exe
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+coverage.txt
+
+# Licenças e chaves criptográficas locais (NUNCA commitar)
+*.lic
+*.key
+*.pem
+*.priv
+ed25519_private*
+license.local.*
+
+# Variáveis de ambiente e segredos locais
+.env
+.env.*
+!.env.example
+
+# Configurações e bancos de estado locais (SQLite / bbolt / logs)
+*.db
+*.db-shm
+*.db-wal
+*.bolt
+*.log
+tmp/
+.cache/
+
+# Adapters locais ou de teste do usuário (mantém apenas adapters/*.toml versionados)
+adapters/*.local.toml
+adapters/local/
+
+# Go workspace / vendor (se não for versionar vendor)
+go.work
+go.work.sum
+
+# Sistema operacional e IDEs
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Documentos
+
+docs/

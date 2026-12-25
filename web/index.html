@@ -1,0 +1,1760 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cyclotopus Deck</title>
+  <link rel="stylesheet" href="/vendor/xterm.min.css" />
+  <script src="/vendor/xterm.min.js"></script>
+  <script src="/vendor/addon-fit.min.js"></script>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #0d0f12;
+      color: #e4e6eb;
+      padding: 20px;
+      overflow-x: hidden;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #242933;
+      padding-bottom: 14px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      min-width: 0;
+    }
+    .header-center {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex: 1;
+      flex-wrap: wrap;
+      min-width: 0;
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .nav-tab {
+      background: #14171d;
+      color: #9ca3af;
+      border: 1px solid #242933;
+      border-radius: 6px;
+      padding: 8px 14px;
+      font-size: 13px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .nav-tab.active {
+      background: #1f2937;
+      color: #fff;
+      border-color: #3b82f6;
+      font-weight: 600;
+    }
+
+    .pill {
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 12px;
+      background: #181c23;
+      border: 1px solid #2e3440;
+      color: #9ca3af;
+      white-space: nowrap;
+    }
+
+    .pill.warn {
+      background: #3b2e13;
+      border-color: #6b5314;
+      color: #facc15;
+    }
+
+    .pill.ok {
+      background: #163322;
+      border-color: #2ea043;
+      color: #4ade80;
+    }
+
+    h1 {
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      white-space: nowrap;
+    }
+
+    h2 {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 12px;
+      color: #cbd5e1;
+    }
+
+    .controls {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+      min-width: 0;
+    }
+
+    select,
+    input,
+    button {
+      background: #181c23;
+      color: #e4e6eb;
+      border: 1px solid #2e3440;
+      border-radius: 6px;
+      padding: 8px 12px;
+      font-size: 13px;
+      min-width: 0;
+    }
+
+    input:focus,
+    select:focus {
+      outline: none;
+      border-color: #2ea043;
+      box-shadow: inset 0 0 10px rgba(46, 160, 67, 0.35);
+    }
+
+    .path-input {
+      width: 240px;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .repo-input {
+      width: 180px;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    button {
+      cursor: pointer;
+      font-weight: 500;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    button:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    button.primary {
+      background: #238636;
+      border-color: #2ea043;
+      color: #fff;
+    }
+
+    button.danger {
+      background: #3b1c1e;
+      border-color: #6e2b2f;
+      color: #f87171;
+    }
+
+    .toast {
+      background: #162231;
+      border: 1px solid #2563eb;
+      color: #bfdbfe;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-size: 13px;
+      margin-bottom: 16px;
+      display: none;
+    }
+
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .agent-card {
+      background: #14171d;
+      border: 1px solid #242933;
+      border-radius: 8px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .agent-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: #9ca3af;
+    }
+
+    .agent-meta span.bin {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .history-item {
+      background: #14171d;
+      border: 1px solid #242933;
+      border-radius: 8px;
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(560px, 1fr));
+      gap: 16px;
+      align-items: start;
+    }
+
+    .card {
+      position: relative;
+      background: #14171d;
+      border: 1px solid #242933;
+      border-radius: 8px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 280px;
+    }
+
+    .card.dragging {
+      opacity: 0.45;
+      border-color: #3b82f6;
+    }
+
+    .card.focused,
+    .maestro-box.focused {
+      border-color: #2ea043;
+      box-shadow: 0 0 0 1px #2ea043, inset 0 0 14px rgba(46, 160, 67, 0.35);
+    }
+
+    .maestro-box {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex: 1;
+      max-width: 700px;
+      min-width: 260px;
+      padding: 4px 6px;
+      border: 1px solid #242933;
+      border-radius: 8px;
+      background: #14171d;
+    }
+
+    .card .card-voice-btn {
+      opacity: 0.45;
+    }
+
+    .card.focused .card-voice-btn {
+      opacity: 1;
+      border-color: #2ea043;
+    }
+
+    .card.waiting {
+      border-color: #ca8a04;
+      box-shadow: 0 0 0 1px #ca8a04;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: grab;
+      gap: 8px;
+    }
+
+    .resize-x {
+      position: absolute;
+      top: 12px;
+      right: 0;
+      bottom: 12px;
+      width: 6px;
+      cursor: ew-resize;
+      border-radius: 3px;
+    }
+
+    .resize-x:hover {
+      background: #3b82f6;
+    }
+
+    .resize-y {
+      position: absolute;
+      left: 35%;
+      right: 35%;
+      bottom: 0;
+      height: 6px;
+      cursor: ns-resize;
+      border-radius: 3px;
+      background: #2e3440;
+    }
+
+    .resize-y:hover {
+      background: #3b82f6;
+    }
+
+    .badge {
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .badge.running,
+    .badge.installed {
+      background: #163322;
+      color: #4ade80;
+    }
+
+    .badge.waiting_approval {
+      background: #3b2e13;
+      color: #facc15;
+    }
+
+    .badge.exited,
+    .badge.missing {
+      background: #252830;
+      color: #9ca3af;
+    }
+
+    .term-box {
+      background: #000;
+      border: 1px solid #1f242d;
+      border-radius: 6px;
+      padding: 4px;
+      height: 360px;
+      overflow: hidden;
+    }
+
+    .approval-box {
+      background: #1f1a0d;
+      border: 1px solid #6b5314;
+      border-radius: 6px;
+      padding: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .settings-box {
+      background: #14171d;
+      border: 1px solid #242933;
+      border-radius: 8px;
+      padding: 18px;
+      max-width: 560px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .setting-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .empty {
+      color: #6b7280;
+      font-size: 14px;
+      margin-top: 8px;
+    }
+
+    details summary {
+      cursor: pointer;
+      color: #9ca3af;
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+    }
+
+    .modal-box {
+      background: #14171d;
+      border: 1px solid #2e3440;
+      border-radius: 10px;
+      padding: 24px;
+      width: 420px;
+      max-width: 90vw;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: #242933;
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: #238636;
+      transition: width 0.25s ease;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="header-left">
+      <h1>Cyclotopus Deck</h1>
+    </div>
+    <div class="header-center">
+      <div class="nav-tabs">
+        <button class="nav-tab active" id="tab-home" data-i18n="tab_home" onclick="switchView('home')">Dashboard (Home)</button>
+        <button class="nav-tab" id="tab-monitor" onclick="switchView('monitor')"><span data-i18n="tab_monitor">Monitor Ativo</span> (<span
+            id="activeCount">0</span>)</button>
+        <button class="nav-tab" id="tab-voice" data-i18n="tab_voice" onclick="switchView('voice')">Histórico de Voz</button>
+        <button class="nav-tab" id="tab-settings" data-i18n="tab_settings" onclick="switchView('settings')">Configurações</button>
+      </div>
+      <span id="pendingPill" class="pill warn" style="display:none;">0 aprovações</span>
+      <span id="voicePill" class="pill">Voz: ...</span>
+    </div>
+    <div class="controls">
+      <button id="repoBtn" onclick="openRepoModal()" title="Selecionar pasta local ou clonar repositório GitHub">📁
+        Repositório / Pasta</button>
+      <button id="scanBtn" onclick="scanWithFeedback()">Scan</button>
+    </div>
+  </header>
+
+  <div id="toast" class="toast"></div>
+
+  <!-- HOME / DASHBOARD -->
+  <section id="view-home">
+    <h2 style="margin-bottom:10px;">Histórico / Retomar Sessão</h2>
+    <div id="history" class="history-list"></div>
+
+    <div
+      style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:12px;flex-wrap:wrap;">
+      <h2 style="margin:0;">Agentes Instalados (PATH)</h2>
+      <input id="agentSearch" placeholder="Filtrar agente..." oninput="renderCatalog()" style="width:220px;" />
+    </div>
+    <div id="catalogInstalled" class="catalog-grid"></div>
+
+    <details id="missingDetails">
+      <summary id="missingSummary">Não encontrados no PATH (0)</summary>
+      <div id="catalogMissing" class="catalog-grid"></div>
+    </details>
+  </section>
+
+  <!-- MONITOR ATIVO -->
+  <section id="view-monitor" style="display:none;">
+    <div
+      style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px;">
+      <button onclick="switchView('home')">← Voltar para Home</button>
+      <div id="maestroBox" class="maestro-box" onmousedown="focusMaestro()">
+        <select id="maestroTarget" style="max-width:170px;">
+          <option value="@all">@all</option>
+        </select>
+        <input id="maestroInput" style="flex:1;border:none;background:transparent;"
+          placeholder="Maestro: digite a ordem (Enter para enviar)" onkeydown="if(event.key==='Enter') sendMaestro()" />
+        <button id="maestroVoiceBtn" onclick="toggleVoice('__maestro__')" title="Ditar no Maestro"
+          style="display:flex;align-items:center;padding:6px 8px;">
+          <img src="/assets/microphone.svg" width="16" height="16" alt="Ditar" style="filter: invert(1);" />
+        </button>
+        <button class="primary" onclick="sendMaestro()">Enviar</button>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <select id="colsSelect" onchange="setColumns(this.value)">
+          <option value="auto">Colunas: Auto</option>
+          <option value="1">1 Coluna</option>
+          <option value="2">2 Colunas</option>
+        </select>
+      </div>
+    </div>
+    <div id="grid" class="grid"></div>
+    <div id="empty" class="empty" style="display:none;">Nenhuma sessão ativa. Volte para a Home e clique em "Iniciar
+      Agente".</div>
+  </section>
+
+  <!-- HISTÓRICO DE VOZ / PEDIDOS -->
+  <section id="view-voice" style="display:none;">
+    <div
+      style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px;">
+      <h2 style="margin:0;">Histórico de Voz e Pedidos</h2>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+        <select id="voiceViewMode" onchange="loadVoiceHistory()">
+          <option value="prompts">Somente Pedidos</option>
+          <option value="all">Pedidos + Respostas</option>
+        </select>
+        <button onclick="exportVoiceHistory('md')">Exportar .MD</button>
+        <button onclick="exportVoiceHistory('txt')">Exportar .TXT</button>
+        <button onclick="exportVoiceHistory('json')">Exportar .JSON</button>
+        <button class="danger" onclick="deleteSelectedVoice()">Apagar Selecionados</button>
+      </div>
+    </div>
+    <div id="voiceHistoryList" class="history-list"></div>
+  </section>
+
+  <!-- CONFIGURAÇÕES -->
+  <section id="view-settings" style="display:none;">
+    <div class="settings-box">
+      <h2 style="margin:0;" data-i18n="cfg_title">Configurações do Cockpit</h2>
+      <div class="setting-row">
+        <span data-i18n="ui_lang">Idioma da interface (i18n)</span>
+        <select id="cfgLang" onchange="setLanguage(this.value)">
+          <option value="pt">Português (pt)</option>
+          <option value="en">English (en)</option>
+          <option value="es">Español (es)</option>
+          <option value="fr">Français (fr)</option>
+          <option value="de">Deutsch (de)</option>
+          <option value="it">Italiano (it)</option>
+        </select>
+      </div>
+      <div class="setting-row">
+        <span data-i18n="cfg_cols">Colunas padrão no Monitor</span>
+        <select id="cfgCols" onchange="saveSettings()">
+          <option value="auto">Auto</option>
+          <option value="1">1 Coluna</option>
+          <option value="2">2 Colunas</option>
+        </select>
+      </div>
+      <div class="setting-row">
+        <span data-i18n="cfg_font">Tamanho da fonte do terminal</span>
+        <select id="cfgFont" onchange="saveSettings()">
+          <option value="11">11 px</option>
+          <option value="13" selected>13 px</option>
+          <option value="15">15 px</option>
+        </select>
+      </div>
+      <div class="setting-row">
+        <span data-i18n="cfg_voice_engine">Motor de voz</span>
+        <select id="cfgVoiceEngine" onchange="saveSettings()">
+          <option value="parakeet">Parakeet Ultra (Offline)</option>
+          <option value="webspeech">Web Speech API (Online)</option>
+        </select>
+      </div>
+      <div class="setting-row">
+        <span data-i18n="cfg_parakeet">Modelo Parakeet Ultra (~706 MB)</span>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <span id="parakeetStatus" style="font-size:12px;color:#9ca3af;">Verificando...</span>
+          <button id="downloadParakeetBtn" class="primary" onclick="downloadParakeet()">Baixar</button>
+          <button id="removeParakeetBtn" class="danger" style="display:none;"
+            onclick="removeParakeet()">Desinstalar</button>
+        </div>
+      </div>
+      <div class="setting-row">
+        <span data-i18n="cfg_voice_lang">Idioma do ditado por voz</span>
+        <select id="cfgVoiceLang" onchange="saveSettings()">
+          <option value="pt-BR">Português (BR)</option>
+          <option value="en-US">English (US)</option>
+          <option value="es-ES">Español</option>
+        </select>
+      </div>
+      <div class="setting-row">
+        <span data-i18n="cfg_voice_key">Atalho do ditado por voz</span>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <span id="voiceKeyDisplay" class="pill">Alt + Space</span>
+          <button id="recordKeyBtn" onclick="startRecordVoiceKey()">Gravar Atalho</button>
+        </div>
+      </div>
+      <div class="setting-row">
+        <span data-i18n="cfg_save_voice">Salvar Histórico de Voz</span>
+        <input type="checkbox" id="cfgSaveVoice" onchange="saveSettings()" />
+      </div>
+      <div class="setting-row">
+        <span data-i18n="cfg_save_resp">Salvar Resposta do Agente junto ao Histórico</span>
+        <input type="checkbox" id="cfgSaveResponse" onchange="saveSettings()" />
+      </div>
+      <div class="setting-row">
+        <span data-i18n="cfg_assets">Assets locais (100% offline-first)</span>
+        <span style="font-size:12px;color:#4ade80;">web/vendor/</span>
+      </div>
+    </div>
+
+    <div class="settings-box" style="margin:20px auto 0;border-color:#6e2b2f;">
+      <h2 style="margin:0;color:#f87171;" data-i18n="dz_title">Danger Zone</h2>
+      <div class="setting-row">
+        <span data-i18n="dz_clear_sess">Limpar todo o histórico de sessões</span>
+        <button class="danger" onclick="clearHistory()" data-i18n="dz_btn_sess">Limpar Histórico</button>
+      </div>
+      <div class="setting-row">
+        <span data-i18n="dz_clear_voice">Apagar todo o histórico de voz e pedidos</span>
+        <button class="danger" onclick="clearAllVoice()" data-i18n="dz_btn_voice">Apagar Histórico de Voz</button>
+      </div>
+    </div>
+  </section>
+
+  <div id="repoModal" class="modal-backdrop" onclick="if(event.target===this) closeRepoModal()">
+    <div class="modal-box" style="width:480px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h2 style="margin:0;">Repositório / Pasta do Projeto</h2>
+        <button onclick="closeRepoModal()" title="Fechar" style="padding:4px 10px;">✕</button>
+      </div>
+      <div id="repoLocalSection" style="display:flex;flex-direction:column;gap:12px;">
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <label style="font-size:12px;color:#9ca3af;">Pasta local</label>
+          <div style="display:flex;gap:8px;">
+            <input id="workdirInput" class="path-input" style="flex:1;" placeholder="/caminho/do/projeto" />
+            <button onclick="pickFolder()">📁 Finder</button>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <label style="font-size:12px;color:#9ca3af;">Nome do projeto (opcional)</label>
+          <input id="repoInput" class="repo-input" style="width:100%;" placeholder="meu-projeto" />
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px;">
+          <button onclick="toggleRepoMode('github')" style="display:flex;align-items:center;gap:6px;">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+              <path
+                d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z" />
+            </svg>
+            Clonar com GitHub
+          </button>
+          <button class="primary" onclick="closeRepoModal()">Confirmar</button>
+        </div>
+      </div>
+      <div id="repoGithubSection" style="display:none;flex-direction:column;gap:12px;">
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <label style="font-size:12px;color:#9ca3af;">URL do repositório GitHub</label>
+          <input id="cloneUrlInput" style="width:100%;" placeholder="https://github.com/usuario/repo" />
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px;">
+          <button onclick="toggleRepoMode('local')">← Voltar</button>
+          <button id="cloneBtn" class="primary" onclick="cloneRepo()">Clonar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="downloadModal" class="modal-backdrop">
+    <div class="modal-box">
+      <h2 style="margin:0;">Baixando Parakeet Ultra</h2>
+      <div style="font-size:13px;color:#9ca3af;">Aguarde, não feche esta janela. Se a internet oscilar, o download
+        retoma automaticamente.</div>
+      <div class="progress-track">
+        <div id="modalProgress" class="progress-fill"></div>
+      </div>
+      <div id="modalPct" style="font-size:13px;font-weight:600;">0%</div>
+      <button id="modalCloseBtn" style="display:none;"
+        onclick="document.getElementById('downloadModal').style.display='none'">Fechar</button>
+    </div>
+  </div>
+
+  <script>
+    const terms = new Map();
+    let allAdapters = [];
+    let starting = false;
+    let fontSize = parseInt(localStorage.getItem('cockpit_font') || '13', 10);
+    let voiceEngine = localStorage.getItem('cockpit_voice_engine') || 'parakeet';
+    let voiceLang = localStorage.getItem('cockpit_voice_lang') || 'en-US';
+    let voiceKey = localStorage.getItem('cockpit_voice_key') || 'alt+space';
+    let saveVoiceHist = localStorage.getItem('cockpit_save_voice') !== 'false';
+    let saveResponseHist = localStorage.getItem('cockpit_save_response') === 'true';
+    let recordingKey = false;
+
+    function formatVoiceKey(k) {
+      return k.split('+').map(p => p.charAt(0).toUpperCase() + p.slice(1)).join(' + ');
+    }
+
+    function startRecordVoiceKey() {
+      recordingKey = true;
+      const btn = document.getElementById('recordKeyBtn');
+      btn.textContent = 'Pressione as teclas...';
+      btn.classList.add('primary');
+    }
+    let recognition = null;
+    let listening = false;
+    let mediaStream = null;
+    let audioCtx = null;
+    let pcmChunks = [];
+
+    function switchView(view) {
+      ['home', 'monitor', 'voice', 'settings'].forEach(v => {
+        document.getElementById(`view-${v}`).style.display = v === view ? 'block' : 'none';
+        document.getElementById(`tab-${v}`).classList.toggle('active', v === view);
+      });
+      if (view === 'monitor') setTimeout(fitAll, 50);
+      if (view === 'voice') loadVoiceHistory();
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.style.display = 'block';
+      setTimeout(() => { t.style.display = 'none'; }, 3500);
+    }
+
+    function toggleRepoMode(mode) {
+      document.getElementById('repoLocalSection').style.display = mode === 'local' ? 'flex' : 'none';
+      document.getElementById('repoGithubSection').style.display = mode === 'github' ? 'flex' : 'none';
+    }
+
+    function openRepoModal() {
+      toggleRepoMode('local');
+      document.getElementById('repoModal').style.display = 'flex';
+    }
+
+    function closeRepoModal() {
+      document.getElementById('repoModal').style.display = 'none';
+      const wd = document.getElementById('workdirInput').value.trim();
+      const rp = document.getElementById('repoInput').value.trim();
+      const label = rp || (wd ? wd.split('/').filter(Boolean).pop() : 'Repositório / Pasta');
+      document.getElementById('repoBtn').textContent = `📁 ${label}`;
+    }
+
+    async function cloneRepo() {
+      const url = document.getElementById('cloneUrlInput').value.trim();
+      if (!url) return;
+      const btn = document.getElementById('cloneBtn');
+      btn.disabled = true;
+      btn.textContent = 'Clonando...';
+      try {
+        const res = await fetch('/api/clone-repo', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ url })
+        });
+        if (!res.ok) {
+          showToast(await res.text());
+          return;
+        }
+        const data = await res.json();
+        document.getElementById('workdirInput').value = data.path;
+        document.getElementById('repoInput').value = data.repo;
+        showToast(`Repositório pronto em ${data.path}`);
+        closeRepoModal();
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Clonar';
+      }
+    }
+
+    async function pickFolder() {
+      const res = await fetch('/api/pick-folder');
+      const data = await res.json();
+      if (data.path) document.getElementById('workdirInput').value = data.path;
+    }
+
+    function setColumns(val, sessionCount) {
+      const grid = document.getElementById('grid');
+      const count = typeof sessionCount === 'number' ? sessionCount : terms.size;
+      if (val === 'auto') {
+        grid.style.gridTemplateColumns = count <= 1 ? '1fr' : 'repeat(2, minmax(0, 1fr))';
+        grid.style.maxWidth = count <= 1 ? '960px' : '';
+        grid.style.margin = count <= 1 ? '0 auto' : '';
+      } else {
+        grid.style.gridTemplateColumns = `repeat(${val}, minmax(0, 1fr))`;
+        grid.style.maxWidth = val === '1' ? '960px' : '';
+        grid.style.margin = val === '1' ? '0 auto' : '';
+      }
+      fitAll();
+    }
+
+    function saveSettings() {
+      const cols = document.getElementById('cfgCols').value;
+      fontSize = parseInt(document.getElementById('cfgFont').value, 10);
+      voiceEngine = document.getElementById('cfgVoiceEngine').value;
+      voiceLang = document.getElementById('cfgVoiceLang').value;
+      saveVoiceHist = document.getElementById('cfgSaveVoice').checked;
+      saveResponseHist = document.getElementById('cfgSaveResponse').checked;
+      localStorage.setItem('cockpit_cols', cols);
+      localStorage.setItem('cockpit_font', String(fontSize));
+      localStorage.setItem('cockpit_voice_engine', voiceEngine);
+      localStorage.setItem('cockpit_voice_lang', voiceLang);
+      localStorage.setItem('cockpit_save_voice', String(saveVoiceHist));
+      localStorage.setItem('cockpit_save_response', String(saveResponseHist));
+      document.getElementById('tab-voice').style.display = saveVoiceHist ? 'inline-block' : 'none';
+      document.getElementById('colsSelect').value = cols;
+      setColumns(cols);
+      for (const [, entry] of terms.entries()) entry.term.options.fontSize = fontSize;
+      fitAll();
+      showToast('Configurações salvas.');
+    }
+
+    async function refreshParakeetStatus() {
+      const el = document.getElementById('parakeetStatus');
+      const pill = document.getElementById('voicePill');
+      const btn = document.getElementById('downloadParakeetBtn');
+      const rmBtn = document.getElementById('removeParakeetBtn');
+      const modal = document.getElementById('downloadModal');
+      const fill = document.getElementById('modalProgress');
+      const pct = document.getElementById('modalPct');
+      const closeBtn = document.getElementById('modalCloseBtn');
+      try {
+        const res = await fetch('/api/voice/status');
+        if (!res.ok) throw new Error('status');
+        const st = await res.json();
+        if (st.downloaded) {
+          el.textContent = 'Pronto (Offline)';
+          el.style.color = '#4ade80';
+          pill.textContent = 'Parakeet: Pronto';
+          pill.className = 'pill ok';
+          btn.style.display = 'none';
+          rmBtn.style.display = 'inline-block';
+          fill.style.width = '100%';
+          pct.textContent = '100% — Concluído!';
+          closeBtn.style.display = 'inline-block';
+        } else if (st.downloading) {
+          el.textContent = `Baixando ${st.progress}%...`;
+          el.style.color = '#facc15';
+          pill.textContent = `Parakeet: ${st.progress}%`;
+          pill.className = 'pill warn';
+          btn.disabled = true;
+          modal.style.display = 'flex';
+          fill.style.width = `${st.progress}%`;
+          pct.textContent = `${st.progress}%`;
+          closeBtn.style.display = 'none';
+          setTimeout(refreshParakeetStatus, 800);
+        } else {
+          el.textContent = st.error ? `Erro: ${st.error}` : 'Não baixado';
+          el.style.color = st.error ? '#f87171' : '#9ca3af';
+          pill.textContent = 'Parakeet: Não baixado';
+          pill.className = 'pill';
+          btn.style.display = 'inline-block';
+          btn.disabled = false;
+          rmBtn.style.display = 'none';
+          if (st.error) closeBtn.style.display = 'inline-block';
+        }
+      } catch (_) {
+        el.textContent = 'Indisponível (reinicie agentd)';
+        pill.textContent = 'Parakeet: Offline';
+      }
+    }
+
+    async function downloadParakeet() {
+      document.getElementById('downloadModal').style.display = 'flex';
+      document.getElementById('modalCloseBtn').style.display = 'none';
+      await fetch('/api/voice/download', { method: 'POST' });
+      refreshParakeetStatus();
+    }
+
+    async function removeParakeet() {
+      await fetch('/api/voice/model', { method: 'DELETE' });
+      refreshParakeetStatus();
+      showToast('Modelo Parakeet Ultra removido.');
+    }
+
+    async function scanWithFeedback() {
+      const btn = document.getElementById('scanBtn');
+      btn.disabled = true;
+      btn.textContent = 'Escaneando...';
+      try {
+        const data = await loadAdapters();
+        const inst = data.filter(a => a.installed).length;
+        showToast(`Scan concluído: ${data.length} verificados • ${inst} instalados • ${data.length - inst} não encontrados.`);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Scan';
+      }
+    }
+
+    async function loadAdapters() {
+      const res = await fetch('/api/adapters');
+      allAdapters = await res.json();
+      renderCatalog();
+      return allAdapters;
+    }
+
+    function buildAgentCard(a) {
+      const card = document.createElement('div');
+      card.className = 'agent-card';
+
+      const top = document.createElement('div');
+      top.style.cssText = 'display:flex;justify-content:space-between;align-items:center;gap:8px;';
+      const title = document.createElement('strong');
+      title.textContent = a.name;
+      const badge = document.createElement('span');
+      badge.className = `badge ${a.installed ? 'installed' : 'missing'}`;
+      badge.textContent = a.installed ? 'Instalado' : 'Não encontrado';
+      top.append(title, badge);
+
+      const meta = document.createElement('div');
+      meta.className = 'agent-meta';
+      const binSpan = document.createElement('span');
+      binSpan.className = 'bin';
+      binSpan.textContent = `${a.binary} (${a.id})`;
+      meta.appendChild(binSpan);
+
+      const btn = document.createElement('button');
+      if (a.installed) {
+        btn.className = 'primary';
+        btn.textContent = 'Iniciar Agente';
+        btn.addEventListener('click', () => startAgent(a.id));
+      } else {
+        btn.disabled = true;
+        btn.textContent = 'Indisponível no PATH';
+      }
+
+      card.append(top, meta, btn);
+      return card;
+    }
+
+    function renderCatalog() {
+      const q = (document.getElementById('agentSearch').value || '').toLowerCase();
+      const instGrid = document.getElementById('catalogInstalled');
+      const missGrid = document.getElementById('catalogMissing');
+      instGrid.innerHTML = '';
+      missGrid.innerHTML = '';
+
+      let missCount = 0;
+      allAdapters
+        .filter(a => !q || a.name.toLowerCase().includes(q) || a.id.toLowerCase().includes(q))
+        .forEach(a => {
+          const card = buildAgentCard(a);
+          if (a.installed) instGrid.appendChild(card);
+          else { missCount++; missGrid.appendChild(card); }
+        });
+      document.getElementById('missingSummary').textContent = `Não encontrados no PATH (${missCount})`;
+    }
+
+    async function loadHistory() {
+      const res = await fetch('/api/history');
+      const items = await res.json();
+      const list = document.getElementById('history');
+      list.innerHTML = '';
+      if (!items.length) {
+        const emp = document.createElement('div');
+        emp.className = 'empty';
+        emp.textContent = 'Nenhuma sessão anterior salva ainda.';
+        list.appendChild(emp);
+        return;
+      }
+      items.forEach(h => {
+        const el = document.createElement('div');
+        el.className = 'history-item';
+
+        const info = document.createElement('div');
+        const strong = document.createElement('strong');
+        strong.textContent = h.agent_name;
+        const repoSpan = document.createElement('span');
+        repoSpan.style.color = '#93c5fd';
+        repoSpan.textContent = ` • ${h.repo}`;
+        const wd = document.createElement('div');
+        wd.style.cssText = 'font-size:12px;color:#9ca3af;';
+        wd.textContent = h.workdir;
+        info.append(strong, repoSpan, wd);
+
+        const actions = document.createElement('div');
+        actions.style.cssText = 'display:flex;gap:6px;align-items:center;position:relative;';
+
+        const btn = document.createElement('button');
+        btn.className = 'primary';
+        btn.textContent = 'Retomar';
+        btn.addEventListener('click', () => startAgent(h.agent_id, h.repo, h.workdir));
+
+        const menuBtn = document.createElement('button');
+        menuBtn.textContent = '⋮';
+        menuBtn.title = 'Opções';
+        menuBtn.style.padding = '8px 10px';
+
+        const menu = document.createElement('div');
+        menu.style.cssText = 'display:none;position:absolute;right:0;top:100%;margin-top:4px;background:#181c23;border:1px solid #2e3440;border-radius:6px;padding:4px;z-index:50;';
+        const delBtn = document.createElement('button');
+        delBtn.className = 'danger';
+        delBtn.textContent = 'Apagar';
+        delBtn.addEventListener('click', async () => {
+          await fetch(`/api/history?agent_id=${encodeURIComponent(h.agent_id)}&repo=${encodeURIComponent(h.repo)}&workdir=${encodeURIComponent(h.workdir)}`, { method: 'DELETE' });
+          loadHistory();
+          showToast('Sessão removida do histórico.');
+        });
+        menu.appendChild(delBtn);
+
+        menuBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          menu.style.display = menu.style.display === 'none' ? 'block' : 'none';
+        });
+        document.addEventListener('click', () => { menu.style.display = 'none'; });
+
+        actions.append(btn, menuBtn, menu);
+        el.append(info, actions);
+        list.appendChild(el);
+      });
+    }
+
+    async function clearHistory() {
+      await fetch('/api/history', { method: 'DELETE' });
+      loadHistory();
+      showToast('Histórico limpo.');
+    }
+
+    async function startAgent(agent_id, repoOverride, workdirOverride) {
+      if (starting || !agent_id) return;
+      const repo = repoOverride || document.getElementById('repoInput').value.trim();
+      const workdir = workdirOverride || document.getElementById('workdirInput').value.trim();
+
+      if (repoOverride) {
+        const res = await fetch('/api/sessions');
+        const sessions = await res.json();
+        const existing = sessions.find(s => s.agent_id === agent_id && s.repo === repo && s.status !== 'exited');
+        if (existing) {
+          switchView('monitor');
+          const entry = terms.get(existing.id);
+          if (entry) {
+            document.querySelectorAll('.card.focused').forEach(c => c.classList.remove('focused'));
+            entry.card.classList.add('focused');
+            entry.term.focus();
+          }
+          return;
+        }
+      }
+
+      starting = true;
+      try {
+        const res = await fetch('/api/sessions', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ agent_id, repo, workdir })
+        });
+        if (!res.ok) {
+          showToast(await res.text());
+          return;
+        }
+        await loadSessions();
+        loadHistory();
+        switchView('monitor');
+      } finally {
+        setTimeout(() => { starting = false; }, 2000);
+      }
+    }
+
+    async function loadSessions() {
+      const res = await fetch('/api/sessions');
+      const sessions = await res.json();
+      document.getElementById('activeCount').textContent = sessions.length;
+      const pendingCount = sessions.filter(s => s.status === 'waiting_approval').length;
+      const pill = document.getElementById('pendingPill');
+      pill.style.display = pendingCount > 0 ? 'inline-block' : 'none';
+      pill.textContent = `${pendingCount} aprovação(ões)`;
+
+      const grid = document.getElementById('grid');
+      document.getElementById('empty').style.display = sessions.length ? 'none' : 'block';
+      const defaultTermH = sessions.length <= 2 ? 'calc(100vh - 250px)' : 'calc((100vh - 250px) * 0.66)';
+      setColumns(document.getElementById('colsSelect').value, sessions.length);
+
+      const activeIds = new Set(sessions.map(s => s.id));
+      const mSel = document.getElementById('maestroTarget');
+      if (mSel) {
+        const prev = mSel.value;
+        mSel.innerHTML = '<option value="@all">@all</option>';
+        sessions.filter(s => s.status !== 'exited').forEach(s => {
+          const opt = document.createElement('option');
+          opt.value = `@${s.agent_id}`;
+          opt.textContent = `@${s.agent_id}`;
+          mSel.appendChild(opt);
+        });
+        if (Array.from(mSel.options).some(o => o.value === prev)) mSel.value = prev;
+      }
+      for (const [id, entry] of terms.entries()) {
+        if (!activeIds.has(id)) {
+          entry.term.dispose();
+          entry.card.remove();
+          terms.delete(id);
+        }
+      }
+
+      sessions.forEach(s => {
+        let entry = terms.get(s.id);
+        if (!entry) {
+          const card = document.createElement('div');
+          card.className = 'card';
+          card.draggable = true;
+          card.dataset.id = s.id;
+          card.addEventListener('dragstart', () => card.classList.add('dragging'));
+          card.addEventListener('dragend', () => card.classList.remove('dragging'));
+          card.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            const dragging = document.querySelector('.card.dragging');
+            if (dragging && dragging !== card) {
+              const rect = card.getBoundingClientRect();
+              const after = (e.clientY - rect.top) > rect.height / 2;
+              grid.insertBefore(dragging, after ? card.nextSibling : card);
+            }
+          });
+
+          const header = document.createElement('div');
+          header.className = 'card-header';
+          const left = document.createElement('div');
+          const strong = document.createElement('strong');
+          strong.textContent = s.agent_name;
+          const sub = document.createElement('div');
+          sub.style.cssText = 'font-size:12px;color:#9ca3af;';
+          sub.textContent = s.id;
+          left.append(strong, sub);
+
+          const voiceBtn = document.createElement('button');
+          voiceBtn.className = 'card-voice-btn';
+          voiceBtn.textContent = '🎙️ Ditar';
+          voiceBtn.title = `Ditar (${formatVoiceKey(voiceKey)})`;
+
+          const right = document.createElement('div');
+          right.style.cssText = 'display:flex;gap:8px;align-items:center;';
+          const badge = document.createElement('span');
+          badge.id = `badge-${s.id}`;
+          const killBtn = document.createElement('button');
+          killBtn.className = 'danger';
+          killBtn.textContent = 'Encerrar';
+          killBtn.addEventListener('click', () => killSession(s.id));
+          right.append(badge, killBtn);
+          header.append(left, voiceBtn, right);
+
+          const termBox = document.createElement('div');
+          termBox.className = 'term-box';
+          termBox.id = `term-${s.id}`;
+          termBox.style.height = defaultTermH;
+
+          const approveEl = document.createElement('div');
+          approveEl.id = `approve-${s.id}`;
+
+          const ry = document.createElement('div');
+          ry.className = 'resize-y';
+          ry.title = 'Ajustar altura da linha';
+          ry.addEventListener('mousedown', (ev) => startResizeY(ev, card));
+
+          card.append(header, termBox, approveEl, ry);
+          grid.appendChild(card);
+
+          const term = new Terminal({ cols: 80, rows: 20, scrollback: 5000, fontSize, convertEol: false, theme: { background: '#000000' } });
+          const fitAddon = new FitAddon.FitAddon();
+          term.loadAddon(fitAddon);
+          term.open(termBox);
+          setTimeout(() => fitTerm(s.id, term, fitAddon), 50);
+
+          const focusCard = () => {
+            document.getElementById('maestroBox').classList.remove('focused');
+            document.querySelectorAll('.card.focused').forEach(c => c.classList.remove('focused'));
+            card.classList.add('focused');
+          };
+          card.addEventListener('mousedown', focusCard);
+          if (term.textarea) term.textarea.addEventListener('focus', focusCard);
+          voiceBtn.addEventListener('click', (ev) => {
+            ev.stopPropagation();
+            focusCard();
+            term.focus();
+            toggleVoice(s.id);
+          });
+
+          term.onData(data => {
+            fetch(`/api/sessions/${s.id}/input`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ data })
+            });
+          });
+
+          entry = { term, fitAddon, card, onActivity: null };
+          terms.set(s.id, entry);
+        }
+
+        const tb = entry.card.querySelector('.term-box');
+        if (tb && !tb.dataset.resized) tb.style.height = defaultTermH;
+        entry.card.classList.toggle('waiting', s.status === 'waiting_approval');
+        const badge = document.getElementById(`badge-${s.id}`);
+        if (badge) {
+          badge.className = `badge ${s.status}`;
+          badge.textContent = s.status.replace('_', ' ');
+        }
+
+        const approveEl = document.getElementById(`approve-${s.id}`);
+        if (approveEl) {
+          approveEl.innerHTML = '';
+          if (s.status === 'waiting_approval' && s.approval_id) {
+            const box = document.createElement('div');
+            box.className = 'approval-box';
+            const lbl = document.createElement('span');
+            lbl.style.cssText = 'font-size:12px;color:#fde047;';
+            lbl.textContent = 'Aprovação pendente';
+            const btns = document.createElement('div');
+            btns.style.cssText = 'display:flex;gap:6px;';
+            const yes = document.createElement('button');
+            yes.className = 'primary';
+            yes.textContent = 'Aprovar (y)';
+            yes.addEventListener('click', () => approve(s.id, s.approval_id, s.prompt_hash, 'y\n'));
+            const no = document.createElement('button');
+            no.className = 'danger';
+            no.textContent = 'Rejeitar (n)';
+            no.addEventListener('click', () => approve(s.id, s.approval_id, s.prompt_hash, 'n\n'));
+            btns.append(yes, no);
+            box.append(lbl, btns);
+            approveEl.appendChild(box);
+          }
+        }
+      });
+    }
+
+    async function sendMaestro() {
+      const inp = document.getElementById('maestroInput');
+      const target = document.getElementById('maestroTarget').value;
+      const text = inp.value.trim();
+      if (!text) return;
+      const command = text.startsWith('@') ? text : `${target} ${text}`;
+      const res = await fetch('/api/maestro', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ command })
+      });
+      if (!res.ok) {
+        showToast(await res.text());
+        return;
+      }
+      const data = await res.json();
+      inp.value = '';
+      data.sent_to.forEach(id => saveVoiceHistoryEntry(id, command, 'maestro'));
+      showToast(`Maestro enviou para ${data.sent_to.length} agente(s).`);
+    }
+
+    async function killSession(id) {
+      await fetch(`/api/sessions/${id}`, { method: 'DELETE' });
+      loadSessions();
+    }
+
+    async function approve(id, approval_id, prompt_hash, input) {
+      const res = await fetch(`/api/sessions/${id}/approve`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ approval_id, prompt_hash, input })
+      });
+      if (res.status === 409) {
+        showToast('Conflito (409): prompt alterado ou expirado.');
+      }
+      loadSessions();
+    }
+
+    function encodeWAV(samples, sampleRate) {
+      const buf = new ArrayBuffer(44 + samples.length * 2);
+      const view = new DataView(buf);
+      const writeStr = (off, s) => { for (let i = 0; i < s.length; i++) view.setUint8(off + i, s.charCodeAt(i)); };
+      writeStr(0, 'RIFF');
+      view.setUint32(4, 36 + samples.length * 2, true);
+      writeStr(8, 'WAVE');
+      writeStr(12, 'fmt ');
+      view.setUint32(16, 16, true);
+      view.setUint16(20, 1, true);
+      view.setUint16(22, 1, true);
+      view.setUint32(24, sampleRate, true);
+      view.setUint32(28, sampleRate * 2, true);
+      view.setUint16(32, 2, true);
+      view.setUint16(34, 16, true);
+      writeStr(36, 'data');
+      view.setUint32(40, samples.length * 2, true);
+      let off = 44;
+      for (let i = 0; i < samples.length; i++, off += 2) {
+        const s = Math.max(-1, Math.min(1, samples[i]));
+        view.setInt16(off, s < 0 ? s * 0x8000 : s * 0x7fff, true);
+      }
+      return new Blob([view], { type: 'audio/wav' });
+    }
+
+    function focusMaestro() {
+      document.querySelectorAll('.card.focused').forEach(c => c.classList.remove('focused'));
+      document.getElementById('maestroBox').classList.add('focused');
+    }
+
+    function getActiveVoiceBtn(targetId) {
+      if (targetId === '__maestro__') return document.getElementById('maestroVoiceBtn');
+      const card = targetId ? document.querySelector(`.card[data-id="${targetId}"]`) : document.querySelector('.card.focused');
+      return card ? card.querySelector('.card-voice-btn') : null;
+    }
+
+    async function toggleVoice(explicitId) {
+      const focused = document.querySelector('.card.focused');
+      const targetId = explicitId || (focused ? focused.dataset.id : Array.from(terms.keys())[0]);
+      const btn = getActiveVoiceBtn(targetId);
+
+      if (voiceEngine === 'parakeet') {
+        if (!listening) {
+          try {
+            mediaStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+            audioCtx = new AudioContext({ sampleRate: 16000 });
+            const src = audioCtx.createMediaStreamSource(mediaStream);
+            const proc = audioCtx.createScriptProcessor(4096, 1, 1);
+            pcmChunks = [];
+            proc.onaudioprocess = (e) => pcmChunks.push(new Float32Array(e.inputBuffer.getChannelData(0)));
+            src.connect(proc);
+            proc.connect(audioCtx.destination);
+            listening = true;
+            if (btn) { btn.textContent = '🔴 Ouvindo...'; btn.classList.add('primary'); }
+          } catch (err) {
+            showToast(`Erro microfone: ${err.message}`);
+          }
+        } else {
+          listening = false;
+          if (btn) { btn.textContent = '⏳ Transcrevendo...'; btn.classList.remove('primary'); }
+          mediaStream.getTracks().forEach(t => t.stop());
+          await audioCtx.close();
+
+          const totalLen = pcmChunks.reduce((acc, c) => acc + c.length, 0);
+          const merged = new Float32Array(totalLen);
+          let offset = 0;
+          for (const c of pcmChunks) { merged.set(c, offset); offset += c.length; }
+          const wav = encodeWAV(merged, 16000);
+
+          const res = await fetch('/api/voice/transcribe', { method: 'POST', body: wav });
+          if (btn) btn.textContent = '🎙️ Ditar';
+          if (!res.ok) { showToast(await res.text()); return; }
+          const data = await res.json();
+          if (targetId === '__maestro__' && data.text) {
+            const inp = document.getElementById('maestroInput');
+            inp.value = (inp.value ? inp.value + ' ' : '') + data.text;
+            inp.focus();
+          } else if (targetId && data.text) {
+            fetch(`/api/sessions/${targetId}/input`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ data: data.text + ' ' })
+            });
+            saveVoiceHistoryEntry(targetId, data.text, 'parakeet');
+          }
+        }
+        return;
+      }
+
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) { showToast('Seu navegador não suporta Web Speech API.'); return; }
+      if (listening && recognition) {
+        recognition.stop(); listening = false;
+        if (btn) { btn.textContent = '🎙️ Ditar'; btn.classList.remove('primary'); }
+        return;
+      }
+      recognition = new SR();
+      recognition.lang = voiceLang;
+      recognition.continuous = true;
+      recognition.interimResults = false;
+      recognition.onresult = (e) => {
+        const last = e.results[e.results.length - 1];
+        if (!last.isFinal) return;
+        const text = last[0].transcript.trim();
+        if (targetId && text) {
+          fetch(`/api/sessions/${targetId}/input`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ data: text + ' ' })
+          });
+          saveVoiceHistoryEntry(targetId, text, 'webspeech');
+        }
+      };
+      recognition.onerror = (e) => showToast(`Erro no ditado (${e.error})`);
+      recognition.onend = () => { listening = false; if (btn) { btn.textContent = '🎙️ Ditar'; btn.classList.remove('primary'); } };
+      recognition.start();
+      listening = true;
+      if (btn) { btn.textContent = '🔴 Ouvindo...'; btn.classList.add('primary'); }
+    }
+
+    function getTerminalLineCount(sessionId) {
+      const entry = terms.get(sessionId);
+      if (!entry || !entry.term || !entry.term.buffer || !entry.term.buffer.active) return 0;
+      return entry.term.buffer.active.length;
+    }
+
+    function extractCleanTerminalText(sessionId, startLine) {
+      const entry = terms.get(sessionId);
+      if (!entry || !entry.term || !entry.term.buffer || !entry.term.buffer.active) return '';
+      const buf = entry.term.buffer.active;
+      const from = Math.max(0, startLine || 0);
+      const lines = [];
+      for (let i = from; i < buf.length; i++) {
+        const line = buf.getLine(i);
+        if (line) {
+          const txt = line.translateToString(true).trimEnd();
+          if (txt) lines.push(txt);
+        }
+      }
+      return lines.join('\n');
+    }
+
+    async function saveVoiceHistoryEntry(sessionId, text, source) {
+      if (!saveVoiceHist) return;
+      const startLine = getTerminalLineCount(sessionId);
+      const post = async (responseText) => {
+        await fetch('/api/voice/history', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ agent_id: sessionId, repo: '', text, response: responseText, source })
+        });
+      };
+      if (saveResponseHist) {
+        const entry = terms.get(sessionId);
+        let saved = false;
+        let idleTimer = null;
+        const flush = () => {
+          if (saved) return;
+          saved = true;
+          if (entry) entry.onActivity = null;
+          post(extractCleanTerminalText(sessionId, startLine));
+        };
+        const resetIdle = () => {
+          if (idleTimer) clearTimeout(idleTimer);
+          idleTimer = setTimeout(flush, 2500);
+        };
+        if (entry) entry.onActivity = resetIdle;
+        resetIdle();
+        setTimeout(flush, 60000);
+      } else {
+        await post('');
+      }
+    }
+
+    async function loadVoiceHistory() {
+      const res = await fetch('/api/voice/history');
+      const items = await res.json();
+      const mode = document.getElementById('voiceViewMode').value;
+      const list = document.getElementById('voiceHistoryList');
+      list.innerHTML = '';
+      if (!items.length) {
+        const emp = document.createElement('div');
+        emp.className = 'empty';
+        emp.textContent = 'Nenhum comando de voz registrado ainda.';
+        list.appendChild(emp);
+        return;
+      }
+      items.forEach(v => {
+        const el = document.createElement('div');
+        el.className = 'history-item';
+
+        const left = document.createElement('div');
+        left.style.cssText = 'display:flex;align-items:flex-start;gap:10px;flex:1;';
+        const cb = document.createElement('input');
+        cb.type = 'checkbox';
+        cb.className = 'vh-check';
+        cb.value = v.id;
+
+        const body = document.createElement('div');
+        body.style.flex = '1';
+        const meta = document.createElement('div');
+        meta.style.cssText = 'font-size:12px;color:#9ca3af;';
+        meta.textContent = `${new Date(v.timestamp).toLocaleString()} • ${v.source} • ${v.agent_id}`;
+        const txt = document.createElement('div');
+        txt.style.marginTop = '4px';
+        txt.textContent = v.text;
+        body.append(meta, txt);
+
+        if (mode === 'all' && v.response) {
+          const respPre = document.createElement('pre');
+          respPre.style.cssText = 'margin-top:8px;padding:8px;background:#090b0e;border-radius:6px;font-size:11px;color:#cbd5e1;white-space:pre-wrap;max-height:160px;overflow:auto;';
+          respPre.textContent = v.response;
+          body.appendChild(respPre);
+        }
+
+        left.append(cb, body);
+
+        const actions = document.createElement('div');
+        actions.style.cssText = 'display:flex;gap:6px;';
+        const copyBtn = document.createElement('button');
+        copyBtn.textContent = 'Copiar';
+        copyBtn.addEventListener('click', () => { navigator.clipboard.writeText(v.text); showToast('Copiado!'); });
+        const delBtn = document.createElement('button');
+        delBtn.className = 'danger';
+        delBtn.textContent = 'Apagar';
+        delBtn.addEventListener('click', () => deleteVoiceItem(v.id));
+        actions.append(copyBtn, delBtn);
+
+        el.append(left, actions);
+        list.appendChild(el);
+      });
+    }
+
+    async function deleteVoiceItem(id) {
+      await fetch(`/api/voice/history?id=${encodeURIComponent(id)}`, { method: 'DELETE' });
+      loadVoiceHistory();
+    }
+
+    async function deleteSelectedVoice() {
+      const ids = Array.from(document.querySelectorAll('.vh-check:checked')).map(c => c.value);
+      if (!ids.length) return;
+      await fetch('/api/voice/history', {
+        method: 'DELETE',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ids })
+      });
+      loadVoiceHistory();
+    }
+
+    async function clearAllVoice() {
+      await fetch('/api/voice/history', { method: 'DELETE' });
+      loadVoiceHistory();
+      showToast('Histórico de voz limpo.');
+    }
+
+    function exportVoiceHistory(format) {
+      const mode = document.getElementById('voiceViewMode').value;
+      window.location.href = `/api/voice/history/export?format=${format}&mode=${mode}`;
+    }
+
+    function fitTerm(id, term, fitAddon) {
+      try {
+        fitAddon.fit();
+        fetch(`/api/sessions/${id}/resize`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ cols: term.cols, rows: term.rows })
+        });
+      } catch (_) { }
+    }
+
+    function fitAll() {
+      for (const [id, entry] of terms.entries()) fitTerm(id, entry.term, entry.fitAddon);
+    }
+
+    function startResizeX(ev, card) {
+      ev.preventDefault();
+      const grid = document.getElementById('grid');
+      const cols = getComputedStyle(grid).gridTemplateColumns.split(' ').length;
+      if (cols < 2) return;
+      const cards = Array.from(grid.children);
+      const colIdx = cards.indexOf(card) % cols;
+      const startX = ev.clientX;
+      const gridW = grid.clientWidth;
+      const startW = card.getBoundingClientRect().width;
+
+      function onMove(e) {
+        const newW = Math.max(280, Math.min(gridW - 280 * (cols - 1), startW + (e.clientX - startX)));
+        const frac = newW / gridW;
+        const otherFrac = (1 - frac) / (cols - 1);
+        grid.style.gridTemplateColumns = Array.from({ length: cols }, (_, i) => (i === colIdx ? `${frac}fr` : `${otherFrac}fr`)).join(' ');
+        fitAll();
+      }
+      function onUp() {
+        window.removeEventListener('mousemove', onMove);
+        window.removeEventListener('mouseup', onUp);
+      }
+      window.addEventListener('mousemove', onMove);
+      window.addEventListener('mouseup', onUp);
+    }
+
+    function startResizeY(ev, card) {
+      ev.preventDefault();
+      const grid = document.getElementById('grid');
+      const cols = getComputedStyle(grid).gridTemplateColumns.split(' ').length;
+      const cards = Array.from(grid.children);
+      const rowIdx = Math.floor(cards.indexOf(card) / cols);
+      const rowCards = cards.filter((_, i) => Math.floor(i / cols) === rowIdx);
+      const startY = ev.clientY;
+      const startH = card.querySelector('.term-box').getBoundingClientRect().height;
+
+      function onMove(e) {
+        const newH = Math.max(180, startH + (e.clientY - startY));
+        rowCards.forEach(c => {
+          const tb = c.querySelector('.term-box');
+          tb.style.height = `${newH}px`;
+          tb.dataset.resized = '1';
+        });
+        fitAll();
+      }
+      function onUp() {
+        window.removeEventListener('mousemove', onMove);
+        window.removeEventListener('mouseup', onUp);
+      }
+      window.addEventListener('mousemove', onMove);
+      window.addEventListener('mouseup', onUp);
+    }
+
+    const I18N = {
+      pt: {
+        tab_home: 'Dashboard (Home)', tab_monitor: 'Monitor Ativo', tab_voice: 'Histórico de Voz', tab_settings: 'Configurações',
+        ui_lang: 'Idioma da interface (i18n)', cfg_title: 'Configurações', cfg_cols: 'Colunas padrão no Monitor',
+        cfg_font: 'Tamanho da fonte do terminal', cfg_voice_engine: 'Motor de voz', cfg_parakeet: 'Modelo Parakeet Ultra (~706 MB)',
+        btn_download: 'Baixar', btn_uninstall: 'Desinstalar', cfg_voice_lang: 'Idioma do ditado por voz',
+        cfg_voice_key: 'Atalho do ditado por voz', btn_record_key: 'Gravar Atalho', cfg_save_voice: 'Salvar Histórico de Voz',
+        cfg_save_resp: 'Salvar Resposta do Agente', cfg_assets: 'Assets locais (100% offline-first)',
+        dz_title: 'Danger Zone', dz_clear_sess: 'Limpar todo o histórico de sessões', dz_btn_sess: 'Limpar Histórico',
+        dz_clear_voice: 'Apagar todo o histórico de voz', dz_btn_voice: 'Apagar Histórico de Voz'
+      },
+      en: {
+        tab_home: 'Dashboard (Home)', tab_monitor: 'Active Monitor', tab_voice: 'Voice History', tab_settings: 'Settings',
+        ui_lang: 'Interface Language (i18n)', cfg_title: 'Settings', cfg_cols: 'Default Monitor Columns',
+        cfg_font: 'Terminal Font Size', cfg_voice_engine: 'Voice Engine', cfg_parakeet: 'Parakeet Ultra Model (~706 MB)',
+        btn_download: 'Download', btn_uninstall: 'Uninstall', cfg_voice_lang: 'Voice Dictation Language',
+        cfg_voice_key: 'Voice Dictation Shortcut', btn_record_key: 'Record Shortcut', cfg_save_voice: 'Save Voice History',
+        cfg_save_resp: 'Save Agent Response', cfg_assets: 'Local Assets (100% offline-first)',
+        dz_title: 'Danger Zone', dz_clear_sess: 'Clear all session history', dz_btn_sess: 'Clear History',
+        dz_clear_voice: 'Delete all voice history', dz_btn_voice: 'Delete Voice History'
+      },
+      es: {
+        tab_home: 'Panel (Inicio)', tab_monitor: 'Monitor Activo', tab_voice: 'Historial de Voz', tab_settings: 'Configuración',
+        ui_lang: 'Idioma de la interfaz (i18n)', cfg_title: 'Configuración', cfg_cols: 'Columnas predeterminadas',
+        cfg_font: 'Tamaño de fuente', cfg_voice_engine: 'Motor de voz', cfg_parakeet: 'Modelo Parakeet Ultra (~706 MB)',
+        btn_download: 'Descargar', btn_uninstall: 'Desinstalar', cfg_voice_lang: 'Idioma de dictado',
+        cfg_voice_key: 'Atajo de dictado', btn_record_key: 'Grabar Atajo', cfg_save_voice: 'Guardar Historial de Voz',
+        cfg_save_resp: 'Guardar Respuesta del Agente', cfg_assets: 'Assets locales (100% offline-first)',
+        dz_title: 'Zona de Peligro', dz_clear_sess: 'Borrar historial de sesiones', dz_btn_sess: 'Borrar Historial',
+        dz_clear_voice: 'Borrar historial de voz', dz_btn_voice: 'Borrar Historial de Voz'
+      },
+      fr: {
+        tab_home: 'Tableau de bord', tab_monitor: 'Moniteur Actif', tab_voice: 'Historique Vocal', tab_settings: 'Paramètres',
+        ui_lang: 'Langue de l’interface (i18n)', cfg_title: 'Paramètres', cfg_cols: 'Colonnes par défaut',
+        cfg_font: 'Taille de police', cfg_voice_engine: 'Moteur vocal', cfg_parakeet: 'Modèle Parakeet Ultra (~706 Mo)',
+        btn_download: 'Télécharger', btn_uninstall: 'Désinstaller', cfg_voice_lang: 'Langue de dictée',
+        cfg_voice_key: 'Raccourci de dictée', btn_record_key: 'Enregistrer', cfg_save_voice: 'Enregistrer l’historique vocal',
+        cfg_save_resp: 'Enregistrer la réponse', cfg_assets: 'Assets locaux (100% hors ligne)',
+        dz_title: 'Zone de Danger', dz_clear_sess: 'Effacer l’historique des sessions', dz_btn_sess: 'Effacer',
+        dz_clear_voice: 'Effacer l’historique vocal', dz_btn_voice: 'Effacer l’historique'
+      },
+      de: {
+        tab_home: 'Dashboard (Start)', tab_monitor: 'Aktiver Monitor', tab_voice: 'Sprachverlauf', tab_settings: 'Einstellungen',
+        ui_lang: 'Oberflächensprache (i18n)', cfg_title: 'Einstellungen', cfg_cols: 'Standardspalten',
+        cfg_font: 'Schriftgröße', cfg_voice_engine: 'Sprach-Engine', cfg_parakeet: 'Parakeet Ultra Modell (~706 MB)',
+        btn_download: 'Herunterladen', btn_uninstall: 'Deinstallieren', cfg_voice_lang: 'Diktiersprache',
+        cfg_voice_key: 'Diktier-Tastenkürzel', btn_record_key: 'Kürzel aufnehmen', cfg_save_voice: 'Sprachverlauf speichern',
+        cfg_save_resp: 'Agentenantwort speichern', cfg_assets: 'Lokale Assets (100% offline)',
+        dz_title: 'Gefahrenzone', dz_clear_sess: 'Sitzungsverlauf löschen', dz_btn_sess: 'Verlauf löschen',
+        dz_clear_voice: 'Sprachverlauf löschen', dz_btn_voice: 'Sprachverlauf löschen'
+      },
+      it: {
+        tab_home: 'Dashboard (Home)', tab_monitor: 'Monitor Attivo', tab_voice: 'Cronologia Voce', tab_settings: 'Impostazioni',
+        ui_lang: 'Lingua interfaccia (i18n)', cfg_title: 'Impostazioni', cfg_cols: 'Colonne predefinite',
+        cfg_font: 'Dimensione font', cfg_voice_engine: 'Motore vocale', cfg_parakeet: 'Modello Parakeet Ultra (~706 MB)',
+        btn_download: 'Scarica', btn_uninstall: 'Disinstalla', cfg_voice_lang: 'Lingua dettatura',
+        cfg_voice_key: 'Scorciatoia dettatura', btn_record_key: 'Registra', cfg_save_voice: 'Salva cronologia voce',
+        cfg_save_resp: 'Salva risposta agente', cfg_assets: 'Asset locali (100% offline)',
+        dz_title: 'Zona Pericolosa', dz_clear_sess: 'Cancella cronologia sessioni', dz_btn_sess: 'Cancella Cronologia',
+        dz_clear_voice: 'Cancella cronologia voce', dz_btn_voice: 'Cancella Cronologia Voce'
+      }
+    };
+
+    function getInitialLang() {
+      const p = new URLSearchParams(window.location.search).get('language');
+      if (p && I18N[p]) return p;
+      const saved = localStorage.getItem('cockpit_lang');
+      return (saved && I18N[saved]) ? saved : 'pt';
+    }
+
+    function setLanguage(lang) {
+      if (!I18N[lang]) lang = 'pt';
+      localStorage.setItem('cockpit_lang', lang);
+      const url = new URL(window.location.href);
+      url.searchParams.set('language', lang);
+      window.history.replaceState({}, '', url.toString());
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (I18N[lang][key]) el.textContent = I18N[lang][key];
+      });
+      const sel = document.getElementById('cfgLang');
+      if (sel) sel.value = lang;
+    }
+
+    const evt = new EventSource('/api/events');
+    evt.onmessage = (e) => {
+      if (e.data === 'update') {
+        loadSessions();
+      } else if (e.data.startsWith('pty:')) {
+        const rest = e.data.slice(4);
+        const idx = rest.indexOf(':');
+        if (idx > 0) {
+          const id = rest.slice(0, idx);
+          const b64 = rest.slice(idx + 1);
+          const entry = terms.get(id);
+          if (entry) {
+            const bytes = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
+            entry.term.write(bytes);
+            if (entry.onActivity) entry.onActivity();
+          }
+        }
+      }
+    };
+    window.addEventListener('beforeunload', () => evt.close());
+
+    const savedCols = localStorage.getItem('cockpit_cols') || 'auto';
+    document.getElementById('cfgCols').value = savedCols;
+    document.getElementById('colsSelect').value = savedCols;
+    document.getElementById('cfgFont').value = String(fontSize);
+    document.getElementById('cfgVoiceEngine').value = voiceEngine;
+    document.getElementById('cfgVoiceLang').value = voiceLang;
+    document.getElementById('cfgSaveVoice').checked = saveVoiceHist;
+    document.getElementById('cfgSaveResponse').checked = saveResponseHist;
+    document.getElementById('tab-voice').style.display = saveVoiceHist ? 'inline-block' : 'none';
+    document.getElementById('voiceKeyDisplay').textContent = formatVoiceKey(voiceKey);
+    setColumns(savedCols);
+
+    function eventToCombo(e) {
+      const parts = [];
+      if (e.ctrlKey) parts.push('ctrl');
+      if (e.altKey) parts.push('alt');
+      if (e.shiftKey) parts.push('shift');
+      if (e.metaKey) parts.push('meta');
+      const k = e.code === 'Space' ? 'space' : e.key.toLowerCase();
+      if (!['control', 'alt', 'shift', 'meta'].includes(k)) parts.push(k);
+      return parts.join('+');
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (recordingKey) {
+        if (['Control', 'Alt', 'Shift', 'Meta'].includes(e.key)) return;
+        e.preventDefault();
+        e.stopPropagation();
+        voiceKey = eventToCombo(e);
+        localStorage.setItem('cockpit_voice_key', voiceKey);
+        document.getElementById('voiceKeyDisplay').textContent = formatVoiceKey(voiceKey);
+        const btn = document.getElementById('recordKeyBtn');
+        btn.textContent = 'Gravar Atalho';
+        btn.classList.remove('primary');
+        recordingKey = false;
+        showToast(`Atalho salvo: ${formatVoiceKey(voiceKey)}`);
+        return;
+      }
+      if (eventToCombo(e) === voiceKey) {
+        e.preventDefault();
+        e.stopPropagation();
+        toggleVoice();
+      }
+    }, true);
+
+    loadAdapters();
+    loadHistory();
+    loadSessions();
+    refreshParakeetStatus();
+    setLanguage(getInitialLang());
+  </script>
+</body>
+
+</html>

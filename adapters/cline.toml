@@ -1,0 +1,32 @@
+schema_version = 1
+
+[agent]
+id = "cline"
+name = "Cline CLI"
+category = "cli_tui"
+binary = "cline"
+args = []
+env_passthrough = []
+
+[transport]
+preferred = "mosh+tmux"
+fallback_chain = ["mosh+tmux", "et+tmux", "ssh+tmux"]
+udp_probe_timeout_ms = 1200
+mosh_predictive_echo = "conservative"
+multiplexer = "tmux"
+
+[session]
+naming_pattern = "ag-{repo}-{agent}"
+auto_resume = true
+scrollback_lines = 50000
+
+[detection]
+mode = "tail"
+debounce_ms = 1500
+approval_ttl_sec = 600
+prompt_patterns = ["(?i)approve\\?", "(?i)\\[y/n\\]"]
+error_patterns = ["(?i)error:", "(?i)rate limit"]
+
+[ui]
+compact_diff = true
+allow_quick_approve = true

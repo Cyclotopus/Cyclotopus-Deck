@@ -1,0 +1,39 @@
+schema_version = 1
+
+[agent]
+id = "opencode"
+name = "OpenCode"
+category = "cli_tui"
+binary = "opencode"
+args = []
+env_passthrough = ["OPENAI_API_KEY", "ANTHROPIC_API_KEY"]
+
+[transport]
+preferred = "mosh+tmux"
+fallback_chain = ["mosh+tmux", "et+tmux", "ssh+tmux"]
+udp_probe_timeout_ms = 1200
+mosh_predictive_echo = "conservative"
+multiplexer = "tmux"
+
+[session]
+naming_pattern = "ag-{repo}-{agent}"
+auto_resume = true
+scrollback_lines = 50000
+
+[detection]
+mode = "tail"
+debounce_ms = 1500
+approval_ttl_sec = 600
+prompt_patterns = [
+  "(?i)confirm\\?",
+  "(?i)proceed\\?",
+  "(?i)\\[y/n\\]"
+]
+error_patterns = [
+  "(?i)error:",
+  "(?i)permission denied"
+]
+
+[ui]
+compact_diff = true
+allow_quick_approve = true
