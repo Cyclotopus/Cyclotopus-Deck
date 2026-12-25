@@ -6,7 +6,7 @@ name = "GitHub Copilot CLI"
 category = "cli_tui"
 binary = "copilot"
 args = []
-chat_args = ["-p", "{prompt}"]
+chat_args = ["-p", "{prompt}", "--allow-all-tools"]
 env_passthrough = ["GITHUB_TOKEN"]
 
 [transport]

@@ -854,15 +854,27 @@
         <div id="chatConvList" style="flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:6px;"></div>
       </aside>
       <div style="flex:1;background:#14171d;border:1px solid #242933;border-radius:8px;display:flex;flex-direction:column;overflow:hidden;">
-        <div id="chatHeader" style="padding:12px 16px;border-bottom:1px solid #242933;display:flex;align-items:center;gap:10px;font-weight:600;">
-          Chat
+        <div id="chatHeader" style="padding:12px 16px;border-bottom:1px solid #242933;display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:600;">
+          <div id="chatHeaderTitle" style="display:flex;align-items:center;gap:10px;">Chat</div>
+          <div style="display:flex;gap:6px;">
+            <button id="chatModeBtn" class="primary" onclick="setChatMode('chat')" style="padding:5px 10px;font-size:12px;">Chat 1:1</button>
+            <button id="flowModeBtn" onclick="setChatMode('flow')" style="padding:5px 10px;font-size:12px;">Fluxo (Pipeline)</button>
+          </div>
         </div>
         <div id="chatMessages" style="flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px;"></div>
+        <div id="flowPanel" style="display:none;flex:1;overflow-y:auto;padding:16px;flex-direction:column;gap:16px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+            <span style="font-size:13px;color:#9ca3af;">Conecte agentes e skills na sequência em que devem trabalhar na pasta selecionada:</span>
+            <button onclick="addFlowStep()">+ Adicionar Etapa</button>
+          </div>
+          <div id="flowNodes" style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;"></div>
+          <div id="flowResults" style="display:flex;flex-direction:column;gap:10px;"></div>
+        </div>
         <div style="padding:12px;border-top:1px solid #242933;display:flex;gap:10px;align-items:center;">
           <select id="chatAgentSelect" onchange="selectChatAgent(this.value)" style="max-width:210px;"></select>
           <input id="chatInput" style="flex:1;" placeholder="Digite sua mensagem para o agente (Enter para enviar)..."
-            onkeydown="if(event.key==='Enter') sendChatMessage()" />
-          <button class="primary" onclick="sendChatMessage()" data-i18n="btn_send">Enviar</button>
+            onkeydown="if(event.key==='Enter') handleChatOrFlowSubmit()" />
+          <button id="chatSendBtn" class="primary" onclick="handleChatOrFlowSubmit()" data-i18n="btn_send">Enviar</button>
         </div>
       </div>
     </div>
@@ -1126,8 +1138,184 @@
 
     let chatConversations = JSON.parse(localStorage.getItem('cockpit_chats') || '[]');
     let activeChatId = null;
+    let chatMode = 'chat';
+    let allSkills = [];
+    let flowSteps = JSON.parse(localStorage.getItem('cockpit_flow_steps') || 'null') || [
+      { agentId: 'antigravity', skillId: 'software-engineer' },
+      { agentId: 'codex', skillId: 'cto' },
+      { agentId: 'opencode', skillId: 'qa-tester' }
+    ];
+    let flowResults = [];
+    let flowRunning = false;
 
-    function initChatView() {
+    async function loadSkills() {
+      if (allSkills.length) return allSkills;
+      try {
+        const res = await fetch('/api/skills');
+        if (res.ok) allSkills = await res.json();
+      } catch {}
+      return allSkills;
+    }
+
+    function setChatMode(mode) {
+      chatMode = mode;
+      const isFlow = mode === 'flow';
+      document.getElementById('chatMessages').style.display = isFlow ? 'none' : 'flex';
+      document.getElementById('flowPanel').style.display = isFlow ? 'flex' : 'none';
+      document.getElementById('chatAgentSelect').style.display = isFlow ? 'none' : '';
+      document.getElementById('chatModeBtn').classList.toggle('primary', !isFlow);
+      document.getElementById('flowModeBtn').classList.toggle('primary', isFlow);
+      document.getElementById('chatInput').placeholder = isFlow
+        ? 'Descreva a tarefa do projeto para executar no fluxo (Enter para iniciar)...'
+        : 'Digite sua mensagem para o agente (Enter para enviar)...';
+      if (isFlow) renderFlow();
+      else renderChat();
+    }
+
+    function saveFlowSteps() {
+      localStorage.setItem('cockpit_flow_steps', JSON.stringify(flowSteps));
+    }
+
+    function addFlowStep() {
+      const auth = (allAdapters || []).filter(a => a.installed && a.authenticated);
+      const defAgent = auth[0]?.id || 'antigravity';
+      const defSkill = allSkills[0]?.id || 'software-engineer';
+      flowSteps.push({ agentId: defAgent, skillId: defSkill });
+      saveFlowSteps();
+      renderFlow();
+    }
+
+    function removeFlowStep(idx) {
+      if (flowSteps.length <= 1) return;
+      flowSteps.splice(idx, 1);
+      saveFlowSteps();
+      renderFlow();
+    }
+
+    function renderFlow() {
+      const nodes = document.getElementById('flowNodes');
+      const resBox = document.getElementById('flowResults');
+      const hdr = document.getElementById('chatHeaderTitle');
+      if (!nodes || !resBox) return;
+      if (hdr) hdr.textContent = 'Fluxo Multi-Agente (Pipeline)';
+
+      const auth = (allAdapters || []).filter(a => a.installed && a.authenticated);
+      nodes.innerHTML = '';
+      flowSteps.forEach((st, idx) => {
+        if (idx > 0) {
+          const arrow = document.createElement('span');
+          arrow.textContent = '→';
+          arrow.style.cssText = 'font-size:20px;color:#3fb950;font-weight:700;';
+          nodes.appendChild(arrow);
+        }
+        if (auth.length && !auth.some(a => a.id === st.agentId)) {
+          st.agentId = auth[0].id;
+        }
+        const card = document.createElement('div');
+        card.style.cssText = 'background:#181c23;border:1px solid #2e3440;border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:8px;min-width:210px;';
+
+        const top = document.createElement('div');
+        top.style.cssText = 'display:flex;justify-content:space-between;align-items:center;gap:8px;';
+        const left = document.createElement('div');
+        left.style.cssText = 'display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:#e4e6eb;';
+        const icon = document.createElement('img');
+        icon.src = AGENT_ICONS[st.agentId] || '/assets/robot.svg';
+        icon.width = 16; icon.height = 16;
+        icon.style.cssText = 'filter: brightness(0) invert(1); object-fit: contain;';
+        left.append(icon, document.createTextNode(`Etapa ${idx + 1}`));
+        const rm = document.createElement('button');
+        rm.textContent = '×';
+        rm.title = 'Remover etapa';
+        rm.style.cssText = 'padding:2px 7px;font-size:13px;';
+        rm.onclick = () => removeFlowStep(idx);
+        top.append(left, rm);
+
+        const agSel = document.createElement('select');
+        auth.forEach(a => {
+          const o = document.createElement('option');
+          o.value = a.id;
+          o.textContent = `${a.name} (@${a.id})`;
+          agSel.appendChild(o);
+        });
+        agSel.value = st.agentId;
+        agSel.onchange = () => { st.agentId = agSel.value; saveFlowSteps(); renderFlow(); };
+
+        const skSel = document.createElement('select');
+        allSkills.forEach(s => {
+          const o = document.createElement('option');
+          o.value = s.id;
+          o.textContent = s.name;
+          o.title = s.description;
+          skSel.appendChild(o);
+        });
+        skSel.value = st.skillId;
+        skSel.onchange = () => { st.skillId = skSel.value; saveFlowSteps(); };
+
+        card.append(top, agSel, skSel);
+        nodes.appendChild(card);
+      });
+
+      resBox.innerHTML = '';
+      flowResults.forEach(r => {
+        const box = document.createElement('div');
+        box.style.cssText = `background:#181c23;border:1px solid ${r.error ? '#f85149' : '#2e3440'};border-radius:8px;padding:12px 14px;`;
+        const sk = allSkills.find(s => s.id === r.skill_id);
+        const title = document.createElement('div');
+        title.style.cssText = 'font-size:12px;font-weight:600;margin-bottom:6px;color:' + (r.error ? '#f87171' : '#3fb950') + ';';
+        title.textContent = `Etapa ${r.step} • @${r.agent_id} (${sk ? sk.name : r.skill_id})`;
+        const body = document.createElement('div');
+        body.style.cssText = 'white-space:pre-wrap;font-size:13px;line-height:1.5;color:#e4e6eb;';
+        body.textContent = r.error ? `Erro: ${r.error}` : (r.output || '...');
+        box.append(title, body);
+        resBox.appendChild(box);
+      });
+    }
+
+    function handleChatOrFlowSubmit() {
+      if (chatMode === 'flow') runFlowPipeline();
+      else sendChatMessage();
+    }
+
+    async function runFlowPipeline() {
+      const inp = document.getElementById('chatInput');
+      const task = inp.value.trim();
+      if (!task || flowRunning) return;
+      flowRunning = true;
+      inp.value = '';
+      flowResults = [{ step: 1, agent_id: flowSteps[0].agentId, skill_id: flowSteps[0].skillId, output: 'Executando etapa 1...' }];
+      renderFlow();
+
+      const wd = document.getElementById('workdirInput').value.replace(/[\r\n]+/g, '');
+      const payload = {
+        workdir: wd,
+        task,
+        steps: flowSteps.map(s => ({ agent_id: s.agentId, skill_id: s.skillId }))
+      };
+      try {
+        const res = await fetch('/api/pipeline', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) {
+          const errTxt = await res.text();
+          showToast(errTxt, true);
+        } else {
+          const data = await res.json();
+          if (Array.isArray(data.steps)) {
+            flowResults = data.steps;
+            renderFlow();
+          }
+        }
+      } catch (err) {
+        showToast(err.message, true);
+      } finally {
+        flowRunning = false;
+      }
+    }
+
+    async function initChatView() {
+      await loadSkills();
       const sel = document.getElementById('chatAgentSelect');
       if (!sel) return;
       const authAgents = (allAdapters || []).filter(a => a.installed && a.authenticated);
@@ -1174,7 +1362,7 @@
     function renderChat() {
       const list = document.getElementById('chatConvList');
       const msgs = document.getElementById('chatMessages');
-      const hdr = document.getElementById('chatHeader');
+      const hdr = document.getElementById('chatHeaderTitle');
       if (!list || !msgs || !hdr) return;
       list.innerHTML = '';
       chatConversations.forEach(c => {
@@ -2669,6 +2857,18 @@
     evt.onmessage = (e) => {
       if (e.data === 'update') {
         loadSessions();
+      } else if (e.data.startsWith('pipeline_step:')) {
+        try {
+          const stepRes = JSON.parse(e.data.slice('pipeline_step:'.length));
+          const idx = flowResults.findIndex(r => r.step === stepRes.step);
+          if (idx >= 0) flowResults[idx] = stepRes;
+          else flowResults.push(stepRes);
+          if (!stepRes.error && stepRes.step < flowSteps.length) {
+            const next = flowSteps[stepRes.step];
+            flowResults.push({ step: stepRes.step + 1, agent_id: next.agentId, skill_id: next.skillId, output: `Executando etapa ${stepRes.step + 1}...` });
+          }
+          if (chatMode === 'flow') renderFlow();
+        } catch {}
       } else if (e.data.startsWith('pty:')) {
         const rest = e.data.slice(4);
         const idx = rest.indexOf(':');

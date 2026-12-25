@@ -156,6 +156,8 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("/api/sessions/", s.handleSessionAction)
 	mux.HandleFunc("/api/maestro", s.handleMaestro)
 	mux.HandleFunc("/api/chat", s.handleChat)
+	mux.HandleFunc("/api/skills", s.handleSkills)
+	mux.HandleFunc("/api/pipeline", s.handlePipeline)
 	mux.HandleFunc("/api/events", s.handleSSE)
 	mux.Handle("/", http.FileServer(http.FS(s.webFS)))
 	return originGuard(mux)
