@@ -5,8 +5,12 @@ Todas as mudanças notáveis deste projeto serão documentadas neste arquivo, se
 ## [Não lançado]
 
 ### Adicionado
+- **MCPs listados e skill Operador MCP:** a barra lateral mostra os servidores MCP encontrados nas configurações dos agentes (Claude Code, Codex, OpenCode, Gemini CLI), só nomes, sem ler comandos ou segredos; a nova skill Operador MCP executa a ação no serviço via MCP do agente da etapa, como aplicar uma migration, em vez de parar no arquivo gerado.
 - **Stack do projeto:** campo no cabeçalho do projeto (detectada automaticamente por go.mod, package.json, composer.json e afins ao registrar, editável a qualquer momento); entra no prompt de todas as etapas, então arquiteto, CTO e equipe inteira respondem como especialistas daquela stack.
 - **Detalhes inspirados no Paperclip, sem virar clone:** pontinho colorido estável por projeto na barra lateral, seção Agentes na lateral com selo "live" em quem está trabalhando, no mesmo espírito do cronômetro do fluxo.
+
+### Corrigido
+- **Barra lateral cortada:** largura com box-sizing, sem transbordo horizontal, e recolher agora desloca o conteúdo junto.
 
 ### Alterado
 - **Tela inicial v2:** o app abre numa tela de boas-vindas sem projeto vinculado, como os chats de IA; nada roda fora de um projeto e a pasta do executável nunca é usada. Barra lateral com busca e recolhimento para ícones, abas Work/Code, Dashboard renomeado para Agentes, projetos recentes na abertura e exclusão do registro do projeto sem tocar a pasta no disco.
