@@ -5,6 +5,7 @@ Todas as mudanças notáveis deste projeto serão documentadas neste arquivo, se
 ## [Não lançado]
 
 ### Adicionado
+- **Superfície de confiança do lançamento open source:** `LICENSE` (MIT), `CONTRIBUTING.md` com guia de adapter em 5 passos, `SECURITY.md` com modelo de ameaça em linguagem simples e templates de issue (bug e pedido de adapter). O `ROADMAP.md` marca esses itens como feitos.
 - **`ROADMAP.md`:** roadmap público do produto atual (prontidão de lançamento, skills/pipeline/chat limpo, custo e receitas), substituindo o `TASKS.md` das fases antigas (SSH, licenciamento, PWA), removido.
 
 ### Corrigido

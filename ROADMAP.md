@@ -35,11 +35,11 @@ order can change when the community finds something more important.
 The goal of this phase is a repository a stranger can trust, install, and
 contribute to.
 
-- [ ] `LICENSE` and a clear open-source statement.
+- [x] `LICENSE` and a clear open-source statement.
 - [ ] CI (GitHub Actions): build, vet, and tests on every push and pull
       request; cross-build release artifacts with checksums.
-- [ ] `CONTRIBUTING.md` with a 5-step guide to add a new agent adapter.
-- [ ] `SECURITY.md` and an explicit autonomous mode: skip-permissions flags
+- [x] `CONTRIBUTING.md` with a 5-step guide to add a new agent adapter.
+- [x] `SECURITY.md` and an explicit autonomous mode: skip-permissions flags
       become opt-in, never the default.
 - [ ] Reconcile the 0.3.2 UI polish branch (Maestro bar, translated install
       instructions) into `main`.
