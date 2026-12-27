@@ -8,6 +8,7 @@ Todas as mudanças notáveis deste projeto serão documentadas neste arquivo, se
 - **Fluxo:** arrastar para reordenar refeito com pointer events (o drag and drop HTML5 não iniciava a partir da alça em alguns navegadores); agora a etapa segue o ponteiro com destaque no alvo e solta na nova posição.
 
 ### Adicionado
+- **UX centrada em projeto (fase 2):** conversas do Chat e sessões do Monitor pertencem ao projeto ativo; trocar de projeto troca a lista de conversas e os terminais visíveis. Conversas antigas sem dono continuam visíveis até ganharem projeto.
 - **UX centrada em projeto (fase 1):** projetos registrados no servidor (`~/.agent-room/projects.json`), lista de projetos na barra lateral com o ativo marcado, cabeçalho com nome e caminho do projeto aberto, tela de boas-vindas na primeira abertura, clone do GitHub com pasta de destino escolhida, e o último projeto reabre sozinho. A pasta atual migra como primeiro projeto sem perder nada.
 - **Fluxo com sinal de vida:** cronômetro ao vivo da etapa em execução e do total, estado por etapa (trabalhando, concluída com duração, falhou), instrução fixada no topo durante e depois da execução, e resumo final com tempo total, agentes e etapas. Cada execução é salva no histórico do projeto (data, tarefa, tempos, falhas) e aparece em cartões abaixo do fluxo; o botão Limpar saiu do topo, histórico não se apaga por acidente.
 - **Exportar Chat e Fluxo** em Markdown ou JSON pelos botões no topo de cada tela, no mesmo espírito da exportação do histórico de voz.

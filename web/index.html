@@ -1738,12 +1738,21 @@
       }
     }
 
+    function activeProjectPath() {
+      const active = (projectsState.projects || []).find(p => p.id === projectsState.active_id);
+      return active ? active.path : (document.getElementById('workdirInput').value || '');
+    }
+    function projectConversations() {
+      const path = activeProjectPath();
+      return chatConversations.filter(c => !c.projectPath || c.projectPath === path);
+    }
+
     function newChatConversation() {
       const sel = document.getElementById('chatAgentSelect');
       const agentId = sel ? sel.value : '';
       if (!agentId) return;
       const id = 'chat-' + Date.now();
-      const conv = { id, agentId, title: `@${agentId}`, messages: [] };
+      const conv = { id, agentId, title: `@${agentId}`, messages: [], projectPath: activeProjectPath() };
       chatConversations.unshift(conv);
       activeChatId = id;
       saveChats();
@@ -1760,7 +1769,7 @@
       const hdr = document.getElementById('chatHeaderTitle');
       if (!list || !msgs || !hdr) return;
       list.innerHTML = '';
-      chatConversations.forEach(c => {
+      projectConversations().forEach(c => {
         const row = document.createElement('div');
         row.style.cssText = `display:flex;align-items:center;gap:4px;border-radius:6px;background:${c.id === activeChatId ? '#1f2937' : 'transparent'};border:1px solid ${c.id === activeChatId ? '#3b82f6' : 'transparent'};padding-right:4px;`;
         const btn = document.createElement('button');
@@ -1780,7 +1789,11 @@
         list.appendChild(row);
       });
 
-      const conv = chatConversations.find(c => c.id === activeChatId);
+      let conv = chatConversations.find(c => c.id === activeChatId);
+      if (conv && conv.projectPath && conv.projectPath !== activeProjectPath()) {
+        conv = projectConversations()[0] || null;
+        activeChatId = conv ? conv.id : null;
+      }
       msgs.innerHTML = '';
       if (!conv) { hdr.textContent = 'Chat'; return; }
       const ag = (allAdapters || []).find(a => a.id === conv.agentId);
@@ -1827,7 +1840,7 @@
         const agentId = sel ? sel.value : '';
         if (!agentId) return;
         const id = 'chat-' + Date.now();
-        conv = { id, agentId, title: `@${agentId}`, messages: [] };
+        conv = { id, agentId, title: `@${agentId}`, messages: [], projectPath: activeProjectPath() };
         chatConversations.unshift(conv);
         activeChatId = id;
       }
@@ -1987,6 +2000,8 @@
       if (!res.ok) { showToast(await res.text(), true); return; }
       projectsState = await res.json();
       renderProjects();
+      renderChat();
+      loadSessions();
       if (chatMode === 'flow') renderFlow();
     }
     function renderProjects() {
@@ -2447,7 +2462,9 @@
 
     async function loadSessions() {
       const res = await fetch('/api/sessions');
-      const sessions = await res.json();
+      const allSessions = await res.json();
+      const projPath = activeProjectPath();
+      const sessions = projPath ? allSessions.filter(s => !s.repo || s.repo === projPath) : allSessions;
       document.getElementById('activeCount').textContent = sessions.length;
       const pendingCount = sessions.filter(s => s.status === 'waiting_approval').length;
       const pill = document.getElementById('pendingPill');
@@ -2479,6 +2496,7 @@
         if (Array.from(mSel.options).some(o => o.value === prev)) mSel.value = prev;
       }
       for (const [id, entry] of terms.entries()) {
+        if (entry.card) entry.card.style.display = sessions.some(s => s.id === id) ? '' : 'none';
         if (!activeIds.has(id)) {
           entry.term.dispose();
           entry.card.remove();
