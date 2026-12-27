@@ -783,6 +783,14 @@
     .nav-group::after { content: ' ▾'; }
     .nav-group.collapsed::after { content: ' ▸'; }
     @media (max-width: 860px) { .nav-group { display: none; } }
+
+    body.sidebar-collapsed .nav-tab span, body.sidebar-collapsed .nav-group,
+    body.sidebar-collapsed #projectList, body.sidebar-collapsed #projectSearch,
+    body.sidebar-collapsed .brand-name { display: none !important; }
+    body.sidebar-collapsed header { width: 64px; }
+    .work-code { display:flex; gap:4px; background:#101318; border:1px solid #242933; border-radius:8px; padding:3px; }
+    .work-code button { flex:1; border:none; background:transparent; padding:6px 0; font-size:13px; }
+    .work-code button.active { background:#1f2937; color:#fff; font-weight:600; border-radius:6px; }
   </style>
 </head>
 
@@ -796,13 +804,21 @@
     </div>
     <div class="header-center">
       <div class="nav-tabs">
+        <div style="display:flex;gap:6px;">
+          <input id="projectSearch" placeholder="Pesquisar projetos" style="flex:1;" oninput="renderProjects()" />
+          <button onclick="document.body.classList.toggle('sidebar-collapsed')" title="Recolher ou expandir a barra lateral">⇤</button>
+        </div>
+        <div class="work-code">
+          <button id="modeWork" class="active" onclick="setWorkCode('work')">Work</button>
+          <button id="modeCode" onclick="setWorkCode('code')">Code</button>
+        </div>
         <div class="nav-group" style="cursor:default;">Projetos</div>
         <div id="projectList" style="display:flex;flex-direction:column;gap:4px;"></div>
         <button class="nav-tab" onclick="openRepoModal()" title="Abrir uma pasta existente ou clonar um repositório como projeto">+ Novo projeto</button>
         <button class="nav-group" onclick="toggleNavGroup(this)">Trabalho</button>
         <button class="nav-tab active" id="tab-home" onclick="switchView('home')"><img src="/assets/gauge.svg"
             width="15" height="15" alt="" style="filter: invert(1); vertical-align: -2px; margin-right: 5px;" /><span
-            data-i18n="tab_home">Dashboard</span></button>
+            data-i18n="tab_home">Agentes</span></button>
         <button class="nav-tab" id="tab-monitor" onclick="switchView('monitor')"><img src="/assets/robot.svg" width="15"
             height="15" alt="" style="filter: invert(1); vertical-align: -2px; margin-right: 5px;" /><span
             data-i18n="tab_monitor">Monitor Ativo</span> (<span id="activeCount">0</span>)</button>
@@ -844,6 +860,17 @@
     </div>
   </div>
   <div id="toast" class="toast"></div>
+
+  <section id="view-welcome" style="display:none;text-align:center;padding:8vh 20px;">
+    <img src="/assets/-cyclotopus-brand-logo.svg" alt="Cyclotopus" style="width:120px;height:120px;object-fit:contain;" />
+    <h1 id="welcomeGreeting" style="margin:16px 0 6px;">Boa noite.</h1>
+    <p style="color:#9ca3af;font-size:15px;">Inicie por aqui o seu projeto. Escolha uma pasta para começar; nada roda fora de um projeto.</p>
+    <div style="display:flex;gap:10px;justify-content:center;margin:22px 0;flex-wrap:wrap;">
+      <button class="primary" onclick="openRepoModal()">Abrir pasta</button>
+      <button onclick="openRepoModal();toggleRepoMode('github');">Clonar do GitHub</button>
+    </div>
+    <div id="welcomeRecents" style="max-width:520px;margin:0 auto;text-align:left;"></div>
+  </section>
 
   <!-- HOME / DASHBOARD -->
   <section id="view-home">
@@ -1252,11 +1279,20 @@
     let audioCtx = null;
     let pcmChunks = [];
 
+    let projectChosen = sessionStorage.getItem('cockpit_project_chosen') === '1';
+    function setWorkCode(mode) {
+      document.getElementById('modeWork').classList.toggle('active', mode === 'work');
+      document.getElementById('modeCode').classList.toggle('active', mode === 'code');
+      switchView(mode === 'code' ? 'monitor' : 'home');
+    }
     function switchView(view) {
+      if (!projectChosen && view !== 'welcome' && view !== 'settings') view = 'welcome';
       localStorage.setItem('cockpit_active_view', view);
-      ['home', 'monitor', 'chat', 'flow', 'voice', 'settings'].forEach(v => {
-        document.getElementById(`view-${v}`).style.display = v === view ? 'block' : 'none';
-        document.getElementById(`tab-${v}`).classList.toggle('active', v === view);
+      ['welcome', 'home', 'monitor', 'chat', 'flow', 'voice', 'settings'].forEach(v => {
+        const el = document.getElementById(`view-${v}`);
+        if (el) el.style.display = v === view ? 'block' : 'none';
+        const tab = document.getElementById(`tab-${v}`);
+        if (tab) tab.classList.toggle('active', v === view);
       });
       if (view === 'monitor') setTimeout(fitAll, 50);
       if (view === 'chat') initChatView();
@@ -1968,15 +2004,8 @@
         if (!res.ok) return;
         projectsState = await res.json();
       } catch { return; }
-      if (!projectsState.projects.length) {
-        const savedWd = localStorage.getItem('cockpit_workdir') || '';
-        if (savedWd) {
-          await registerProject(savedWd, localStorage.getItem('cockpit_repo') || '');
-          return;
-        }
-        document.getElementById('welcomeOverlay').style.display = 'flex';
-      }
       renderProjects();
+      if (!projectChosen) switchView('welcome');
     }
     async function registerProject(path, name) {
       const res = await fetch('/api/projects', {
@@ -1985,7 +2014,10 @@
       });
       if (!res.ok) { showToast(await res.text(), true); return; }
       projectsState = await res.json();
+      projectChosen = true;
+      sessionStorage.setItem('cockpit_project_chosen', '1');
       renderProjects();
+      switchView('home');
     }
     function registerCurrentProject() {
       const wd = document.getElementById('workdirInput').value.replace(/[\r\n]+/g, '');
@@ -1999,22 +2031,68 @@
       });
       if (!res.ok) { showToast(await res.text(), true); return; }
       projectsState = await res.json();
+      projectChosen = true;
+      sessionStorage.setItem('cockpit_project_chosen', '1');
       renderProjects();
+      switchView('home');
       renderChat();
       loadSessions();
       if (chatMode === 'flow') renderFlow();
     }
+    async function deleteProject(p) {
+      if (!confirm(`Excluir o registro do projeto "${p.name}" do Cyclotopus? A pasta ${p.path} no disco não será tocada.`)) return;
+      const res = await fetch('/api/projects/delete', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id: p.id })
+      });
+      if (!res.ok) { showToast(await res.text(), true); return; }
+      projectsState = await res.json();
+      localStorage.removeItem('cockpit_flow_history:' + p.path);
+      if (!projectsState.active_id) {
+        projectChosen = false;
+        sessionStorage.removeItem('cockpit_project_chosen');
+        switchView('welcome');
+      }
+      renderProjects();
+    }
     function renderProjects() {
       const list = document.getElementById('projectList');
       list.innerHTML = '';
-      projectsState.projects.forEach(p => {
+      const query = (document.getElementById('projectSearch')?.value || '').toLowerCase();
+      projectsState.projects.filter(p => p.name.toLowerCase().includes(query)).forEach(p => {
+        const row = document.createElement('div');
+        row.style.cssText = 'display:flex;gap:4px;align-items:center;';
         const btn = document.createElement('button');
-        btn.className = 'nav-tab' + (p.id === projectsState.active_id ? ' active' : '');
+        btn.className = 'nav-tab' + (p.id === projectsState.active_id && projectChosen ? ' active' : '');
+        btn.style.flex = '1';
         btn.title = p.path;
-        btn.textContent = (p.id === projectsState.active_id ? '● ' : '○ ') + p.name;
+        btn.textContent = (p.id === projectsState.active_id && projectChosen ? '● ' : '○ ') + p.name;
         btn.onclick = () => activateProject(p.id);
-        list.appendChild(btn);
+        const del = document.createElement('button');
+        del.className = 'danger';
+        del.textContent = '×';
+        del.title = 'Excluir o registro deste projeto (a pasta no disco não é tocada)';
+        del.onclick = () => deleteProject(p);
+        row.append(btn, del);
+        list.appendChild(row);
       });
+      const recents = document.getElementById('welcomeRecents');
+      if (recents) {
+        recents.innerHTML = '';
+        if (projectsState.projects.length) {
+          const h = document.createElement('div');
+          h.style.cssText = 'font-size:12px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#6b7280;margin-bottom:8px;';
+          h.textContent = 'Projetos recentes';
+          recents.appendChild(h);
+          projectsState.projects.forEach(p => {
+            const b = document.createElement('button');
+            b.style.cssText = 'display:block;width:100%;text-align:left;margin-bottom:6px;padding:12px 14px;';
+            b.textContent = `${p.name}  ·  ${p.path}`;
+            b.onclick = () => activateProject(p.id);
+            recents.appendChild(b);
+          });
+        }
+      }
       const active = projectsState.projects.find(p => p.id === projectsState.active_id);
       const header = document.getElementById('projectHeader');
       if (active) {
@@ -3498,6 +3576,8 @@
     if (savedWd) document.getElementById('workdirInput').value = savedWd;
     if (savedRp) document.getElementById('repoInput').value = savedRp;
     updateRepoBtnLabel();
+    const hour = new Date().getHours();
+    document.getElementById('welcomeGreeting').textContent = hour < 12 ? 'Bom dia.' : (hour < 18 ? 'Boa tarde.' : 'Boa noite.');
     loadProjects();
     const savedView = localStorage.getItem('cockpit_active_view') || 'home';
     if (savedView !== 'home') switchView(savedView);

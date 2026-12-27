@@ -142,3 +142,42 @@ func (s *Server) handleProjectActive(w http.ResponseWriter, r *http.Request) {
 	}
 	http.Error(w, "projeto não encontrado; ele pode ter sido removido da lista", http.StatusNotFound)
 }
+
+// handleProjectDelete removes only the registry entry (and, client-side,
+// its history). The folder on disk is never touched.
+func (s *Server) handleProjectDelete(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodPost {
+		http.Error(w, "method not allowed", http.StatusMethodNotAllowed)
+		return
+	}
+	var body struct {
+		ID string `json:"id"`
+	}
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		http.Error(w, "invalid json", http.StatusBadRequest)
+		return
+	}
+	pf := loadProjects()
+	kept := pf.Projects[:0]
+	found := false
+	for _, p := range pf.Projects {
+		if p.ID == body.ID {
+			found = true
+			continue
+		}
+		kept = append(kept, p)
+	}
+	if !found {
+		http.Error(w, "projeto não encontrado; ele pode já ter sido removido", http.StatusNotFound)
+		return
+	}
+	pf.Projects = kept
+	if pf.ActiveID == body.ID {
+		pf.ActiveID = ""
+	}
+	if err := saveProjects(pf); err != nil {
+		http.Error(w, err.Error(), http.StatusInternalServerError)
+		return
+	}
+	writeJSON(w, http.StatusOK, pf)
+}
