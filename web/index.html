@@ -796,6 +796,9 @@
     </div>
     <div class="header-center">
       <div class="nav-tabs">
+        <div class="nav-group" style="cursor:default;">Projetos</div>
+        <div id="projectList" style="display:flex;flex-direction:column;gap:4px;"></div>
+        <button class="nav-tab" onclick="openRepoModal()" title="Abrir uma pasta existente ou clonar um repositório como projeto">+ Novo projeto</button>
         <button class="nav-group" onclick="toggleNavGroup(this)">Trabalho</button>
         <button class="nav-tab active" id="tab-home" onclick="switchView('home')"><img src="/assets/gauge.svg"
             width="15" height="15" alt="" style="filter: invert(1); vertical-align: -2px; margin-right: 5px;" /><span
@@ -826,6 +829,20 @@
     </div>
   </header>
 
+  <div id="projectHeader" style="display:none;align-items:baseline;gap:12px;padding:10px 4px 0;">
+    <span id="projectHeaderName" style="font-size:18px;font-weight:700;"></span>
+    <span id="projectHeaderPath" style="font-size:12px;color:#6b7280;"></span>
+  </div>
+  <div id="welcomeOverlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.7);z-index:60;align-items:center;justify-content:center;">
+    <div style="background:#14171d;border:1px solid #242933;border-radius:12px;padding:32px;max-width:520px;width:92%;text-align:center;">
+      <h2 style="margin:0 0 8px;">Bem-vindo ao Cyclotopus Deck</h2>
+      <p style="color:#9ca3af;font-size:14px;line-height:1.6;">Tudo aqui vive dentro de um projeto: agentes, fluxo, conversas e histórico. Comece abrindo a pasta de um projeto ou clonando um repositório.</p>
+      <div style="display:flex;gap:10px;justify-content:center;margin-top:18px;flex-wrap:wrap;">
+        <button class="primary" onclick="document.getElementById('welcomeOverlay').style.display='none';openRepoModal();">Abrir pasta do projeto</button>
+        <button onclick="document.getElementById('welcomeOverlay').style.display='none';openRepoModal();toggleRepoMode('github');">Clonar do GitHub</button>
+      </div>
+    </div>
+  </div>
   <div id="toast" class="toast"></div>
 
   <!-- HOME / DASHBOARD -->
@@ -1166,6 +1183,8 @@
         <div style="display:flex;flex-direction:column;gap:8px;">
           <label style="font-size:12px;color:#9ca3af;" data-i18n="repo_gh_url">URL do repositório GitHub</label>
           <input id="cloneUrlInput" style="width:100%;" placeholder="https://github.com/usuario/repo" />
+          <label style="font-size:12px;color:#9ca3af;">Clonar dentro desta pasta (vazio usa a pasta interna do Cyclotopus)</label>
+          <input id="cloneDestInput" style="width:100%;" placeholder="/Users/voce/Projetos" />
         </div>
         <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px;">
           <button onclick="toggleRepoMode('local')" data-i18n="btn_back">Voltar</button>
@@ -1926,6 +1945,73 @@
     function closeRepoModal() {
       document.getElementById('repoModal').style.display = 'none';
       updateRepoBtnLabel();
+      registerCurrentProject();
+    }
+
+    let projectsState = { projects: [], active_id: '' };
+    async function loadProjects() {
+      try {
+        const res = await fetch('/api/projects');
+        if (!res.ok) return;
+        projectsState = await res.json();
+      } catch { return; }
+      if (!projectsState.projects.length) {
+        const savedWd = localStorage.getItem('cockpit_workdir') || '';
+        if (savedWd) {
+          await registerProject(savedWd, localStorage.getItem('cockpit_repo') || '');
+          return;
+        }
+        document.getElementById('welcomeOverlay').style.display = 'flex';
+      }
+      renderProjects();
+    }
+    async function registerProject(path, name) {
+      const res = await fetch('/api/projects', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ path, name })
+      });
+      if (!res.ok) { showToast(await res.text(), true); return; }
+      projectsState = await res.json();
+      renderProjects();
+    }
+    function registerCurrentProject() {
+      const wd = document.getElementById('workdirInput').value.replace(/[\r\n]+/g, '');
+      if (!wd) return;
+      registerProject(wd, document.getElementById('repoInput').value.trim());
+    }
+    async function activateProject(id) {
+      const res = await fetch('/api/projects/active', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id })
+      });
+      if (!res.ok) { showToast(await res.text(), true); return; }
+      projectsState = await res.json();
+      renderProjects();
+      if (chatMode === 'flow') renderFlow();
+    }
+    function renderProjects() {
+      const list = document.getElementById('projectList');
+      list.innerHTML = '';
+      projectsState.projects.forEach(p => {
+        const btn = document.createElement('button');
+        btn.className = 'nav-tab' + (p.id === projectsState.active_id ? ' active' : '');
+        btn.title = p.path;
+        btn.textContent = (p.id === projectsState.active_id ? '● ' : '○ ') + p.name;
+        btn.onclick = () => activateProject(p.id);
+        list.appendChild(btn);
+      });
+      const active = projectsState.projects.find(p => p.id === projectsState.active_id);
+      const header = document.getElementById('projectHeader');
+      if (active) {
+        header.style.display = 'flex';
+        document.getElementById('projectHeaderName').textContent = active.name;
+        document.getElementById('projectHeaderPath').textContent = active.path;
+        document.getElementById('workdirInput').value = active.path;
+        document.getElementById('repoInput').value = active.name;
+        updateRepoBtnLabel();
+      } else {
+        header.style.display = 'none';
+      }
     }
 
     async function cloneRepo() {
@@ -1938,7 +2024,7 @@
         const res = await fetch('/api/clone-repo', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ url })
+          body: JSON.stringify({ url, dest: document.getElementById('cloneDestInput').value.trim() })
         });
         if (!res.ok) {
           showToast(await res.text());
@@ -3394,6 +3480,7 @@
     if (savedWd) document.getElementById('workdirInput').value = savedWd;
     if (savedRp) document.getElementById('repoInput').value = savedRp;
     updateRepoBtnLabel();
+    loadProjects();
     const savedView = localStorage.getItem('cockpit_active_view') || 'home';
     if (savedView !== 'home') switchView(savedView);
     refreshParakeetStatus();
