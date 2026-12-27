@@ -55,10 +55,10 @@ vision, code reviewer, security auditor, documentation, DevOps). You choose
 **which agent** runs **which skill** — the skill is the role, the agent is
 the provider, and the two are independent.
 
-- [ ] Skill presets, editable and persisted locally.
-- [ ] Pipeline: ordered steps (agent + skill) where each step receives the
+- [x] Skill presets, editable and persisted locally.
+- [x] Pipeline: ordered steps (agent + skill) where each step receives the
       previous steps' results, with live progress per step.
-- [ ] Clean headless chat beside the terminals: plain-text answers without
+- [x] Clean headless chat beside the terminals: plain-text answers without
       the CLI logo, status bar, and terminal noise, while other agents keep
       working.
 - [ ] Visible handoff: send one agent's result to another agent in the same

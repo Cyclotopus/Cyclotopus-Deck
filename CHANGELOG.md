@@ -5,6 +5,9 @@ Todas as mudanças notáveis deste projeto serão documentadas neste arquivo, se
 ## [Não lançado]
 
 ### Adicionado
+- **Chat limpo, skills e pipeline:** chat headless em texto puro ao lado dos terminais (`/api/chat`, `chat_args` em 11 adapters), presets de skill editáveis e persistidos (`/api/skills`, 9 skills padrão: engenheiro, CTO, QA, revisor, organizador, changelog, segurança, documentação e DevOps) e pipeline em camadas (`/api/pipeline`) em que cada etapa recebe o resultado das anteriores, com o agente e a skill escolhidos por etapa. Detecção de agente autenticado no catálogo.
+- **Modo autônomo opt-in:** flags que pulam a permissão do agente (`--dangerously-skip-permissions`, `--allow-all-tools`, `--yolo`, `--yes`) saíram do padrão dos adapters e viraram `autonomous_args`, aplicadas só com o interruptor "Autônomo" ligado no chat ou no fluxo.
+
 - **Superfície de confiança do lançamento open source:** `LICENSE` (MIT), `CONTRIBUTING.md` com guia de adapter em 5 passos, `SECURITY.md` com modelo de ameaça em linguagem simples e templates de issue (bug e pedido de adapter). O `ROADMAP.md` marca esses itens como feitos.
 - **`ROADMAP.md`:** roadmap público do produto atual (prontidão de lançamento, skills/pipeline/chat limpo, custo e receitas), substituindo o `TASKS.md` das fases antigas (SSH, licenciamento, PWA), removido.
 

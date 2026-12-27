@@ -54,4 +54,6 @@ Thumbs.db
 # Documentos
 
 docs/
+.aider*
+X-BIGPLAN.md
 PLAN.md

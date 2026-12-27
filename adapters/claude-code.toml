@@ -6,6 +6,7 @@ name = "Claude Code"
 category = "cli_tui"
 binary = "claude"
 args = []
+chat_args = ["-p", "{prompt}"]
 env_passthrough = ["ANTHROPIC_API_KEY"]
 
 [transport]

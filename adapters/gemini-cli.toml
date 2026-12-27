@@ -6,6 +6,7 @@ name = "Gemini CLI"
 category = "cli_tui"
 binary = "gemini"
 args = []
+chat_args = ["-p", "{prompt}"]
 env_passthrough = ["GEMINI_API_KEY"]
 
 [transport]
