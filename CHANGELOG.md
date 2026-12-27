@@ -2,7 +2,7 @@
 
 Todas as mudanças notáveis deste projeto serão documentadas neste arquivo, seguindo [Semantic Versioning](https://semver.org/).
 
-## [Não lançado]
+## [0.4.0] - 2026-12-27
 
 ### Corrigido
 - **Fluxo:** arrastar para reordenar refeito com pointer events (o drag and drop HTML5 não iniciava a partir da alça em alguns navegadores); agora a etapa segue o ponteiro com destaque no alvo e solta na nova posição.
