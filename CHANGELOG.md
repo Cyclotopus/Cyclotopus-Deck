@@ -4,6 +4,9 @@ Todas as mudanças notáveis deste projeto serão documentadas neste arquivo, se
 
 ## [Não lançado]
 
+### Adicionado
+- **`ROADMAP.md`:** roadmap público do produto atual (prontidão de lançamento, skills/pipeline/chat limpo, custo e receitas), substituindo o `TASKS.md` das fases antigas (SSH, licenciamento, PWA), removido.
+
 ### Corrigido
 - **`.gitignore`:** os padrões `agentd` e `agentctl` sem barra casavam com os diretórios `cmd/agentd/` e `cmd/agentctl/` em qualquer nível, então os entrypoints nunca foram versionados e o repositório não compilava os binários a partir do código-fonte. Padrões ancorados na raiz (`/agentd`, `/agentctl`, `/cyclotopus-deck`).
 - **`cmd/agentd/` e `cmd/agentctl/`:** entrypoints versionados. `agentd` sobe o Web Cockpit local (`-addr`, `-no-open`, `-adapters`, `-web`, `-version`, abertura automática do navegador e shutdown gracioso); `agentctl` abre a TUI sem argumentos e oferece `scan`, `sessions`, `start`, `attach`, `kill` e `version`, com fallback para os adapters embutidos.
