@@ -1402,18 +1402,6 @@
         const card = document.createElement('div');
         card.style.cssText = 'background:#181c23;border:1px solid #2e3440;border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:8px;min-width:210px;';
         card.dataset.stepIdx = idx;
-        card.ondragover = (e) => { e.preventDefault(); card.style.borderColor = '#3fb950'; };
-        card.ondragleave = () => { card.style.borderColor = '#2e3440'; };
-        card.ondrop = (e) => {
-          e.preventDefault();
-          card.style.borderColor = '#2e3440';
-          const from = Number(e.dataTransfer.getData('text/plain'));
-          if (Number.isNaN(from) || from === idx) return;
-          const [moved] = flowSteps.splice(from, 1);
-          flowSteps.splice(idx, 0, moved);
-          saveFlowSteps();
-          renderFlow();
-        };
 
         const top = document.createElement('div');
         top.style.cssText = 'display:flex;justify-content:space-between;align-items:center;gap:8px;';
@@ -1426,14 +1414,39 @@
         const grip = document.createElement('span');
         grip.textContent = '⠿';
         grip.title = 'Arraste para reordenar a etapa';
-        grip.style.cssText = 'cursor:grab;color:#6b7280;font-size:14px;';
-        grip.draggable = true;
-        grip.ondragstart = (e) => {
-          e.dataTransfer.setData('text/plain', String(idx));
-          e.dataTransfer.effectAllowed = 'move';
-          card.style.opacity = '0.5';
+        grip.style.cssText = 'cursor:grab;color:#6b7280;font-size:16px;padding:2px 4px;user-select:none;-webkit-user-select:none;touch-action:none;';
+        grip.onpointerdown = (e) => {
+          e.preventDefault();
+          grip.setPointerCapture(e.pointerId);
+          grip.style.cursor = 'grabbing';
+          card.style.opacity = '0.55';
+          card.style.outline = '2px dashed #3fb950';
+          let targetIdx = idx;
+          const move = (ev) => {
+            const el = document.elementFromPoint(ev.clientX, ev.clientY);
+            const over = el && el.closest ? el.closest('[data-step-idx]') : null;
+            document.querySelectorAll('[data-step-idx]').forEach(c => { c.style.borderColor = '#2e3440'; });
+            if (over) {
+              targetIdx = Number(over.dataset.stepIdx);
+              over.style.borderColor = '#3fb950';
+            }
+          };
+          const up = () => {
+            grip.removeEventListener('pointermove', move);
+            grip.removeEventListener('pointerup', up);
+            grip.removeEventListener('pointercancel', up);
+            grip.style.cursor = 'grab';
+            if (targetIdx !== idx) {
+              const [moved] = flowSteps.splice(idx, 1);
+              flowSteps.splice(targetIdx, 0, moved);
+              saveFlowSteps();
+            }
+            renderFlow();
+          };
+          grip.addEventListener('pointermove', move);
+          grip.addEventListener('pointerup', up);
+          grip.addEventListener('pointercancel', up);
         };
-        grip.ondragend = () => { card.style.opacity = '1'; };
         left.append(grip, icon, document.createTextNode(`Etapa ${idx + 1}`));
         const rm = document.createElement('button');
         rm.textContent = '×';
