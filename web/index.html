@@ -787,7 +787,13 @@
     body.sidebar-collapsed .nav-tab span, body.sidebar-collapsed .nav-group,
     body.sidebar-collapsed #projectList, body.sidebar-collapsed #projectSearch,
     body.sidebar-collapsed .brand-name { display: none !important; }
-    body.sidebar-collapsed header { width: 64px; }
+    header, header * { box-sizing: border-box; min-width: 0; }
+    header { overflow-x: hidden; }
+    .nav-tabs > * { max-width: 100%; }
+    body.sidebar-collapsed header { width: 64px; padding: 18px 8px; }
+    body.sidebar-collapsed { padding-left: 84px; }
+    body.sidebar-collapsed .work-code, body.sidebar-collapsed #sidebarAgents,
+    body.sidebar-collapsed #sidebarMCP { display: none !important; }
     .work-code { display:flex; gap:4px; background:#101318; border:1px solid #242933; border-radius:8px; padding:3px; }
     .work-code button { flex:1; border:none; background:transparent; padding:6px 0; font-size:13px; }
     .work-code button.active { background:#1f2937; color:#fff; font-weight:600; border-radius:6px; }
@@ -828,6 +834,8 @@
             height="15" alt="" style="filter: invert(1); vertical-align: -2px; margin-right: 5px;" /><span>Fluxo (Pipeline)</span></button>
         <div class="nav-group" style="cursor:default;">Agentes</div>
         <div id="sidebarAgents" style="display:flex;flex-direction:column;gap:2px;font-size:13px;"></div>
+        <div class="nav-group" style="cursor:default;">MCPs</div>
+        <div id="sidebarMCP" style="display:flex;flex-direction:column;gap:2px;font-size:13px;color:#c9d1d9;"></div>
         <button class="nav-group" onclick="toggleNavGroup(this)">Histórico</button>
         <button class="nav-tab" id="tab-voice" onclick="switchView('voice')"><img src="/assets/user-sound.svg"
             width="15" height="15" alt="" style="filter: invert(1); vertical-align: -2px; margin-right: 5px;" /><span
@@ -3632,6 +3640,21 @@
     const hour = new Date().getHours();
     document.getElementById('welcomeGreeting').textContent = hour < 12 ? 'Bom dia.' : (hour < 18 ? 'Boa tarde.' : 'Boa noite.');
     loadProjects();
+    fetch('/api/mcp').then(r => r.json()).then(data => {
+      const box = document.getElementById('sidebarMCP');
+      if (!box) return;
+      box.innerHTML = '';
+      if (!data.servers.length) {
+        box.innerHTML = '<div style="padding:4px 8px;color:#6b7280;">Nenhum MCP encontrado nas configurações dos agentes.</div>';
+        return;
+      }
+      data.servers.forEach(srv => {
+        const row = document.createElement('div');
+        row.style.cssText = 'padding:4px 8px;';
+        row.textContent = `${srv.name} · @${srv.agent}`;
+        box.appendChild(row);
+      });
+    }).catch(() => {});
     const savedView = localStorage.getItem('cockpit_active_view') || 'home';
     if (savedView !== 'home') switchView(savedView);
     refreshParakeetStatus();
