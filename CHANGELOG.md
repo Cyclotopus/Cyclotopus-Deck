@@ -4,6 +4,9 @@ Todas as mudanças notáveis deste projeto serão documentadas neste arquivo, se
 
 ## [Não lançado]
 
+### Alterado
+- **UX do cockpit:** navegação unificada numa barra lateral esquerda (logo, Dashboard, Monitor, Chat, Fluxo, Voz, Configurações e pasta do projeto embaixo), liberando a largura para o trabalho; caixa de prompt estilo chat de IA no Chat e no Fluxo, textarea que cresce até 12 linhas, Enter envia e Shift+Enter quebra a linha, botão Expandir, contador de caracteres e interruptores alinhados à esquerda. CSS próprio, sem framework, sem CDN.
+
 ### Corrigido
 - **Fluxo não para mais na primeira etapa que falha:** novo interruptor "Continuar se etapa falhar" (ligado por padrão) registra o erro no histórico que as próximas etapas recebem e segue; erros comuns do agente (chave com limite zerado/estourado, rate limit, não autenticado) ganham uma explicação em linguagem simples com o próximo passo antes da mensagem original.
 
