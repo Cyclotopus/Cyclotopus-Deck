@@ -66,10 +66,8 @@ the provider, and the two are independent.
 - [ ] Approval notifications (browser/sound) so you do not have to watch
       every card.
 
-## Later — cost, isolation, and community recipes
+## Later — isolation and community recipes
 
-- [ ] Token and cost tracking per session and per agent, in your currency,
-      starting with what each CLI exposes and then with direct API usage.
 - [ ] Direct API connections (for example OpenRouter) for agents that run
       better through an API than through a CLI.
 - [ ] Optional git worktree per agent, with diff review before merge, for
@@ -78,6 +76,33 @@ the provider, and the two are independent.
       a file, so the community can publish its own.
 - [ ] Adapter health checks in CI, so a changed CLI flag breaks a test here
       before it breaks your session.
+
+## After launch — company mode (optional)
+
+Tools like Paperclip run a whole company of agents: org charts, goals,
+tickets, budgets, agents waking on schedule. Cyclotopus Deck is not becoming
+that. It stays the neutral local cockpit you command by voice. But three of
+those ideas fit the cockpit, as an optional mode you turn on, in this order:
+
+- [ ] **Run history with a ticket face:** every pipeline run becomes a
+      record you can reopen later — task, folder, each step's agent and
+      skill, output, error, duration, and whether autonomous mode was on.
+      History first, because cost and scheduling both need something to
+      attach to.
+- [ ] **Cost per agent, with a budget:** token and cost tracking per session
+      and per agent, in your currency, starting with what each CLI exposes
+      and then with direct API usage; a monthly budget per agent that warns
+      before the limit and stops the agent at the limit, so a runaway flow
+      cannot quietly spend your money.
+- [ ] **Simple heartbeat:** schedule a saved flow to run on its own — wake
+      at the set time, run the steps in the chosen folder, record the run,
+      and notify you. One schedule per flow, local only, autonomous mode
+      still an explicit choice per flow.
+
+Explicitly out of this mode: org charts with agent bosses delegating on
+their own, multi-company isolation, and a hosted dashboard. If you want a
+company of agents, use a company tool; if you want every agent you already
+pay for in one cockpit, that is this one.
 
 ## Not planned
 
