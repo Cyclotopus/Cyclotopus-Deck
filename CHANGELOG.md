@@ -8,6 +8,7 @@ Todas as mudanças notáveis deste projeto serão documentadas neste arquivo, se
 - **Fluxo:** arrastar para reordenar refeito com pointer events (o drag and drop HTML5 não iniciava a partir da alça em alguns navegadores); agora a etapa segue o ponteiro com destaque no alvo e solta na nova posição.
 
 ### Adicionado
+- **Fluxo com sinal de vida:** cronômetro ao vivo da etapa em execução e do total, estado por etapa (trabalhando, concluída com duração, falhou), instrução fixada no topo durante e depois da execução, e resumo final com tempo total, agentes e etapas. Cada execução é salva no histórico do projeto (data, tarefa, tempos, falhas) e aparece em cartões abaixo do fluxo; o botão Limpar saiu do topo, histórico não se apaga por acidente.
 - **Exportar Chat e Fluxo** em Markdown ou JSON pelos botões no topo de cada tela, no mesmo espírito da exportação do histórico de voz.
 - **Barra lateral agrupada:** seções Trabalho, Histórico e Sistema com cabeçalhos colapsáveis.
 

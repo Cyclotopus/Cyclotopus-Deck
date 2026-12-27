@@ -194,11 +194,13 @@ type pipelineStepReq struct {
 }
 
 type pipelineStepResult struct {
-	Step    int    `json:"step"`
-	AgentID string `json:"agent_id"`
-	SkillID string `json:"skill_id"`
-	Output  string `json:"output"`
-	Error   string `json:"error,omitempty"`
+	Step       int    `json:"step"`
+	AgentID    string `json:"agent_id"`
+	SkillID    string `json:"skill_id"`
+	Output     string `json:"output"`
+	Error      string `json:"error,omitempty"`
+	Status     string `json:"status,omitempty"` // running, done, failed
+	DurationMs int64  `json:"duration_ms,omitempty"`
 }
 
 func (s *Server) handlePipeline(w http.ResponseWriter, r *http.Request) {
@@ -274,17 +276,24 @@ func (s *Server) handlePipeline(w http.ResponseWriter, r *http.Request) {
 			prompt.WriteString(historyCtx.String())
 		}
 
+		s.broadcastJSON("pipeline_step", pipelineStepResult{
+			Step: idx + 1, AgentID: st.AgentID, SkillID: st.SkillID, Status: "running",
+		})
+		started := time.Now()
 		ctx, cancel := context.WithTimeout(r.Context(), 5*time.Minute)
 		out, err := s.runHeadlessChat(ctx, st.AgentID, wd, prompt.String(), req.Autonomous)
 		cancel()
 
 		res := pipelineStepResult{
-			Step:    idx + 1,
-			AgentID: st.AgentID,
-			SkillID: st.SkillID,
-			Output:  out,
+			Step:       idx + 1,
+			AgentID:    st.AgentID,
+			SkillID:    st.SkillID,
+			Output:     out,
+			Status:     "done",
+			DurationMs: time.Since(started).Milliseconds(),
 		}
 		if err != nil {
+			res.Status = "failed"
 			res.Error = friendlyAgentError(err.Error())
 			results = append(results, res)
 			s.broadcastJSON("pipeline_step", res)
@@ -300,7 +309,15 @@ func (s *Server) handlePipeline(w http.ResponseWriter, r *http.Request) {
 		fmt.Fprintf(&historyCtx, "--- Etapa %d (%s como %s) ---\n%s\n\n", idx+1, st.AgentID, sk.Name, out)
 	}
 
-	writeJSON(w, http.StatusOK, map[string]any{"steps": results})
+	totalMs := int64(0)
+	agents := map[string]bool{}
+	for _, r := range results {
+		totalMs += r.DurationMs
+		agents[r.AgentID] = true
+	}
+	writeJSON(w, http.StatusOK, map[string]any{
+		"steps": results, "total_ms": totalMs, "agents": len(agents),
+	})
 }
 
 func (s *Server) broadcastJSON(event string, payload any) {

@@ -763,6 +763,8 @@
     }
     .prompt-box textarea {
       width: 100%; resize: none; overflow-y: auto;
+      background: #181c23; color: #e4e6eb; border: 1px solid #2e3440;
+      border-radius: 8px; padding: 10px 12px;
       min-height: 72px; max-height: 288px; line-height: 1.45;
       font: inherit; font-size: 14px;
     }
@@ -939,12 +941,14 @@
           <button onclick="exportFlow('json')" title="Exportar o resultado do fluxo em JSON">Exportar .JSON</button>
           <button onclick="openSkillsModal()">Gerenciar Skills</button>
           <button onclick="addFlowStep()">+ Adicionar Etapa</button>
-          <button class="danger" onclick="clearFlowResults()" title="Limpar resultados do fluxo"><img src="/assets/trash.svg" width="14" height="14" alt="" style="vertical-align:-2px;margin-right:4px;" />Limpar</button>
         </div>
       </div>
       <div style="flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:16px;">
+        <div id="flowTask" style="display:none;background:#101318;border:1px solid #2e3440;border-left:3px solid #3fb950;border-radius:8px;padding:12px 14px;white-space:pre-wrap;font-size:13px;line-height:1.5;"></div>
+        <div id="flowSummary" style="display:none;background:#101318;border:1px solid #2e3440;border-radius:8px;padding:12px 14px;font-size:13px;font-weight:600;"></div>
         <div id="flowNodes" style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;"></div>
         <div id="flowResults" style="display:flex;flex-direction:column;gap:10px;"></div>
+        <div id="flowHistory"></div>
       </div>
       <div class="prompt-box" id="flowPromptBox">
         <textarea id="flowInput" rows="3" placeholder="Descreva a tarefa do projeto para executar no fluxo, com todos os detalhes. Enter inicia, Shift+Enter quebra a linha."
@@ -1498,6 +1502,17 @@
         nodes.appendChild(card);
       });
 
+      const taskBox = document.getElementById('flowTask');
+      if (taskBox) {
+        taskBox.style.display = flowTaskText ? 'block' : 'none';
+        taskBox.textContent = flowTaskText ? `Tarefa: ${flowTaskText}` : '';
+      }
+      renderFlowHistory();
+      const summaryBox = document.getElementById('flowSummary');
+      if (summaryBox && !flowRunning) {
+        summaryBox.style.display = flowSummaryText ? 'block' : 'none';
+        summaryBox.textContent = flowSummaryText;
+      }
       resBox.innerHTML = '';
       flowResults.forEach(r => {
         const box = document.createElement('div');
@@ -1505,10 +1520,11 @@
         const sk = allSkills.find(s => s.id === r.skill_id);
         const title = document.createElement('div');
         title.style.cssText = 'font-size:12px;font-weight:600;margin-bottom:6px;color:' + (r.error ? '#f87171' : '#3fb950') + ';';
-        title.textContent = `Etapa ${r.step} • @${r.agent_id} (${sk ? sk.name : r.skill_id})`;
+        const statusLabel = r.status === 'running' ? ' • trabalhando...' : (r.duration_ms ? ` • ${fmtDuration(r.duration_ms)}` : '');
+        title.textContent = `Etapa ${r.step} • @${r.agent_id} (${sk ? sk.name : r.skill_id})${statusLabel}`;
         const body = document.createElement('div');
         body.style.cssText = 'white-space:pre-wrap;font-size:13px;line-height:1.5;color:#e4e6eb;';
-        body.textContent = r.error ? `Erro: ${r.error}` : (r.output || '...');
+        body.textContent = r.error ? `Erro: ${r.error}` : (r.output || (r.status === 'running' ? 'Agente trabalhando, aguardando resposta...' : '...'));
         box.append(title, body);
         resBox.appendChild(box);
       });
@@ -1546,13 +1562,95 @@
       document.getElementById(boxId).classList.toggle('expanded');
     }
 
+    let flowTaskText = localStorage.getItem('cockpit_flow_task') || '';
+    let flowSummaryText = '';
+    let flowStartedAt = 0;
+    let flowStepStartedAt = 0;
+    let flowTimerId = null;
+
+    function fmtDuration(ms) {
+      const totalSec = Math.round(ms / 1000);
+      const m = Math.floor(totalSec / 60);
+      const sec = totalSec % 60;
+      return m > 0 ? `${m}min ${String(sec).padStart(2, '0')}s` : `${sec}s`;
+    }
+    function flowSummaryLine(totalMs, agents) {
+      const failed = flowResults.filter(r => r.error).length;
+      const base = `Pipeline concluído em ${fmtDuration(totalMs || 0)} usando ${agents || 0} agente(s) em ${flowResults.length} etapa(s)`;
+      return failed ? `${base}, com ${failed} etapa(s) que falharam.` : `${base}.`;
+    }
+    function startFlowTimer() {
+      stopFlowTimer();
+      flowTimerId = setInterval(() => {
+        const el = document.getElementById('flowSummary');
+        if (!el || !flowStartedAt) return;
+        const running = flowResults.find(r => r.status === 'running');
+        el.style.display = 'block';
+        el.textContent = running
+          ? `Executando etapa ${running.step} (@${running.agent_id}) há ${fmtDuration(Date.now() - flowStepStartedAt)} • total ${fmtDuration(Date.now() - flowStartedAt)}`
+          : `Executando há ${fmtDuration(Date.now() - flowStartedAt)}`;
+      }, 500);
+    }
+    function stopFlowTimer() {
+      if (flowTimerId) { clearInterval(flowTimerId); flowTimerId = null; }
+    }
+
+    function flowHistoryKey() {
+      const wd = document.getElementById('workdirInput').value.replace(/[\r\n]+/g, '');
+      return 'cockpit_flow_history:' + (wd || 'sem-projeto');
+    }
+    function loadFlowHistory() {
+      try { return JSON.parse(localStorage.getItem(flowHistoryKey()) || '[]'); } catch { return []; }
+    }
+    function saveFlowRun(data) {
+      const history = loadFlowHistory();
+      history.unshift({
+        at: new Date().toISOString(),
+        task: flowTaskText,
+        total_ms: data.total_ms || 0,
+        agents: data.agents || 0,
+        steps: flowResults.map(r => ({ step: r.step, agent_id: r.agent_id, skill_id: r.skill_id, status: r.status, duration_ms: r.duration_ms || 0, error: r.error || '' }))
+      });
+      localStorage.setItem(flowHistoryKey(), JSON.stringify(history.slice(0, 50)));
+      localStorage.setItem('cockpit_flow_task', flowTaskText);
+    }
+    function renderFlowHistory() {
+      const box = document.getElementById('flowHistory');
+      if (!box) return;
+      const history = loadFlowHistory();
+      box.innerHTML = '';
+      if (!history.length) return;
+      const title = document.createElement('div');
+      title.style.cssText = 'font-size:12px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#6b7280;margin:8px 0;';
+      title.textContent = 'Histórico de fluxos deste projeto';
+      box.appendChild(title);
+      history.forEach(run => {
+        const card = document.createElement('div');
+        card.style.cssText = 'background:#101318;border:1px solid #242933;border-radius:8px;padding:10px 14px;margin-bottom:8px;';
+        const head = document.createElement('div');
+        head.style.cssText = 'font-size:12px;color:#9ca3af;margin-bottom:4px;';
+        const failed = run.steps.filter(s => s.error).length;
+        head.textContent = `${new Date(run.at).toLocaleString()} • ${fmtDuration(run.total_ms)} • ${run.agents} agente(s) • ${run.steps.length} etapa(s)` + (failed ? ` • ${failed} falha(s)` : '');
+        const task = document.createElement('div');
+        task.style.cssText = 'font-size:13px;white-space:pre-wrap;';
+        task.textContent = run.task;
+        card.append(head, task);
+        box.appendChild(card);
+      });
+    }
+
     async function runFlowPipeline() {
       const inp = document.getElementById('flowInput');
       const task = inp.value.trim();
       if (!task || flowRunning) return;
       flowRunning = true;
+      flowTaskText = task;
+      flowStartedAt = Date.now();
+      flowStepStartedAt = Date.now();
       inp.value = '';
-      flowResults = [{ step: 1, agent_id: flowSteps[0].agentId, skill_id: flowSteps[0].skillId, output: 'Executando etapa 1...' }];
+      promptInput(inp, 'flowCount');
+      flowResults = [{ step: 1, agent_id: flowSteps[0].agentId, skill_id: flowSteps[0].skillId, status: 'running', output: '' }];
+      startFlowTimer();
       saveFlowResults();
       renderFlow();
 
@@ -1577,6 +1675,8 @@
           const data = await res.json();
           if (Array.isArray(data.steps)) {
             flowResults = data.steps;
+            flowSummaryText = flowSummaryLine(data.total_ms, data.agents);
+            saveFlowRun(data);
             saveFlowResults();
             renderFlow();
           }
@@ -1585,6 +1685,8 @@
         showToast(err.message, true);
       } finally {
         flowRunning = false;
+        stopFlowTimer();
+        renderFlow();
       }
     }
 
@@ -3192,13 +3294,10 @@
       } else if (e.data.startsWith('pipeline_step:')) {
         try {
           const stepRes = JSON.parse(e.data.slice('pipeline_step:'.length));
+          if (stepRes.status === 'running') flowStepStartedAt = Date.now();
           const idx = flowResults.findIndex(r => r.step === stepRes.step);
           if (idx >= 0) flowResults[idx] = stepRes;
           else flowResults.push(stepRes);
-          if (!stepRes.error && stepRes.step < flowSteps.length) {
-            const next = flowSteps[stepRes.step];
-            flowResults.push({ step: stepRes.step + 1, agent_id: next.agentId, skill_id: next.skillId, output: `Executando etapa ${stepRes.step + 1}...` });
-          }
           saveFlowResults();
           if (chatMode === 'flow') renderFlow();
         } catch {}
