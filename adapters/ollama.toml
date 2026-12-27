@@ -1,0 +1,21 @@
+schema_version = 1
+
+[agent]
+id = "ollama"
+name = "Ollama"
+category = "cli_tui"
+binary = "ollama"
+args = ["run", "llama3.2"]
+chat_args = ["run", "llama3.2", "{prompt}"]
+env_passthrough = ["OLLAMA_HOST"]
+
+[transport]
+preferred = "mosh+tmux"
+fallback_chain = ["mosh+tmux", "et+tmux", "ssh+tmux"]
+udp_probe_timeout_ms = 1200
+mosh_predictive_echo = "conservative"
+multiplexer = "tmux"
+
+[session]
+naming_pattern = "ag-{repo}-{agent}"
+auto_resume = true
