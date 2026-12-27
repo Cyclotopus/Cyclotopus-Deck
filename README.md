@@ -38,7 +38,7 @@ Invoke-WebRequest -Uri "https://github.com/Cyclotopus/Cyclotopus-Deck/releases/l
 
 ---
 
-## Features (`v0.3.2`)
+## Features (`v0.4.0`)
 
 ### 1. Dashboard (Home)
 - **16-Agent Catalog:** Displays installed and unavailable agents with individual white SVG/PNG logos, `@<agent>` mention handles, and instant search filtering.
