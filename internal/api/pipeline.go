@@ -207,9 +207,10 @@ func (s *Server) handlePipeline(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	var req struct {
-		Workdir string            `json:"workdir"`
-		Task    string            `json:"task"`
-		Steps   []pipelineStepReq `json:"steps"`
+		Workdir    string            `json:"workdir"`
+		Task       string            `json:"task"`
+		Steps      []pipelineStepReq `json:"steps"`
+		Autonomous bool              `json:"autonomous"`
 	}
 	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
 		http.Error(w, "invalid json", http.StatusBadRequest)
@@ -270,7 +271,7 @@ func (s *Server) handlePipeline(w http.ResponseWriter, r *http.Request) {
 		}
 
 		ctx, cancel := context.WithTimeout(r.Context(), 5*time.Minute)
-		out, err := s.runHeadlessChat(ctx, st.AgentID, wd, prompt.String())
+		out, err := s.runHeadlessChat(ctx, st.AgentID, wd, prompt.String(), req.Autonomous)
 		cancel()
 
 		res := pipelineStepResult{

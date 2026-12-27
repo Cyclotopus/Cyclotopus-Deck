@@ -6,7 +6,8 @@ name = "Antigravity"
 category = "hybrid_ide"
 binary = "agy"
 args = []
-chat_args = ["-p", "{prompt}", "--dangerously-skip-permissions"]
+chat_args = ["-p", "{prompt}"]
+autonomous_args = ["--dangerously-skip-permissions"]
 env_passthrough = []
 
 [transport]

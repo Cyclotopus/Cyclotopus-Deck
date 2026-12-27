@@ -59,11 +59,11 @@ type Server struct {
 	voiceHistoryPath string
 	logsDir          string
 	mu               sync.RWMutex
-	sessions    map[string]*managedSession
-	resolver    *approval.Resolver
-	voiceMgr    *voice.Manager
-	sseClients  map[chan string]struct{}
-	sseMu       sync.Mutex
+	sessions         map[string]*managedSession
+	resolver         *approval.Resolver
+	voiceMgr         *voice.Manager
+	sseClients       map[chan string]struct{}
+	sseMu            sync.Mutex
 }
 
 // HistoryEntry stores a resumable project+agent session on disk.
@@ -582,9 +582,10 @@ func (s *Server) handleChat(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	var req struct {
-		AgentID string `json:"agent_id"`
-		Workdir string `json:"workdir"`
-		Prompt  string `json:"prompt"`
+		AgentID    string `json:"agent_id"`
+		Workdir    string `json:"workdir"`
+		Prompt     string `json:"prompt"`
+		Autonomous bool   `json:"autonomous"`
 	}
 	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
 		http.Error(w, "invalid json", http.StatusBadRequest)
@@ -610,7 +611,7 @@ func (s *Server) handleChat(w http.ResponseWriter, r *http.Request) {
 
 	ctx, cancel := context.WithTimeout(r.Context(), 5*time.Minute)
 	defer cancel()
-	out, err := s.runHeadlessChat(ctx, req.AgentID, wd, prompt)
+	out, err := s.runHeadlessChat(ctx, req.AgentID, wd, prompt, req.Autonomous)
 	if err != nil {
 		http.Error(w, err.Error(), http.StatusBadRequest)
 		return
@@ -618,7 +619,7 @@ func (s *Server) handleChat(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, http.StatusOK, map[string]string{"text": out})
 }
 
-func (s *Server) runHeadlessChat(ctx context.Context, agentID, workdir, prompt string) (string, error) {
+func (s *Server) runHeadlessChat(ctx context.Context, agentID, workdir, prompt string, autonomous bool) (string, error) {
 	adapters, err := s.loadAdapters()
 	if err != nil {
 		return "", err
@@ -643,10 +644,7 @@ func (s *Server) runHeadlessChat(ctx context.Context, agentID, workdir, prompt s
 	if workdir == "" {
 		workdir, _ = os.Getwd()
 	}
-	args := make([]string, 0, len(target.Agent.ChatArgs))
-	for _, arg := range target.Agent.ChatArgs {
-		args = append(args, strings.ReplaceAll(arg, "{prompt}", prompt))
-	}
+	args := chatCommandArgs(target, prompt, autonomous)
 
 	cmd := exec.CommandContext(ctx, target.Agent.Binary, args...)
 	cmd.Dir = workdir
@@ -669,6 +667,20 @@ func (s *Server) runHeadlessChat(ctx context.Context, agentID, workdir, prompt s
 		text = strings.TrimSpace(stripANSI(stderr.String()))
 	}
 	return text, nil
+}
+
+// chatCommandArgs builds the headless command line. Autonomous args, which
+// skip the agent's own permission prompts, are appended only when the user
+// explicitly enabled autonomous mode for this run.
+func chatCommandArgs(target *adapter.Adapter, prompt string, autonomous bool) []string {
+	args := make([]string, 0, len(target.Agent.ChatArgs)+len(target.Agent.AutonomousArgs))
+	for _, arg := range target.Agent.ChatArgs {
+		args = append(args, strings.ReplaceAll(arg, "{prompt}", prompt))
+	}
+	if autonomous {
+		args = append(args, target.Agent.AutonomousArgs...)
+	}
+	return args
 }
 
 func (s *Server) handleMaestro(w http.ResponseWriter, r *http.Request) {

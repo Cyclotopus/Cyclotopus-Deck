@@ -2,6 +2,21 @@
 
 Todas as mudanças notáveis deste projeto serão documentadas neste arquivo, seguindo [Semantic Versioning](https://semver.org/).
 
+## [Não lançado]
+
+### Adicionado
+- **Chat limpo, skills e pipeline:** chat headless em texto puro ao lado dos terminais (`/api/chat`, `chat_args` em 11 adapters), presets de skill editáveis e persistidos (`/api/skills`, 9 skills padrão: engenheiro, CTO, QA, revisor, organizador, changelog, segurança, documentação e DevOps) e pipeline em camadas (`/api/pipeline`) em que cada etapa recebe o resultado das anteriores, com o agente e a skill escolhidos por etapa. Detecção de agente autenticado no catálogo.
+- **Modo autônomo opt-in:** flags que pulam a permissão do agente (`--dangerously-skip-permissions`, `--allow-all-tools`, `--yolo`, `--yes`) saíram do padrão dos adapters e viraram `autonomous_args`, aplicadas só com o interruptor "Autônomo" ligado no chat ou no fluxo.
+
+- **Superfície de confiança do lançamento open source:** `LICENSE` (MIT), `CONTRIBUTING.md` com guia de adapter em 5 passos, `SECURITY.md` com modelo de ameaça em linguagem simples e templates de issue (bug e pedido de adapter). O `ROADMAP.md` marca esses itens como feitos.
+- **`ROADMAP.md`:** roadmap público do produto atual (prontidão de lançamento, skills/pipeline/chat limpo, custo e receitas), substituindo o `TASKS.md` das fases antigas (SSH, licenciamento, PWA), removido.
+
+### Corrigido
+- **`.gitignore`:** os padrões `agentd` e `agentctl` sem barra casavam com os diretórios `cmd/agentd/` e `cmd/agentctl/` em qualquer nível, então os entrypoints nunca foram versionados e o repositório não compilava os binários a partir do código-fonte. Padrões ancorados na raiz (`/agentd`, `/agentctl`, `/cyclotopus-deck`).
+- **`cmd/agentd/` e `cmd/agentctl/`:** entrypoints versionados. `agentd` sobe o Web Cockpit local (`-addr`, `-no-open`, `-adapters`, `-web`, `-version`, abertura automática do navegador e shutdown gracioso); `agentctl` abre a TUI sem argumentos e oferece `scan`, `sessions`, `start`, `attach`, `kill` e `version`, com fallback para os adapters embutidos.
+- **`AGENTS.md`:** reescrito para o produto atual (cockpit local multi-provedor, um olho e muitos braços); a versão anterior descrevia o projeto original de acesso via SSH/celular, que mudou de direção.
+- **`makefile`:** `-ldflags` injeta `main.Version`/`main.BuildDate` (o pacote `internal/license` citado antes não existe no repositório) e `make cross-build` gera os assets `cyclotopus-deck-<os>-<arch>` que o README promete nas releases, incluindo Windows.
+
 ## [0.3.2] - 2026-12-25
 
 ### Adicionado

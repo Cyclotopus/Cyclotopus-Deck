@@ -864,6 +864,7 @@
           <select id="chatAgentSelect" onchange="selectChatAgent(this.value)" style="max-width:210px;"></select>
           <input id="chatInput" style="flex:1;" placeholder="Digite sua mensagem para o agente (Enter para enviar)..."
             onkeydown="if(event.key==='Enter') sendChatMessage()" />
+          <label title="Modo autônomo: o agente roda sem pedir permissão nas ferramentas. Use só em pasta que você confia." style="display:flex;align-items:center;gap:4px;font-size:12px;white-space:nowrap;"><input type="checkbox" id="chatAutonomous"> Autônomo</label>
           <button id="chatSendBtn" class="primary" onclick="sendChatMessage()" data-i18n="btn_send">Enviar</button>
         </div>
       </div>
@@ -886,6 +887,7 @@
         <div id="flowResults" style="display:flex;flex-direction:column;gap:10px;"></div>
       </div>
       <div style="padding:12px;border-top:1px solid #242933;display:flex;gap:10px;align-items:center;">
+        <label title="Modo autônomo: os agentes rodam sem pedir permissão nas ferramentas. Use só em pasta que você confia." style="display:flex;align-items:center;gap:4px;font-size:12px;white-space:nowrap;"><input type="checkbox" id="flowAutonomous"> Autônomo</label>
         <input id="flowInput" style="flex:1;" placeholder="Descreva a tarefa do projeto para executar no fluxo (Enter para iniciar)..."
           onkeydown="if(event.key==='Enter') runFlowPipeline()" />
         <button class="primary" onclick="runFlowPipeline()" data-i18n="btn_send">Enviar</button>
@@ -1252,7 +1254,13 @@
         const row = document.createElement('div');
         row.style.cssText = 'background:#181c23;border:1px solid #2e3440;border-radius:6px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:10px;';
         const info = document.createElement('div');
-        info.innerHTML = `<div style="font-weight:600;font-size:13px;">${sk.name}</div><div style="font-size:12px;color:#9ca3af;">${sk.description || ''}</div>`;
+        const skName = document.createElement('div');
+        skName.style.cssText = 'font-weight:600;font-size:13px;';
+        skName.textContent = sk.name;
+        const skDesc = document.createElement('div');
+        skDesc.style.cssText = 'font-size:12px;color:#9ca3af;';
+        skDesc.textContent = sk.description || '';
+        info.append(skName, skDesc);
         const btns = document.createElement('div');
         btns.style.cssText = 'display:flex;gap:6px;flex-shrink:0;';
 
@@ -1433,7 +1441,8 @@
       const payload = {
         workdir: wd,
         task,
-        steps: flowSteps.map(s => ({ agent_id: s.agentId, skill_id: s.skillId }))
+        steps: flowSteps.map(s => ({ agent_id: s.agentId, skill_id: s.skillId })),
+        autonomous: document.getElementById('flowAutonomous').checked
       };
       try {
         const res = await fetch('/api/pipeline', {
@@ -1602,7 +1611,7 @@
         const res = await fetch('/api/chat', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ agent_id: conv.agentId, workdir: wd, prompt: fullPrompt })
+          body: JSON.stringify({ agent_id: conv.agentId, workdir: wd, prompt: fullPrompt, autonomous: document.getElementById('chatAutonomous').checked })
         });
         if (!res.ok) {
           const errTxt = await res.text();
