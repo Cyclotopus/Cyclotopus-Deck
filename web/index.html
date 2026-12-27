@@ -850,6 +850,13 @@
   <div id="projectHeader" style="display:none;align-items:baseline;gap:12px;padding:10px 4px 0;">
     <span id="projectHeaderName" style="font-size:18px;font-weight:700;"></span>
     <span id="projectHeaderPath" style="font-size:12px;color:#6b7280;"></span>
+    <input id="projectStackInput" list="stackOptions" placeholder="Stack do projeto (ex.: Node.js)" title="A equipe inteira vira especialista nesta stack em todas as etapas do fluxo" style="max-width:240px;" onchange="saveProjectStack(this.value)" />
+    <datalist id="stackOptions">
+      <option value="Node.js / TypeScript"></option><option value="Go"></option>
+      <option value="PHP"></option><option value="Python"></option>
+      <option value="Rust"></option><option value="Java"></option>
+      <option value="Ruby"></option><option value="Elixir"></option>
+    </datalist>
   </div>
   <div id="welcomeOverlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.7);z-index:60;align-items:center;justify-content:center;">
     <div style="background:#14171d;border:1px solid #242933;border-radius:12px;padding:32px;max-width:520px;width:92%;text-align:center;">
@@ -2085,6 +2092,17 @@
         box.appendChild(row);
       });
     }
+    async function saveProjectStack(stack) {
+      const active = projectsState.projects.find(p => p.id === projectsState.active_id);
+      if (!active) return;
+      const res = await fetch('/api/projects/stack', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id: active.id, stack })
+      });
+      if (!res.ok) { showToast(await res.text(), true); return; }
+      projectsState = await res.json();
+      showToast(stack ? `Stack do projeto: ${stack}. A equipe inteira agora é especialista nela.` : 'Stack removida do projeto.');
+    }
     function renderProjects() {
       const list = document.getElementById('projectList');
       list.innerHTML = '';
@@ -2132,6 +2150,7 @@
         header.style.display = 'flex';
         document.getElementById('projectHeaderName').textContent = active.name;
         document.getElementById('projectHeaderPath').textContent = active.path;
+        document.getElementById('projectStackInput').value = active.stack || '';
         document.getElementById('workdirInput').value = active.path;
         document.getElementById('repoInput').value = active.name;
         updateRepoBtnLabel();

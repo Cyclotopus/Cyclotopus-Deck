@@ -16,6 +16,7 @@ type Project struct {
 	ID        string    `json:"id"`
 	Name      string    `json:"name"`
 	Path      string    `json:"path"`
+	Stack     string    `json:"stack,omitempty"`
 	CreatedAt time.Time `json:"created_at"`
 	LastUsed  time.Time `json:"last_used"`
 }
@@ -97,6 +98,7 @@ func (s *Server) handleProjects(w http.ResponseWriter, r *http.Request) {
 			}
 		}
 		proj := Project{
+			Stack:     detectStack(path),
 			ID:        fmt.Sprintf("proj-%d", now.UnixNano()),
 			Name:      name,
 			Path:      path,
@@ -180,4 +182,64 @@ func (s *Server) handleProjectDelete(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	writeJSON(w, http.StatusOK, pf)
+}
+
+// detectStack guesses the project stack from marker files in its root.
+func detectStack(dir string) string {
+	markers := []struct{ file, stack string }{
+		{"go.mod", "Go"},
+		{"package.json", "Node.js / TypeScript"},
+		{"composer.json", "PHP"},
+		{"pyproject.toml", "Python"},
+		{"requirements.txt", "Python"},
+		{"Cargo.toml", "Rust"},
+		{"pom.xml", "Java"},
+		{"build.gradle", "Java / Kotlin"},
+		{"Gemfile", "Ruby"},
+		{"mix.exs", "Elixir"},
+	}
+	for _, m := range markers {
+		if _, err := os.Stat(filepath.Join(dir, m.file)); err == nil {
+			return m.stack
+		}
+	}
+	return ""
+}
+
+// stackForPath returns the registered stack for a project folder, if any.
+func stackForPath(path string) string {
+	for _, p := range loadProjects().Projects {
+		if p.Path == path {
+			return p.Stack
+		}
+	}
+	return ""
+}
+
+func (s *Server) handleProjectStack(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodPost {
+		http.Error(w, "method not allowed", http.StatusMethodNotAllowed)
+		return
+	}
+	var body struct {
+		ID    string `json:"id"`
+		Stack string `json:"stack"`
+	}
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		http.Error(w, "invalid json", http.StatusBadRequest)
+		return
+	}
+	pf := loadProjects()
+	for i, p := range pf.Projects {
+		if p.ID == body.ID {
+			pf.Projects[i].Stack = strings.TrimSpace(body.Stack)
+			if err := saveProjects(pf); err != nil {
+				http.Error(w, err.Error(), http.StatusInternalServerError)
+				return
+			}
+			writeJSON(w, http.StatusOK, pf)
+			return
+		}
+	}
+	http.Error(w, "projeto não encontrado; ele pode ter sido removido da lista", http.StatusNotFound)
 }

@@ -5,6 +5,7 @@ Todas as mudanças notáveis deste projeto serão documentadas neste arquivo, se
 ## [Não lançado]
 
 ### Adicionado
+- **Stack do projeto:** campo no cabeçalho do projeto (detectada automaticamente por go.mod, package.json, composer.json e afins ao registrar, editável a qualquer momento); entra no prompt de todas as etapas, então arquiteto, CTO e equipe inteira respondem como especialistas daquela stack.
 - **Detalhes inspirados no Paperclip, sem virar clone:** pontinho colorido estável por projeto na barra lateral, seção Agentes na lateral com selo "live" em quem está trabalhando, no mesmo espírito do cronômetro do fluxo.
 
 ### Alterado

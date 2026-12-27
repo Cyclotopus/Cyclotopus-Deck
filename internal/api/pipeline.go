@@ -267,6 +267,11 @@ func (s *Server) handlePipeline(w http.ResponseWriter, r *http.Request) {
 			prompt.WriteString(sk.Prompt)
 			prompt.WriteString("\n\n")
 		}
+		if stack := stackForPath(wd); stack != "" {
+			prompt.WriteString("[STACK DO PROJETO]\nA equipe inteira é especialista nesta stack: ")
+			prompt.WriteString(stack)
+			prompt.WriteString(". Responda e decida como especialista dela.\n\n")
+		}
 		prompt.WriteString("[DIRETÓRIO DE TRABALHO]\n")
 		prompt.WriteString(wd)
 		prompt.WriteString("\n\n[TAREFA ORIGINAL]\n")
