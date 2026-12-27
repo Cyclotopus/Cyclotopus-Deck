@@ -1,0 +1,23 @@
+name: Agent adapter request
+description: Ask for support for an agent CLI that is not in the catalog yet.
+title: "[adapter] "
+labels: ["adapter"]
+body:
+  - type: input
+    id: agent
+    attributes:
+      label: Agent name and binary
+      placeholder: "Example Agent (example-agent)"
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: Link to the agent's site or repository
+    validations:
+      required: true
+  - type: textarea
+    id: approval
+    attributes:
+      label: What does it print when waiting for approval?
+      description: Paste the exact prompt text from a terminal session, if you can. This is what the adapter needs most.

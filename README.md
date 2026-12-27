@@ -140,3 +140,11 @@ Invoke-WebRequest -Uri "https://github.com/Cyclotopus/Cyclotopus-Deck/releases/l
 ## Credits & History
 - Icons: [Phosphor Icons](https://phosphoricons.com/) & [Dashboard Icons](https://dashboardicons.com/)
 - Release History: [CHANGELOG.md](CHANGELOG.md)
+
+---
+
+## Contributing
+The easiest first contribution is a new agent adapter: one TOML file in `adapters/`, no Go required. See [CONTRIBUTING.md](CONTRIBUTING.md) for the 5-step guide, and [ROADMAP.md](ROADMAP.md) for where the project is going. Security reports go through [SECURITY.md](SECURITY.md), never a public issue.
+
+## License
+Cyclotopus Deck is open source under the [MIT License](LICENSE).
