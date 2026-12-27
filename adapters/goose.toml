@@ -6,6 +6,7 @@ name = "Goose"
 category = "cli_tui"
 binary = "goose"
 args = []
+chat_args = ["run", "-t", "{prompt}"]
 env_passthrough = []
 
 [transport]

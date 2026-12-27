@@ -6,6 +6,8 @@ name = "Aider"
 category = "cli_tui"
 binary = "aider"
 args = []
+chat_args = ["--message", "{prompt}"]
+autonomous_args = ["--yes"]
 env_passthrough = ["OPENAI_API_KEY", "ANTHROPIC_API_KEY"]
 
 [transport]

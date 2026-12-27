@@ -6,6 +6,8 @@ name = "Hermes"
 category = "cli_tui"
 binary = "hermes"
 args = []
+chat_args = ["chat", "--oneshot", "-Q", "-q", "{prompt}"]
+autonomous_args = ["--yolo"]
 env_passthrough = []
 
 [transport]

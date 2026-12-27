@@ -12,11 +12,16 @@ type Adapter struct {
 
 // AgentConfig defines the agent identity and executable details.
 type AgentConfig struct {
-	ID             string   `toml:"id"`
-	Name           string   `toml:"name"`
-	Category       string   `toml:"category"`
-	Binary         string   `toml:"binary"`
-	Args           []string `toml:"args"`
+	ID       string   `toml:"id"`
+	Name     string   `toml:"name"`
+	Category string   `toml:"category"`
+	Binary   string   `toml:"binary"`
+	Args     []string `toml:"args"`
+	ChatArgs []string `toml:"chat_args"`
+	// AutonomousArgs skip the agent's own permission prompts. They are
+	// appended only when the user explicitly enables autonomous mode;
+	// never put them in ChatArgs.
+	AutonomousArgs []string `toml:"autonomous_args"`
 	EnvPassthrough []string `toml:"env_passthrough"`
 }
 

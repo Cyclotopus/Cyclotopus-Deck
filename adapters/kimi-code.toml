@@ -6,6 +6,7 @@ name = "Kimi Code"
 category = "cli_tui"
 binary = "kimi"
 args = []
+chat_args = ["-p", "{prompt}"]
 env_passthrough = ["MOONSHOT_API_KEY"]
 
 [transport]
