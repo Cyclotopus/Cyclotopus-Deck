@@ -5,6 +5,7 @@ Todas as mudanças notáveis deste projeto serão documentadas neste arquivo, se
 ## [Não lançado]
 
 ### Alterado
+- **Fluxo:** etapas reordenáveis arrastando pela alça ⠿ no topo do cartão, sem biblioteca; a nova ordem salva na hora e é a ordem de execução.
 - **UX do cockpit:** navegação unificada numa barra lateral esquerda (logo, Dashboard, Monitor, Chat, Fluxo, Voz, Configurações e pasta do projeto embaixo), liberando a largura para o trabalho; caixa de prompt estilo chat de IA no Chat e no Fluxo, textarea que cresce até 12 linhas, Enter envia e Shift+Enter quebra a linha, botão Expandir, contador de caracteres e interruptores alinhados à esquerda. CSS próprio, sem framework, sem CDN.
 
 ### Corrigido
