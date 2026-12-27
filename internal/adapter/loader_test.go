@@ -33,8 +33,8 @@ func TestLoadDir(t *testing.T) {
 	if err != nil {
 		t.Fatalf("LoadDir failed: %v", err)
 	}
-	if len(adapters) != 16 {
-		t.Fatalf("expected 16 adapters, got %d", len(adapters))
+	if len(adapters) != 17 {
+		t.Fatalf("expected 17 adapters, got %d", len(adapters))
 	}
 }
 
