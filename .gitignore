@@ -1,8 +1,10 @@
 # Binários compilados e artefatos de build
 /bin/
 /dist/
-agentd
-agentctl
+/agentd
+/agentctl
+/cyclotopus-deck
+/cyclotopus-deck.exe
 *.exe
 *.dll
 *.so

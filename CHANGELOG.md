@@ -2,6 +2,14 @@
 
 Todas as mudanças notáveis deste projeto serão documentadas neste arquivo, seguindo [Semantic Versioning](https://semver.org/).
 
+## [Não lançado]
+
+### Corrigido
+- **`.gitignore`:** os padrões `agentd` e `agentctl` sem barra casavam com os diretórios `cmd/agentd/` e `cmd/agentctl/` em qualquer nível, então os entrypoints nunca foram versionados e o repositório não compilava os binários a partir do código-fonte. Padrões ancorados na raiz (`/agentd`, `/agentctl`, `/cyclotopus-deck`).
+- **`cmd/agentd/` e `cmd/agentctl/`:** entrypoints versionados. `agentd` sobe o Web Cockpit local (`-addr`, `-no-open`, `-adapters`, `-web`, `-version`, abertura automática do navegador e shutdown gracioso); `agentctl` abre a TUI sem argumentos e oferece `scan`, `sessions`, `start`, `attach`, `kill` e `version`, com fallback para os adapters embutidos.
+- **`AGENTS.md`:** reescrito para o produto atual (cockpit local multi-provedor, um olho e muitos braços); a versão anterior descrevia o projeto original de acesso via SSH/celular, que mudou de direção.
+- **`makefile`:** `-ldflags` injeta `main.Version`/`main.BuildDate` (o pacote `internal/license` citado antes não existe no repositório) e `make cross-build` gera os assets `cyclotopus-deck-<os>-<arch>` que o README promete nas releases, incluindo Windows.
+
 ## [0.3.2] - 2026-12-25
 
 ### Adicionado
