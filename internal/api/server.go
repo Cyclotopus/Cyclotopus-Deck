@@ -146,6 +146,8 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("/api/history", s.handleHistory)
 	mux.HandleFunc("/api/pick-folder", s.handlePickFolder)
 	mux.HandleFunc("/api/clone-repo", s.handleCloneRepo)
+	mux.HandleFunc("/api/projects", s.handleProjects)
+	mux.HandleFunc("/api/projects/active", s.handleProjectActive)
 	mux.HandleFunc("/api/voice/status", s.handleVoiceStatus)
 	mux.HandleFunc("/api/voice/download", s.handleVoiceDownload)
 	mux.HandleFunc("/api/voice/model", s.handleVoiceModel)
@@ -401,6 +403,9 @@ func (s *Server) handleCloneRepo(w http.ResponseWriter, r *http.Request) {
 	}
 	var body struct {
 		URL string `json:"url"`
+		// Dest is the parent folder chosen by the user; the repository is
+		// cloned inside it. Empty keeps the legacy ~/.agent-room/repos.
+		Dest string `json:"dest"`
 	}
 	if err := json.NewDecoder(r.Body).Decode(&body); err != nil || strings.TrimSpace(body.URL) == "" {
 		http.Error(w, "URL do repositório é obrigatória", http.StatusBadRequest)
@@ -415,6 +420,13 @@ func (s *Server) handleCloneRepo(w http.ResponseWriter, r *http.Request) {
 
 	home, _ := os.UserHomeDir()
 	dest := filepath.Join(home, ".agent-room", "repos", repoName)
+	if parent := strings.TrimSpace(body.Dest); parent != "" {
+		if st, err := os.Stat(parent); err != nil || !st.IsDir() {
+			http.Error(w, fmt.Sprintf("a pasta de destino %q não existe; escolha uma pasta existente para clonar dentro dela", parent), http.StatusBadRequest)
+			return
+		}
+		dest = filepath.Join(parent, repoName)
+	}
 	if _, err := os.Stat(dest); os.IsNotExist(err) {
 		_ = os.MkdirAll(filepath.Dir(dest), 0o755)
 		cmd := exec.Command("git", "clone", rawURL, dest)
