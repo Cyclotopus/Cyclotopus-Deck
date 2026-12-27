@@ -7,6 +7,10 @@ Todas as mudanças notáveis deste projeto serão documentadas neste arquivo, se
 ### Corrigido
 - **Fluxo:** arrastar para reordenar refeito com pointer events (o drag and drop HTML5 não iniciava a partir da alça em alguns navegadores); agora a etapa segue o ponteiro com destaque no alvo e solta na nova posição.
 
+### Adicionado
+- **Exportar Chat e Fluxo** em Markdown ou JSON pelos botões no topo de cada tela, no mesmo espírito da exportação do histórico de voz.
+- **Barra lateral agrupada:** seções Trabalho, Histórico e Sistema com cabeçalhos colapsáveis.
+
 ### Alterado
 - **Fluxo:** etapas reordenáveis arrastando pela alça ⠿ no topo do cartão, sem biblioteca; a nova ordem salva na hora e é a ordem de execução.
 - **UX do cockpit:** navegação unificada numa barra lateral esquerda (logo, Dashboard, Monitor, Chat, Fluxo, Voz, Configurações e pasta do projeto embaixo), liberando a largura para o trabalho; caixa de prompt estilo chat de IA no Chat e no Fluxo, textarea que cresce até 12 linhas, Enter envia e Shift+Enter quebra a linha, botão Expandir, contador de caracteres e interruptores alinhados à esquerda. CSS próprio, sem framework, sem CDN.
