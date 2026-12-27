@@ -792,6 +792,11 @@
     .nav-tabs > * { max-width: 100%; }
     body.sidebar-collapsed header { width: 64px; padding: 18px 8px; }
     body.sidebar-collapsed { padding-left: 84px; }
+    header { width: 232px !important; max-width: 232px; }
+    body.sidebar-collapsed header { width: 64px !important; max-width: 64px; }
+    header .nav-tabs, header .nav-tab, header input, header button { max-width: 100%; }
+    #sidebarMCP > div, #sidebarAgents > div { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    main, .view { max-width: 100%; }
     body.sidebar-collapsed .work-code, body.sidebar-collapsed #sidebarAgents,
     body.sidebar-collapsed #sidebarMCP { display: none !important; }
     .work-code { display:flex; gap:4px; background:#101318; border:1px solid #242933; border-radius:8px; padding:3px; }
@@ -879,7 +884,7 @@
   <div id="toast" class="toast"></div>
 
   <section id="view-welcome" style="display:none;text-align:center;padding:8vh 20px;">
-    <img src="/assets/CyclotopusDeck-Splash.webp" alt="Cyclotopus Deck" style="width:min(560px,92%);border-radius:16px;object-fit:cover;" />
+    <img src="/assets/CyclotopusDeck-Splash.webp" alt="Cyclotopus Deck" style="width:min(560px,92%);max-height:420px;border-radius:16px;object-fit:cover;mix-blend-mode:lighten;" />
     <h1 id="welcomeGreeting" style="margin:16px 0 6px;">Boa noite.</h1>
     <p style="color:#9ca3af;font-size:15px;">Inicie por aqui o seu projeto. Escolha uma pasta para começar; nada roda fora de um projeto.</p>
     <div style="display:flex;gap:10px;justify-content:center;margin:22px 0;flex-wrap:wrap;">

@@ -10,6 +10,7 @@ Todas as mudanças notáveis deste projeto serão documentadas neste arquivo, se
 - **Detalhes inspirados no Paperclip, sem virar clone:** pontinho colorido estável por projeto na barra lateral, seção Agentes na lateral com selo "live" em quem está trabalhando, no mesmo espírito do cronômetro do fluxo.
 
 ### Corrigido
+- **Barra lateral sobreposta pelo conteúdo:** largura fixa travada, itens longos de MCPs e agentes com reticências, conteúdo sem invadir o menu.
 - **Barra lateral cortada:** largura com box-sizing, sem transbordo horizontal, e recolher agora desloca o conteúdo junto.
 
 ### Alterado
