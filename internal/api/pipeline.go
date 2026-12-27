@@ -211,6 +211,10 @@ func (s *Server) handlePipeline(w http.ResponseWriter, r *http.Request) {
 		Task       string            `json:"task"`
 		Steps      []pipelineStepReq `json:"steps"`
 		Autonomous bool              `json:"autonomous"`
+		// ContinueOnError keeps the flow going when a step fails (for
+		// example an agent out of credit): the failure is recorded in the
+		// history the next steps receive, instead of stopping everything.
+		ContinueOnError bool `json:"continue_on_error"`
 	}
 	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
 		http.Error(w, "invalid json", http.StatusBadRequest)
@@ -281,10 +285,14 @@ func (s *Server) handlePipeline(w http.ResponseWriter, r *http.Request) {
 			Output:  out,
 		}
 		if err != nil {
-			res.Error = err.Error()
+			res.Error = friendlyAgentError(err.Error())
 			results = append(results, res)
 			s.broadcastJSON("pipeline_step", res)
-			break
+			if !req.ContinueOnError {
+				break
+			}
+			fmt.Fprintf(&historyCtx, "--- Etapa %d (%s como %s) FALHOU ---\n%s\n\n", idx+1, st.AgentID, sk.Name, res.Error)
+			continue
 		}
 		results = append(results, res)
 		s.broadcastJSON("pipeline_step", res)
@@ -301,4 +309,19 @@ func (s *Server) broadcastJSON(event string, payload any) {
 		return
 	}
 	s.broadcast(event + ":" + string(b))
+}
+
+// friendlyAgentError adds a plain-language next step for the failures users
+// actually hit, keeping the agent's original message after it.
+func friendlyAgentError(msg string) string {
+	lower := strings.ToLower(msg)
+	switch {
+	case strings.Contains(lower, "key limit exceeded"):
+		return "A chave de API deste agente está com limite zerado ou estourado no provedor. Aumente ou remova o limite da chave (o link vem no erro abaixo), troque o modelo/agente desta etapa, ou ligue \"Continuar se etapa falhar\" para o fluxo seguir sem ela.\n\n" + msg
+	case strings.Contains(lower, "rate limit") || strings.Contains(lower, "429"):
+		return "O provedor limitou as chamadas deste agente agora. Espere um pouco, troque o agente da etapa, ou ligue \"Continuar se etapa falhar\".\n\n" + msg
+	case strings.Contains(lower, "unauthorized") || strings.Contains(lower, "401") || strings.Contains(lower, "invalid api key"):
+		return "O agente não está autenticado ou a chave é inválida. Faça login no CLI dele ou confira a chave, depois rode de novo.\n\n" + msg
+	}
+	return msg
 }

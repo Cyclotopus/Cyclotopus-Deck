@@ -4,6 +4,9 @@ Todas as mudanças notáveis deste projeto serão documentadas neste arquivo, se
 
 ## [Não lançado]
 
+### Corrigido
+- **Fluxo não para mais na primeira etapa que falha:** novo interruptor "Continuar se etapa falhar" (ligado por padrão) registra o erro no histórico que as próximas etapas recebem e segue; erros comuns do agente (chave com limite zerado/estourado, rate limit, não autenticado) ganham uma explicação em linguagem simples com o próximo passo antes da mensagem original.
+
 ### Adicionado
 - **ROADMAP:** fase opcional pós-lançamento "modo empresa" com três itens em ordem (histórico de execuções com cara de ticket, custo por agente com orçamento e heartbeat simples para fluxo agendado), deixando explícito o que fica fora: organograma com delegação autônoma, multi-empresa e dashboard hospedado.
 - **Chat limpo, skills e pipeline:** chat headless em texto puro ao lado dos terminais (`/api/chat`, `chat_args` em 11 adapters), presets de skill editáveis e persistidos (`/api/skills`, 9 skills padrão: engenheiro, CTO, QA, revisor, organizador, changelog, segurança, documentação e DevOps) e pipeline em camadas (`/api/pipeline`) em que cada etapa recebe o resultado das anteriores, com o agente e a skill escolhidos por etapa. Detecção de agente autenticado no catálogo.

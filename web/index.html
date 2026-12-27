@@ -887,6 +887,7 @@
         <div id="flowResults" style="display:flex;flex-direction:column;gap:10px;"></div>
       </div>
       <div style="padding:12px;border-top:1px solid #242933;display:flex;gap:10px;align-items:center;">
+        <label title="Se uma etapa falhar (sem crédito, limite, login), registra o erro e segue para a próxima em vez de parar o fluxo." style="display:flex;align-items:center;gap:4px;font-size:12px;white-space:nowrap;"><input type="checkbox" id="flowContinueOnError" checked> Continuar se etapa falhar</label>
         <label title="Modo autônomo: os agentes rodam sem pedir permissão nas ferramentas. Use só em pasta que você confia." style="display:flex;align-items:center;gap:4px;font-size:12px;white-space:nowrap;"><input type="checkbox" id="flowAutonomous"> Autônomo</label>
         <input id="flowInput" style="flex:1;" placeholder="Descreva a tarefa do projeto para executar no fluxo (Enter para iniciar)..."
           onkeydown="if(event.key==='Enter') runFlowPipeline()" />
@@ -1442,7 +1443,8 @@
         workdir: wd,
         task,
         steps: flowSteps.map(s => ({ agent_id: s.agentId, skill_id: s.skillId })),
-        autonomous: document.getElementById('flowAutonomous').checked
+        autonomous: document.getElementById('flowAutonomous').checked,
+        continue_on_error: document.getElementById('flowContinueOnError').checked
       };
       try {
         const res = await fetch('/api/pipeline', {
