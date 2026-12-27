@@ -826,6 +826,8 @@
             height="15" alt="" style="filter: invert(1); vertical-align: -2px; margin-right: 5px;" /><span>Chat</span></button>
         <button class="nav-tab" id="tab-flow" onclick="switchView('flow')"><img src="/assets/play.svg" width="15"
             height="15" alt="" style="filter: invert(1); vertical-align: -2px; margin-right: 5px;" /><span>Fluxo (Pipeline)</span></button>
+        <div class="nav-group" style="cursor:default;">Agentes</div>
+        <div id="sidebarAgents" style="display:flex;flex-direction:column;gap:2px;font-size:13px;"></div>
         <button class="nav-group" onclick="toggleNavGroup(this)">Histórico</button>
         <button class="nav-tab" id="tab-voice" onclick="switchView('voice')"><img src="/assets/user-sound.svg"
             width="15" height="15" alt="" style="filter: invert(1); vertical-align: -2px; margin-right: 5px;" /><span
@@ -2055,6 +2057,34 @@
       }
       renderProjects();
     }
+    function projectColor(path) {
+      const palette = ['#f472b6', '#60a5fa', '#4ade80', '#a78bfa', '#fbbf24', '#38bdf8', '#fb7185', '#34d399'];
+      let h = 0;
+      for (const ch of path) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+      return palette[h % palette.length];
+    }
+    function renderSidebarAgents(sessions) {
+      const box = document.getElementById('sidebarAgents');
+      if (!box) return;
+      box.innerHTML = '';
+      const live = {};
+      (sessions || []).forEach(s => { if (s.status !== 'exited') live[s.agent_id] = true; });
+      (allAdapters || []).filter(a => a.installed).forEach(a => {
+        const row = document.createElement('div');
+        row.style.cssText = 'display:flex;align-items:center;gap:6px;padding:4px 8px;color:#c9d1d9;';
+        const name = document.createElement('span');
+        name.style.flex = '1';
+        name.textContent = a.name;
+        row.appendChild(name);
+        if (live[a.id]) {
+          const badge = document.createElement('span');
+          badge.textContent = '● live';
+          badge.style.cssText = 'color:#60a5fa;font-size:11px;font-weight:600;';
+          row.appendChild(badge);
+        }
+        box.appendChild(row);
+      });
+    }
     function renderProjects() {
       const list = document.getElementById('projectList');
       list.innerHTML = '';
@@ -2066,7 +2096,10 @@
         btn.className = 'nav-tab' + (p.id === projectsState.active_id && projectChosen ? ' active' : '');
         btn.style.flex = '1';
         btn.title = p.path;
-        btn.textContent = (p.id === projectsState.active_id && projectChosen ? '● ' : '○ ') + p.name;
+        const dot = document.createElement('span');
+        dot.textContent = '● ';
+        dot.style.color = projectColor(p.path);
+        btn.append(dot, document.createTextNode(p.name));
         btn.onclick = () => activateProject(p.id);
         const del = document.createElement('button');
         del.className = 'danger';
@@ -2544,6 +2577,7 @@
       const projPath = activeProjectPath();
       const sessions = projPath ? allSessions.filter(s => !s.repo || s.repo === projPath) : allSessions;
       document.getElementById('activeCount').textContent = sessions.length;
+      renderSidebarAgents(allSessions);
       const pendingCount = sessions.filter(s => s.status === 'waiting_approval').length;
       const pill = document.getElementById('pendingPill');
       pill.style.display = pendingCount > 0 ? 'inline-block' : 'none';

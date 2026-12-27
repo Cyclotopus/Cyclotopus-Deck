@@ -4,6 +4,9 @@ Todas as mudanças notáveis deste projeto serão documentadas neste arquivo, se
 
 ## [Não lançado]
 
+### Adicionado
+- **Detalhes inspirados no Paperclip, sem virar clone:** pontinho colorido estável por projeto na barra lateral, seção Agentes na lateral com selo "live" em quem está trabalhando, no mesmo espírito do cronômetro do fluxo.
+
 ### Alterado
 - **Tela inicial v2:** o app abre numa tela de boas-vindas sem projeto vinculado, como os chats de IA; nada roda fora de um projeto e a pasta do executável nunca é usada. Barra lateral com busca e recolhimento para ícones, abas Work/Code, Dashboard renomeado para Agentes, projetos recentes na abertura e exclusão do registro do projeto sem tocar a pasta no disco.
 
