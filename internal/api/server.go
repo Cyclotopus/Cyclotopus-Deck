@@ -148,6 +148,7 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("/api/clone-repo", s.handleCloneRepo)
 	mux.HandleFunc("/api/projects", s.handleProjects)
 	mux.HandleFunc("/api/projects/active", s.handleProjectActive)
+	mux.HandleFunc("/api/projects/delete", s.handleProjectDelete)
 	mux.HandleFunc("/api/voice/status", s.handleVoiceStatus)
 	mux.HandleFunc("/api/voice/download", s.handleVoiceDownload)
 	mux.HandleFunc("/api/voice/model", s.handleVoiceModel)

@@ -2,6 +2,11 @@
 
 Todas as mudanças notáveis deste projeto serão documentadas neste arquivo, seguindo [Semantic Versioning](https://semver.org/).
 
+## [Não lançado]
+
+### Alterado
+- **Tela inicial v2:** o app abre numa tela de boas-vindas sem projeto vinculado, como os chats de IA; nada roda fora de um projeto e a pasta do executável nunca é usada. Barra lateral com busca e recolhimento para ícones, abas Work/Code, Dashboard renomeado para Agentes, projetos recentes na abertura e exclusão do registro do projeto sem tocar a pasta no disco.
+
 ## [0.4.0] - 2026-12-27
 
 ### Corrigido
