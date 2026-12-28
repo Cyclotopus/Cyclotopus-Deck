@@ -2,7 +2,7 @@
 
 Todas as mudanças notáveis deste projeto serão documentadas neste arquivo, seguindo [Semantic Versioning](https://semver.org/).
 
-## [Não lançado]
+## [0.5.0] - 2026-12-28
 
 ### Adicionado
 - **MCPs listados e skill Operador MCP:** a barra lateral mostra os servidores MCP encontrados nas configurações dos agentes (Claude Code, Codex, OpenCode, Gemini CLI), só nomes, sem ler comandos ou segredos; a nova skill Operador MCP executa a ação no serviço via MCP do agente da etapa, como aplicar uma migration, em vez de parar no arquivo gerado.
