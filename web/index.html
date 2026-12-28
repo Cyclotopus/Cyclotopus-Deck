@@ -1128,16 +1128,18 @@
   </div>
   <div id="toast" class="toast"></div>
 
-  <section id="view-welcome" style="display:none;max-width:720px;margin:0 auto;min-height:calc(100vh - 140px);align-content:center;text-align:center;padding:24px 20px;">
-    <img id="logo-splash" src="/assets/CyclotopusDeck-Splash.webp" alt="Cyclotopus Deck" />
-    <h1 id="welcomeGreeting" style="margin:16px 0 6px;">Boa noite.</h1>
-    <p style="color:#9ca3af;font-size:15px;" data-i18n="welcome_sub">Inicie por aqui o seu projeto. Escolha uma pasta para começar; nada roda
-      fora de um projeto.</p>
-    <div style="display:flex;gap:10px;justify-content:center;margin:22px 0;flex-wrap:wrap;">
-      <button class="primary" onclick="openRepoModal()" data-i18n="btn_open_folder">Abrir pasta</button>
-      <button onclick="openRepoModal();toggleRepoMode('github');" data-i18n="btn_clone_github">Clonar do GitHub</button>
+  <section id="view-welcome" style="display:none;max-width:720px;margin:0 auto;padding:0 20px;">
+    <div style="min-height:calc(100vh - 140px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;">
+      <img id="logo-splash" src="/assets/CyclotopusDeck-Splash.webp" alt="Cyclotopus Deck" />
+      <h1 id="welcomeGreeting" style="margin:16px 0 6px;">Boa noite.</h1>
+      <p style="color:#9ca3af;font-size:15px;" data-i18n="welcome_sub">Inicie por aqui o seu projeto. Escolha uma pasta para começar; nada roda
+        fora de um projeto.</p>
+      <div style="display:flex;gap:10px;justify-content:center;margin:22px 0;flex-wrap:wrap;">
+        <button class="primary" onclick="openRepoModal()" data-i18n="btn_open_folder">Abrir pasta</button>
+        <button onclick="openRepoModal();toggleRepoMode('github');" data-i18n="btn_clone_github">Clonar do GitHub</button>
+      </div>
+      <div id="welcomeRecents" style="max-width:520px;width:100%;margin:0 auto;text-align:left;"></div>
     </div>
-    <div id="welcomeRecents" style="max-width:520px;margin:0 auto;text-align:left;"></div>
   </section>
 
   <!-- HOME / DASHBOARD -->
