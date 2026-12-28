@@ -1,0 +1,21 @@
+schema_version = 1
+
+[agent]
+id = "vibe"
+name = "Mistral Vibe"
+category = "cli_tui"
+binary = "vibe"
+args = []
+chat_args = ["-p", "{prompt}"]
+env_passthrough = ["MISTRAL_API_KEY"]
+
+[transport]
+preferred = "mosh+tmux"
+fallback_chain = ["mosh+tmux", "et+tmux", "ssh+tmux"]
+udp_probe_timeout_ms = 1200
+mosh_predictive_echo = "conservative"
+multiplexer = "tmux"
+
+[session]
+naming_pattern = "ag-{repo}-{agent}"
+auto_resume = true
