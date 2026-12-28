@@ -10,6 +10,10 @@ Todas as mudanças notáveis deste projeto serão documentadas neste arquivo, se
 - **Detalhes inspirados no Paperclip, sem virar clone:** pontinho colorido estável por projeto na barra lateral, seção Agentes na lateral com selo "live" em quem está trabalhando, no mesmo espírito do cronômetro do fluxo.
 
 ### Corrigido
+- **Isolamento por projeto:** etapas, resultados e tarefa do fluxo são por projeto; trocar de projeto recarrega o fluxo dele, sem vazar o anterior.
+
+### Alterado
+- **Barra lateral:** Agentes e MCPs viram botões (MCPs abre modal com tabela rolável MCP/agente), Configurações fixa sem grupo Sistema, botão de repositório removido do rodapé.
 - **i18n completo:** tooltips (title) e mensagens de sessão vazia nos 6 idiomas via data-i18n-title; campo nome do projeto removido do modal, o nome é sempre o da pasta escolhida.
 - **i18n e modal de confirmação:** textos novos da tela inicial, barra lateral, stack e MCPs agora passam pelo sistema de idiomas nos 6 idiomas, sem texto hardcoded; excluir projeto usa modal próprio no padrão do app, não o alerta do navegador.
 - **Barra lateral, segunda correção:** coluna flexível travada em 100% da largura, botões e campos sem transbordar, textos longos com reticências.
