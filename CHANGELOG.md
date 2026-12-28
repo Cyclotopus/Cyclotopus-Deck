@@ -2,6 +2,11 @@
 
 Todas as mudanças notáveis deste projeto serão documentadas neste arquivo, seguindo [Semantic Versioning](https://semver.org/).
 
+## [Não lançado]
+
+### Adicionado
+- **BENCHMARK.md:** mapa honesto da vizinhança (Agent Teams e subagents do Claude Code, OpenBot, Paperclip e a categoria de terminais multiagente), tese, distâncias, lacunas e como escolher; linkado do README.
+
 ## [0.5.0] - 2026-12-28
 
 ### Adicionado
