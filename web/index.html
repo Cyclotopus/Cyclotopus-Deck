@@ -1054,6 +1054,7 @@
           <button id="modeWork" class="active" onclick="setWorkCode('work')">Work</button>
           <button id="modeCode" onclick="setWorkCode('code')">Code</button>
         </div>
+        <div id="activeProjectFolder" style="font-size:12px;color:#9ca3af;padding:2px 8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"></div>
         <div class="nav-group" style="cursor:default;" data-i18n="grp_projects">Projetos</div>
         <div id="projectList" style="display:flex;flex-direction:column;gap:4px;"></div>
         <button class="nav-tab" onclick="openRepoModal()"
@@ -2543,6 +2544,8 @@
         document.getElementById('projectHeaderName').textContent = active.name;
         document.getElementById('projectHeaderPath').textContent = active.path;
         document.getElementById('projectStackInput').value = active.stack || '';
+        const folderEl = document.getElementById('activeProjectFolder');
+        if (folderEl) { folderEl.textContent = active.path; folderEl.title = active.path; }
         if (window.__flowProjectPath !== active.path) { window.__flowProjectPath = active.path; loadFlowState(); }
         document.getElementById('workdirInput').value = active.path;
         document.getElementById('repoInput').value = active.name;
