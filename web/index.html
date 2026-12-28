@@ -1044,7 +1044,7 @@
     <div class="header-center">
       <div class="nav-tabs">
         <div style="display:flex;gap:6px;">
-          <input id="projectSearch" placeholder="Pesquisar projetos" style="flex:1;" oninput="renderProjects()" />
+          <input id="projectSearch" data-i18n-placeholder="search_projects" placeholder="Pesquisar projetos" style="flex:1;" oninput="renderProjects()" />
           <button onclick="document.body.classList.toggle('sidebar-collapsed')"
             title="Recolher ou expandir a barra lateral">⇤</button>
         </div>
@@ -1052,11 +1052,11 @@
           <button id="modeWork" class="active" onclick="setWorkCode('work')">Work</button>
           <button id="modeCode" onclick="setWorkCode('code')">Code</button>
         </div>
-        <div class="nav-group" style="cursor:default;">Projetos</div>
+        <div class="nav-group" style="cursor:default;" data-i18n="grp_projects">Projetos</div>
         <div id="projectList" style="display:flex;flex-direction:column;gap:4px;"></div>
         <button class="nav-tab" onclick="openRepoModal()"
-          title="Abrir uma pasta existente ou clonar um repositório como projeto">+ Novo projeto</button>
-        <button class="nav-group" onclick="toggleNavGroup(this)">Trabalho</button>
+          title="Abrir uma pasta existente ou clonar um repositório como projeto" data-i18n="btn_new_project">+ Novo projeto</button>
+        <button class="nav-group" onclick="toggleNavGroup(this)" data-i18n="grp_work">Trabalho</button>
         <button class="nav-tab active" id="tab-home" onclick="switchView('home')"><img src="/assets/gauge.svg"
             width="15" height="15" alt="" style="filter: invert(1); vertical-align: -2px; margin-right: 5px;" /><span
             data-i18n="tab_home">Agentes</span></button>
@@ -1069,15 +1069,15 @@
         <button class="nav-tab" id="tab-flow" onclick="switchView('flow')"><img src="/assets/play.svg" width="15"
             height="15" alt="" style="filter: invert(1); vertical-align: -2px; margin-right: 5px;" /><span>Fluxo
             (Pipeline)</span></button>
-        <div class="nav-group" style="cursor:default;">Agentes</div>
+        <div class="nav-group" style="cursor:default;" data-i18n="grp_agents">Agentes</div>
         <div id="sidebarAgents" style="display:flex;flex-direction:column;gap:2px;font-size:13px;"></div>
         <div class="nav-group" style="cursor:default;">MCPs</div>
         <div id="sidebarMCP" style="display:flex;flex-direction:column;gap:2px;font-size:13px;color:#c9d1d9;"></div>
-        <button class="nav-group" onclick="toggleNavGroup(this)">Histórico</button>
+        <button class="nav-group" onclick="toggleNavGroup(this)" data-i18n="grp_history">Histórico</button>
         <button class="nav-tab" id="tab-voice" onclick="switchView('voice')"><img src="/assets/user-sound.svg"
             width="15" height="15" alt="" style="filter: invert(1); vertical-align: -2px; margin-right: 5px;" /><span
             data-i18n="tab_voice">Histórico de Voz</span></button>
-        <button class="nav-group" onclick="toggleNavGroup(this)">Sistema</button>
+        <button class="nav-group" onclick="toggleNavGroup(this)" data-i18n="grp_system">Sistema</button>
         <button class="nav-tab" id="tab-settings" onclick="switchView('settings')"><img src="/assets/gear-six.svg"
             width="15" height="15" alt="" style="filter: invert(1); vertical-align: -2px; margin-right: 5px;" /><span
             data-i18n="tab_settings">Configurações</span></button>
@@ -1095,7 +1095,7 @@
   <div id="projectHeader" style="display:none;align-items:baseline;gap:12px;padding:10px 4px 0;">
     <span id="projectHeaderName" style="font-size:18px;font-weight:700;"></span>
     <span id="projectHeaderPath" style="font-size:12px;color:#6b7280;"></span>
-    <input id="projectStackInput" list="stackOptions" placeholder="Stack do projeto (ex.: Node.js)"
+    <input id="projectStackInput" list="stackOptions" data-i18n-placeholder="stack_ph" placeholder="Stack do projeto (ex.: Node.js)"
       title="A equipe inteira vira especialista nesta stack em todas as etapas do fluxo" style="max-width:240px;"
       onchange="saveProjectStack(this.value)" />
     <datalist id="stackOptions">
@@ -1131,11 +1131,11 @@
   <section id="view-welcome" style="display:none;text-align:center;padding:8vh 20px;">
     <img id="logo-splash" src="/assets/CyclotopusDeck-Splash.webp" alt="Cyclotopus Deck" />
     <h1 id="welcomeGreeting" style="margin:16px 0 6px;">Boa noite.</h1>
-    <p style="color:#9ca3af;font-size:15px;">Inicie por aqui o seu projeto. Escolha uma pasta para começar; nada roda
+    <p style="color:#9ca3af;font-size:15px;" data-i18n="welcome_sub">Inicie por aqui o seu projeto. Escolha uma pasta para começar; nada roda
       fora de um projeto.</p>
     <div style="display:flex;gap:10px;justify-content:center;margin:22px 0;flex-wrap:wrap;">
-      <button class="primary" onclick="openRepoModal()">Abrir pasta</button>
-      <button onclick="openRepoModal();toggleRepoMode('github');">Clonar do GitHub</button>
+      <button class="primary" onclick="openRepoModal()" data-i18n="btn_open_folder">Abrir pasta</button>
+      <button onclick="openRepoModal();toggleRepoMode('github');" data-i18n="btn_clone_github">Clonar do GitHub</button>
     </div>
     <div id="welcomeRecents" style="max-width:520px;margin:0 auto;text-align:left;"></div>
   </section>
@@ -2342,8 +2342,30 @@
       loadSessions();
       if (chatMode === 'flow') renderFlow();
     }
+    function confirmModal(title, body) {
+      return new Promise(resolve => {
+        const overlay = document.createElement('div');
+        overlay.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.7);z-index:80;display:flex;align-items:center;justify-content:center;';
+        const card = document.createElement('div');
+        card.style.cssText = 'background:#14171d;border:1px solid #242933;border-radius:12px;padding:22px;max-width:460px;width:92%;';
+        const h = document.createElement('h3'); h.textContent = title; h.style.margin = '0 0 10px';
+        const msg = document.createElement('p'); msg.textContent = body; msg.style.cssText = 'color:#9ca3af;font-size:14px;line-height:1.5;';
+        const row = document.createElement('div');
+        row.style.cssText = 'display:flex;gap:10px;justify-content:flex-end;margin-top:18px;';
+        const cancel = document.createElement('button'); cancel.textContent = t('btn_cancel');
+        const ok = document.createElement('button'); ok.textContent = t('btn_delete_confirm'); ok.className = 'primary';
+        const done = v => { overlay.remove(); resolve(v); };
+        cancel.onclick = () => done(false);
+        ok.onclick = () => done(true);
+        overlay.onclick = e => { if (e.target === overlay) done(false); };
+        row.append(cancel, ok);
+        card.append(h, msg, row);
+        overlay.appendChild(card);
+        document.body.appendChild(overlay);
+      });
+    }
     async function deleteProject(p) {
-      if (!confirm(`Excluir o registro do projeto "${p.name}" do Cyclotopus? A pasta ${p.path} no disco não será tocada.`)) return;
+      if (!await confirmModal(t('del_project_title'), t('del_project_body').replace('{name}', p.name).replace('{path}', p.path))) return;
       const res = await fetch('/api/projects/delete', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ id: p.id })
@@ -2427,7 +2449,7 @@
         if (projectsState.projects.length) {
           const h = document.createElement('div');
           h.style.cssText = 'font-size:12px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#6b7280;margin-bottom:8px;';
-          h.textContent = 'Projetos recentes';
+          h.textContent = t('recent_projects');
           recents.appendChild(h);
           projectsState.projects.forEach(p => {
             const b = document.createElement('button');
@@ -3615,6 +3637,7 @@
 
     const I18N = {
       pt: {
+        grp_projects:'Projetos',grp_work:'Trabalho',grp_agents:'Agentes',grp_history:'Histórico',grp_system:'Sistema',btn_new_project:'+ Novo projeto',search_projects:'Pesquisar projetos',welcome_sub:'Inicie por aqui o seu projeto. Escolha uma pasta para começar; nada roda fora de um projeto.',btn_open_folder:'Abrir pasta',btn_clone_github:'Clonar do GitHub',recent_projects:'Projetos recentes',stack_ph:'Stack do projeto (ex.: Node.js)',mcp_empty:'Nenhum MCP encontrado nas configurações dos agentes.',del_project_title:'Excluir registro do projeto',del_project_body:'Excluir o registro do projeto "{name}" do Cyclotopus? A pasta {path} no disco não será tocada.',btn_cancel:'Cancelar',btn_delete_confirm:'Excluir',greet_morning:'Bom dia.',greet_afternoon:'Boa tarde.',greet_evening:'Boa noite.',
         tab_home: 'Painel', tab_monitor: 'Monitor Ativo', tab_voice: 'Histórico de Voz', tab_settings: 'Configurações',
         ui_lang: 'Idioma da interface (i18n)', cfg_title: 'Configurações', cfg_cols: 'Colunas padrão no Monitor',
         cfg_font: 'Tamanho da fonte do terminal', col_1: '1 Coluna', col_2: '2 Colunas', cfg_voice_engine: 'Motor de voz', cfg_parakeet: 'Modelo Parakeet Ultra (~706 MB)',
@@ -3643,6 +3666,7 @@
         badge_installed: 'Instalado', badge_not_found: 'Não encontrado', btn_copy: 'Copiar', btn_delete: 'Apagar'
       },
       en: {
+        grp_projects:'Projects',grp_work:'Work',grp_agents:'Agents',grp_history:'History',grp_system:'System',btn_new_project:'+ New project',search_projects:'Search projects',welcome_sub:'Start your project here. Choose a folder to begin; nothing runs outside a project.',btn_open_folder:'Open folder',btn_clone_github:'Clone from GitHub',recent_projects:'Recent projects',stack_ph:'Project stack (e.g. Node.js)',mcp_empty:'No MCP found in the agents configurations.',del_project_title:'Delete project record',del_project_body:'Delete the record of project "{name}" from Cyclotopus? The folder {path} on disk will not be touched.',btn_cancel:'Cancel',btn_delete_confirm:'Delete',greet_morning:'Good morning.',greet_afternoon:'Good afternoon.',greet_evening:'Good evening.',
         tab_home: 'Dashboard', tab_monitor: 'Active Monitor', tab_voice: 'Voice History', tab_settings: 'Settings',
         ui_lang: 'Interface Language (i18n)', cfg_title: 'Settings', cfg_cols: 'Default Monitor Columns',
         cfg_font: 'Terminal Font Size', col_1: '1 Column', col_2: '2 Columns', cfg_voice_engine: 'Voice Engine', cfg_parakeet: 'Parakeet Ultra Model (~706 MB)',
@@ -3671,6 +3695,7 @@
         badge_installed: 'Installed', badge_not_found: 'Not found', btn_copy: 'Copy', btn_delete: 'Delete'
       },
       es: {
+        grp_projects:'Proyectos',grp_work:'Trabajo',grp_agents:'Agentes',grp_history:'Historial',grp_system:'Sistema',btn_new_project:'+ Nuevo proyecto',search_projects:'Buscar proyectos',welcome_sub:'Inicia tu proyecto aquí. Elige una carpeta para empezar; nada se ejecuta fuera de un proyecto.',btn_open_folder:'Abrir carpeta',btn_clone_github:'Clonar de GitHub',recent_projects:'Proyectos recientes',stack_ph:'Stack del proyecto (ej.: Node.js)',mcp_empty:'Ningún MCP encontrado en las configuraciones de los agentes.',del_project_title:'Eliminar registro del proyecto',del_project_body:'¿Eliminar el registro del proyecto "{name}" de Cyclotopus? La carpeta {path} en disco no se tocará.',btn_cancel:'Cancelar',btn_delete_confirm:'Eliminar',greet_morning:'Buenos días.',greet_afternoon:'Buenas tardes.',greet_evening:'Buenas noches.',
         tab_home: 'Tablero', tab_monitor: 'Monitor Activo', tab_voice: 'Historial de Voz', tab_settings: 'Configuración',
         ui_lang: 'Idioma de la interfaz (i18n)', cfg_title: 'Configuración', cfg_cols: 'Columnas predeterminadas',
         cfg_font: 'Tamaño de fuente', col_1: '1 Columna', col_2: '2 Columnas', cfg_voice_engine: 'Motor de voz', cfg_parakeet: 'Modelo Parakeet Ultra (~706 MB)',
@@ -3699,6 +3724,7 @@
         badge_installed: 'Instalado', badge_not_found: 'No encontrado', btn_copy: 'Copiar', btn_delete: 'Eliminar'
       },
       fr: {
+        grp_projects:'Projets',grp_work:'Travail',grp_agents:'Agents',grp_history:'Historique',grp_system:'Système',btn_new_project:'+ Nouveau projet',search_projects:'Rechercher des projets',welcome_sub:'Commencez votre projet ici. Choisissez un dossier pour débuter ; rien ne tourne hors d un projet.',btn_open_folder:'Ouvrir un dossier',btn_clone_github:'Cloner depuis GitHub',recent_projects:'Projets récents',stack_ph:'Stack du projet (ex. : Node.js)',mcp_empty:'Aucun MCP trouvé dans les configurations des agents.',del_project_title:'Supprimer l enregistrement du projet',del_project_body:'Supprimer l enregistrement du projet "{name}" de Cyclotopus ? Le dossier {path} sur le disque ne sera pas touché.',btn_cancel:'Annuler',btn_delete_confirm:'Supprimer',greet_morning:'Bonjour.',greet_afternoon:'Bon après-midi.',greet_evening:'Bonsoir.',
         tab_home: 'Tableau de bord', tab_monitor: 'Moniteur Actif', tab_voice: 'Historique Vocal', tab_settings: 'Paramètres',
         ui_lang: 'Langue de l’interface (i18n)', cfg_title: 'Paramètres', cfg_cols: 'Colonnes par défaut',
         cfg_font: 'Taille de police', col_1: '1 Colonne', col_2: '2 Colonnes', cfg_voice_engine: 'Moteur vocal', cfg_parakeet: 'Modèle Parakeet Ultra (~706 Mo)',
@@ -3727,6 +3753,7 @@
         badge_installed: 'Installé', badge_not_found: 'Introuvable', btn_copy: 'Copier', btn_delete: 'Supprimer'
       },
       de: {
+        grp_projects:'Projekte',grp_work:'Arbeit',grp_agents:'Agenten',grp_history:'Verlauf',grp_system:'System',btn_new_project:'+ Neues Projekt',search_projects:'Projekte suchen',welcome_sub:'Starten Sie Ihr Projekt hier. Wählen Sie einen Ordner; nichts läuft außerhalb eines Projekts.',btn_open_folder:'Ordner öffnen',btn_clone_github:'Von GitHub klonen',recent_projects:'Zuletzt verwendet',stack_ph:'Projekt-Stack (z. B. Node.js)',mcp_empty:'Kein MCP in den Agenten-Konfigurationen gefunden.',del_project_title:'Projekteintrag löschen',del_project_body:'Den Eintrag des Projekts "{name}" aus Cyclotopus löschen? Der Ordner {path} auf der Festplatte bleibt unberührt.',btn_cancel:'Abbrechen',btn_delete_confirm:'Löschen',greet_morning:'Guten Morgen.',greet_afternoon:'Guten Tag.',greet_evening:'Guten Abend.',
         tab_home: 'Übersicht', tab_monitor: 'Aktiver Monitor', tab_voice: 'Sprachverlauf', tab_settings: 'Einstellungen',
         ui_lang: 'Oberflächensprache (i18n)', cfg_title: 'Einstellungen', cfg_cols: 'Standardspalten',
         cfg_font: 'Schriftgröße', col_1: '1 Spalte', col_2: '2 Spalten', cfg_voice_engine: 'Sprach-Engine', cfg_parakeet: 'Parakeet Ultra Modell (~706 MB)',
@@ -3755,6 +3782,7 @@
         badge_installed: 'Installiert', badge_not_found: 'Nicht gefunden', btn_copy: 'Kopieren', btn_delete: 'Löschen'
       },
       it: {
+        grp_projects:'Progetti',grp_work:'Lavoro',grp_agents:'Agenti',grp_history:'Cronologia',grp_system:'Sistema',btn_new_project:'+ Nuovo progetto',search_projects:'Cerca progetti',welcome_sub:'Inizia il tuo progetto qui. Scegli una cartella per cominciare; nulla gira fuori da un progetto.',btn_open_folder:'Apri cartella',btn_clone_github:'Clona da GitHub',recent_projects:'Progetti recenti',stack_ph:'Stack del progetto (es.: Node.js)',mcp_empty:'Nessun MCP trovato nelle configurazioni degli agenti.',del_project_title:'Elimina registro del progetto',del_project_body:'Eliminare il registro del progetto "{name}" da Cyclotopus? La cartella {path} su disco non sarà toccata.',btn_cancel:'Annulla',btn_delete_confirm:'Elimina',greet_morning:'Buongiorno.',greet_afternoon:'Buon pomeriggio.',greet_evening:'Buonasera.',
         tab_home: 'Cruscotto', tab_monitor: 'Monitor Attivo', tab_voice: 'Cronologia Voce', tab_settings: 'Impostazioni',
         ui_lang: 'Lingua interfaccia (i18n)', cfg_title: 'Impostazioni', cfg_cols: 'Colonne predefinite',
         cfg_font: 'Dimensione font', col_1: '1 Colonna', col_2: '2 Colonne', cfg_voice_engine: 'Motore vocale', cfg_parakeet: 'Modello Parakeet Ultra (~706 MB)',
@@ -3924,14 +3952,14 @@
     if (savedRp) document.getElementById('repoInput').value = savedRp;
     updateRepoBtnLabel();
     const hour = new Date().getHours();
-    document.getElementById('welcomeGreeting').textContent = hour < 12 ? 'Bom dia.' : (hour < 18 ? 'Boa tarde.' : 'Boa noite.');
+    document.getElementById('welcomeGreeting').textContent = t(hour < 12 ? 'greet_morning' : (hour < 18 ? 'greet_afternoon' : 'greet_evening'));
     loadProjects();
     fetch('/api/mcp').then(r => r.json()).then(data => {
       const box = document.getElementById('sidebarMCP');
       if (!box) return;
       box.innerHTML = '';
       if (!data.servers.length) {
-        box.innerHTML = '<div style="padding:4px 8px;color:#6b7280;">Nenhum MCP encontrado nas configurações dos agentes.</div>';
+        box.innerHTML = '<div style="padding:4px 8px;color:#6b7280;">' + t('mcp_empty') + '</div>';
         return;
       }
       data.servers.forEach(srv => {
