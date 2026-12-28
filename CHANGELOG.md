@@ -17,6 +17,7 @@ Todas as mudanças notáveis deste projeto serão documentadas neste arquivo, se
 - **Barra lateral cortada:** largura com box-sizing, sem transbordo horizontal, e recolher agora desloca o conteúdo junto.
 
 ### Alterado
+- **Avisos em toast:** todos os avisos do app viram toast no canto inferior, empilháveis, com entrada suave, 5 segundos e variante de erro em vermelho.
 - **Tela inicial:** imagem splash do Cyclotopus Deck acima da saudação, no lugar do logo.
 - **Tela inicial v2:** o app abre numa tela de boas-vindas sem projeto vinculado, como os chats de IA; nada roda fora de um projeto e a pasta do executável nunca é usada. Barra lateral com busca e recolhimento para ícones, abas Work/Code, Dashboard renomeado para Agentes, projetos recentes na abertura e exclusão do registro do projeto sem tocar a pasta no disco.
 
