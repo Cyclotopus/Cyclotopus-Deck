@@ -10,6 +10,7 @@ Todas as mudanças notáveis deste projeto serão documentadas neste arquivo, se
 - **Detalhes inspirados no Paperclip, sem virar clone:** pontinho colorido estável por projeto na barra lateral, seção Agentes na lateral com selo "live" em quem está trabalhando, no mesmo espírito do cronômetro do fluxo.
 
 ### Corrigido
+- **i18n e modal de confirmação:** textos novos da tela inicial, barra lateral, stack e MCPs agora passam pelo sistema de idiomas nos 6 idiomas, sem texto hardcoded; excluir projeto usa modal próprio no padrão do app, não o alerta do navegador.
 - **Barra lateral, segunda correção:** coluna flexível travada em 100% da largura, botões e campos sem transbordar, textos longos com reticências.
 - **Barra lateral sobreposta pelo conteúdo:** largura fixa travada, itens longos de MCPs e agentes com reticências, conteúdo sem invadir o menu.
 - **Barra lateral cortada:** largura com box-sizing, sem transbordo horizontal, e recolher agora desloca o conteúdo junto.
