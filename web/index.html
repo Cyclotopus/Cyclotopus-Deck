@@ -368,7 +368,7 @@
       width: 50%;
     }
 
-    #view-settings .setting-row > span:first-child {
+    #view-settings .setting-row>span:first-child {
       font-weight: 300;
       color: #ffffff;
     }
@@ -736,87 +736,307 @@
     }
 
     /* UX 2026-12-27: barra lateral esquerda + caixa de prompt estilo chat de IA */
-    body { padding: 20px 20px 20px 252px; }
+    body {
+      padding: 20px 20px 20px 252px;
+    }
+
     header {
-      position: fixed; left: 0; top: 0; bottom: 0; width: 232px;
-      flex-direction: column; align-items: stretch; justify-content: flex-start;
-      border-bottom: none; border-right: 1px solid #242933;
-      padding: 18px 14px; margin: 0; background: #101318; z-index: 50;
+      position: fixed;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 232px;
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: flex-start;
+      border-bottom: none;
+      border-right: 1px solid #242933;
+      padding: 18px 14px;
+      margin: 0;
+      background: #101318;
+      z-index: 50;
       overflow-y: auto;
     }
-    .header-left { justify-content: flex-start; }
-    .header-center { flex: none; justify-content: flex-start; }
-    .nav-tabs { flex-direction: column; align-items: stretch; width: 100%; }
-    .nav-tab { text-align: left; width: 100%; padding: 10px 12px; }
-    header .controls { margin-top: auto; }
-    header .controls button { width: 100%; text-align: left; }
-    #pendingPill { align-self: flex-start; }
-    @media (max-width: 860px) {
-      body { padding: 14px; }
-      header { position: static; width: auto; flex-direction: row; flex-wrap: wrap; border-right: none; border-bottom: 1px solid #242933; margin-bottom: 16px; }
-      .nav-tabs { flex-direction: row; flex-wrap: wrap; }
-      .nav-tab { width: auto; }
-    }
-    .prompt-box {
-      border-top: 1px solid #242933; padding: 12px;
-      display: flex; flex-direction: column; gap: 8px;
-    }
-    .prompt-box textarea {
-      width: 100%; resize: none; overflow-y: auto;
-      background: #181c23; color: #e4e6eb; border: 1px solid #2e3440;
-      border-radius: 8px; padding: 10px 12px;
-      min-height: 72px; max-height: 288px; line-height: 1.45;
-      font: inherit; font-size: 14px;
-    }
-    .prompt-box.expanded textarea { min-height: 46vh; max-height: 60vh; }
-    .prompt-toolbar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-    .prompt-toolbar .spacer { flex: 1; }
-    .prompt-count { font-size: 11px; color: #6b7280; font-family: 'PT Mono', monospace; }
-    .prompt-toggle { display: flex; align-items: center; gap: 4px; font-size: 12px; white-space: nowrap; cursor: pointer; }
 
-    .nav-group {
-      background: none; border: none; color: #6b7280; cursor: pointer;
-      font-size: 11px; font-weight: 700; letter-spacing: 0.08em;
-      text-transform: uppercase; text-align: left; padding: 12px 4px 2px;
+    .header-left {
+      justify-content: flex-start;
+    }
+
+    .header-center {
+      flex: none;
+      justify-content: flex-start;
+    }
+
+    .nav-tabs {
+      flex-direction: column;
+      align-items: stretch;
       width: 100%;
     }
-    .nav-group::after { content: ' ▾'; }
-    .nav-group.collapsed::after { content: ' ▸'; }
-    @media (max-width: 860px) { .nav-group { display: none; } }
 
-    body.sidebar-collapsed .nav-tab span, body.sidebar-collapsed .nav-group,
-    body.sidebar-collapsed #projectList, body.sidebar-collapsed #projectSearch,
-    body.sidebar-collapsed .brand-name { display: none !important; }
-    header, header * { box-sizing: border-box; min-width: 0; }
-    header { overflow-x: hidden; }
-    .nav-tabs > * { max-width: 100%; }
-    body.sidebar-collapsed header { width: 64px; padding: 18px 8px; }
-    body.sidebar-collapsed { padding-left: 84px; }
-    header { width: 232px !important; max-width: 232px; }
-    body.sidebar-collapsed header { width: 64px !important; max-width: 64px; }
-    header .nav-tabs, header .nav-tab, header input, header button { max-width: 100%; }
-    #sidebarMCP > div, #sidebarAgents > div { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    main, .view { max-width: 100%; }
+    .nav-tab {
+      text-align: left;
+      width: 100%;
+      padding: 10px 12px;
+    }
+
+    header .controls {
+      margin-top: auto;
+    }
+
+    header .controls button {
+      width: 100%;
+      text-align: left;
+    }
+
+    #pendingPill {
+      align-self: flex-start;
+    }
+
+    @media (max-width: 860px) {
+      body {
+        padding: 14px;
+      }
+
+      header {
+        position: static;
+        width: auto;
+        flex-direction: row;
+        flex-wrap: wrap;
+        border-right: none;
+        border-bottom: 1px solid #242933;
+        margin-bottom: 16px;
+      }
+
+      .nav-tabs {
+        flex-direction: row;
+        flex-wrap: wrap;
+      }
+
+      .nav-tab {
+        width: auto;
+      }
+    }
+
+    .prompt-box {
+      border-top: 1px solid #242933;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .prompt-box textarea {
+      width: 100%;
+      resize: none;
+      overflow-y: auto;
+      background: #181c23;
+      color: #e4e6eb;
+      border: 1px solid #2e3440;
+      border-radius: 8px;
+      padding: 10px 12px;
+      min-height: 72px;
+      max-height: 288px;
+      line-height: 1.45;
+      font: inherit;
+      font-size: 14px;
+    }
+
+    .prompt-box.expanded textarea {
+      min-height: 46vh;
+      max-height: 60vh;
+    }
+
+    .prompt-toolbar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .prompt-toolbar .spacer {
+      flex: 1;
+    }
+
+    .prompt-count {
+      font-size: 11px;
+      color: #6b7280;
+      font-family: 'PT Mono', monospace;
+    }
+
+    .prompt-toggle {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .nav-group {
+      background: none;
+      border: none;
+      color: #6b7280;
+      cursor: pointer;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-align: left;
+      padding: 12px 4px 2px;
+      width: 100%;
+    }
+
+    .nav-group::after {
+      content: ' ▾';
+    }
+
+    .nav-group.collapsed::after {
+      content: ' ▸';
+    }
+
+    @media (max-width: 860px) {
+      .nav-group {
+        display: none;
+      }
+    }
+
+    body.sidebar-collapsed .nav-tab span,
+    body.sidebar-collapsed .nav-group,
+    body.sidebar-collapsed #projectList,
+    body.sidebar-collapsed #projectSearch,
+    body.sidebar-collapsed .brand-name {
+      display: none !important;
+    }
+
+    header,
+    header * {
+      box-sizing: border-box;
+      min-width: 0;
+    }
+
+    header {
+      overflow-x: hidden;
+    }
+
+    .nav-tabs>* {
+      max-width: 100%;
+    }
+
+    body.sidebar-collapsed header {
+      width: 64px;
+      padding: 18px 8px;
+    }
+
+    body.sidebar-collapsed {
+      padding-left: 84px;
+    }
+
+    header {
+      width: 232px !important;
+      max-width: 232px;
+    }
+
+    body.sidebar-collapsed header {
+      width: 64px !important;
+      max-width: 64px;
+    }
+
+    header .nav-tabs,
+    header .nav-tab,
+    header input,
+    header button {
+      max-width: 100%;
+    }
+
+    #sidebarMCP>div,
+    #sidebarAgents>div {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    main,
+    .view {
+      max-width: 100%;
+    }
+
     /* sidebar definitiva: coluna estreita, nada transborda */
-    header { display: flex; flex-direction: column; }
-    header .nav-tabs { display: flex; flex-direction: column; flex-wrap: nowrap; width: 100%; }
-    header .nav-tabs > *, header .header-left, header .header-center { width: 100%; max-width: 100%; }
-    header input { width: 100%; }
-    header button { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    #projectList > div { max-width: 100%; }
-    #projectList button { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    body.sidebar-collapsed .work-code, body.sidebar-collapsed #sidebarAgents,
-    body.sidebar-collapsed #sidebarMCP { display: none !important; }
-    .work-code { display:flex; gap:4px; background:#101318; border:1px solid #242933; border-radius:8px; padding:3px; }
-    .work-code button { flex:1; border:none; background:transparent; padding:6px 0; font-size:13px; }
-    .work-code button.active { background:#1f2937; color:#fff; font-weight:600; border-radius:6px; }
+    header {
+      display: flex;
+      flex-direction: row;
+    }
+
+    header .nav-tabs {
+      display: flex;
+      flex-direction: column;
+      flex-wrap: nowrap;
+      width: 100%;
+    }
+
+    header .nav-tabs>*,
+    header .header-left,
+    header .header-center {
+      width: 100%;
+      max-width: 100%;
+    }
+
+    header input {
+      width: 100%;
+    }
+
+    header button {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    #projectList>div {
+      max-width: 100%;
+    }
+
+    #projectList button {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    body.sidebar-collapsed .work-code,
+    body.sidebar-collapsed #sidebarAgents,
+    body.sidebar-collapsed #sidebarMCP {
+      display: none !important;
+    }
+
+    .work-code {
+      display: flex;
+      gap: 4px;
+      background: #101318;
+      border: 1px solid #242933;
+      border-radius: 8px;
+      padding: 3px;
+    }
+
+    .work-code button {
+      flex: 1;
+      border: none;
+      background: transparent;
+      padding: 6px 0;
+      font-size: 13px;
+    }
+
+    .work-code button.active {
+      background: #1f2937;
+      color: #fff;
+      font-weight: 600;
+      border-radius: 6px;
+    }
   </style>
 </head>
 
 <body>
   <header>
     <div class="header-left">
-      <div id="brand-logo" onclick="switchView('home')" style="display:flex;align-items:center;gap:10px;cursor:pointer;">
+      <div id="brand-logo" onclick="switchView('home')"
+        style="display:flex;align-items:center;gap:10px;cursor:pointer;">
         <img src="/assets/-cyclotopus-brand-logo.svg" width="180" alt="Cyclotopus Deck"
           style="filter: brightness(0) invert(1); object-fit: contain; height: auto;" />
       </div>
@@ -825,7 +1045,8 @@
       <div class="nav-tabs">
         <div style="display:flex;gap:6px;">
           <input id="projectSearch" placeholder="Pesquisar projetos" style="flex:1;" oninput="renderProjects()" />
-          <button onclick="document.body.classList.toggle('sidebar-collapsed')" title="Recolher ou expandir a barra lateral">⇤</button>
+          <button onclick="document.body.classList.toggle('sidebar-collapsed')"
+            title="Recolher ou expandir a barra lateral">⇤</button>
         </div>
         <div class="work-code">
           <button id="modeWork" class="active" onclick="setWorkCode('work')">Work</button>
@@ -833,7 +1054,8 @@
         </div>
         <div class="nav-group" style="cursor:default;">Projetos</div>
         <div id="projectList" style="display:flex;flex-direction:column;gap:4px;"></div>
-        <button class="nav-tab" onclick="openRepoModal()" title="Abrir uma pasta existente ou clonar um repositório como projeto">+ Novo projeto</button>
+        <button class="nav-tab" onclick="openRepoModal()"
+          title="Abrir uma pasta existente ou clonar um repositório como projeto">+ Novo projeto</button>
         <button class="nav-group" onclick="toggleNavGroup(this)">Trabalho</button>
         <button class="nav-tab active" id="tab-home" onclick="switchView('home')"><img src="/assets/gauge.svg"
             width="15" height="15" alt="" style="filter: invert(1); vertical-align: -2px; margin-right: 5px;" /><span
@@ -842,9 +1064,11 @@
             height="15" alt="" style="filter: invert(1); vertical-align: -2px; margin-right: 5px;" /><span
             data-i18n="tab_monitor">Monitor Ativo</span> (<span id="activeCount">0</span>)</button>
         <button class="nav-tab" id="tab-chat" onclick="switchView('chat')"><img src="/assets/pencil-line.svg" width="15"
-            height="15" alt="" style="filter: invert(1); vertical-align: -2px; margin-right: 5px;" /><span>Chat</span></button>
+            height="15" alt=""
+            style="filter: invert(1); vertical-align: -2px; margin-right: 5px;" /><span>Chat</span></button>
         <button class="nav-tab" id="tab-flow" onclick="switchView('flow')"><img src="/assets/play.svg" width="15"
-            height="15" alt="" style="filter: invert(1); vertical-align: -2px; margin-right: 5px;" /><span>Fluxo (Pipeline)</span></button>
+            height="15" alt="" style="filter: invert(1); vertical-align: -2px; margin-right: 5px;" /><span>Fluxo
+            (Pipeline)</span></button>
         <div class="nav-group" style="cursor:default;">Agentes</div>
         <div id="sidebarAgents" style="display:flex;flex-direction:column;gap:2px;font-size:13px;"></div>
         <div class="nav-group" style="cursor:default;">MCPs</div>
@@ -871,30 +1095,45 @@
   <div id="projectHeader" style="display:none;align-items:baseline;gap:12px;padding:10px 4px 0;">
     <span id="projectHeaderName" style="font-size:18px;font-weight:700;"></span>
     <span id="projectHeaderPath" style="font-size:12px;color:#6b7280;"></span>
-    <input id="projectStackInput" list="stackOptions" placeholder="Stack do projeto (ex.: Node.js)" title="A equipe inteira vira especialista nesta stack em todas as etapas do fluxo" style="max-width:240px;" onchange="saveProjectStack(this.value)" />
+    <input id="projectStackInput" list="stackOptions" placeholder="Stack do projeto (ex.: Node.js)"
+      title="A equipe inteira vira especialista nesta stack em todas as etapas do fluxo" style="max-width:240px;"
+      onchange="saveProjectStack(this.value)" />
     <datalist id="stackOptions">
-      <option value="Node.js / TypeScript"></option><option value="Go"></option>
-      <option value="PHP"></option><option value="Python"></option>
-      <option value="Rust"></option><option value="Java"></option>
-      <option value="Ruby"></option><option value="Elixir"></option>
+      <option value="Node.js / TypeScript"></option>
+      <option value="Go"></option>
+      <option value="PHP"></option>
+      <option value="Python"></option>
+      <option value="Rust"></option>
+      <option value="Java"></option>
+      <option value="Ruby"></option>
+      <option value="Elixir"></option>
     </datalist>
   </div>
-  <div id="welcomeOverlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.7);z-index:60;align-items:center;justify-content:center;">
-    <div style="background:#14171d;border:1px solid #242933;border-radius:12px;padding:32px;max-width:520px;width:92%;text-align:center;">
+  <div id="welcomeOverlay"
+    style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.7);z-index:60;align-items:center;justify-content:center;">
+    <div
+      style="background:#14171d;border:1px solid #242933;border-radius:12px;padding:32px;max-width:520px;width:92%;text-align:center;">
       <h2 style="margin:0 0 8px;">Bem-vindo ao Cyclotopus Deck</h2>
-      <p style="color:#9ca3af;font-size:14px;line-height:1.6;">Tudo aqui vive dentro de um projeto: agentes, fluxo, conversas e histórico. Comece abrindo a pasta de um projeto ou clonando um repositório.</p>
+      <p style="color:#9ca3af;font-size:14px;line-height:1.6;">Tudo aqui vive dentro de um projeto: agentes, fluxo,
+        conversas e histórico. Comece abrindo a pasta de um projeto ou clonando um repositório.</p>
       <div style="display:flex;gap:10px;justify-content:center;margin-top:18px;flex-wrap:wrap;">
-        <button class="primary" onclick="document.getElementById('welcomeOverlay').style.display='none';openRepoModal();">Abrir pasta do projeto</button>
-        <button onclick="document.getElementById('welcomeOverlay').style.display='none';openRepoModal();toggleRepoMode('github');">Clonar do GitHub</button>
+        <button class="primary"
+          onclick="document.getElementById('welcomeOverlay').style.display='none';openRepoModal();">Abrir pasta do
+          projeto</button>
+        <button
+          onclick="document.getElementById('welcomeOverlay').style.display='none';openRepoModal();toggleRepoMode('github');">Clonar
+          do GitHub</button>
       </div>
     </div>
   </div>
   <div id="toast" class="toast"></div>
 
   <section id="view-welcome" style="display:none;text-align:center;padding:8vh 20px;">
-    <img src="/assets/CyclotopusDeck-Splash.webp" alt="Cyclotopus Deck" style="width:min(560px,92%);max-height:420px;border-radius:16px;object-fit:cover;mix-blend-mode:lighten;" />
+    <img src="/assets/CyclotopusDeck-Splash.webp" alt="Cyclotopus Deck"
+      style="width:min(560px,92%);max-height:420px;border-radius:16px;object-fit:cover;mix-blend-mode:lighten;" />
     <h1 id="welcomeGreeting" style="margin:16px 0 6px;">Boa noite.</h1>
-    <p style="color:#9ca3af;font-size:15px;">Inicie por aqui o seu projeto. Escolha uma pasta para começar; nada roda fora de um projeto.</p>
+    <p style="color:#9ca3af;font-size:15px;">Inicie por aqui o seu projeto. Escolha uma pasta para começar; nada roda
+      fora de um projeto.</p>
     <div style="display:flex;gap:10px;justify-content:center;margin:22px 0;flex-wrap:wrap;">
       <button class="primary" onclick="openRepoModal()">Abrir pasta</button>
       <button onclick="openRepoModal();toggleRepoMode('github');">Clonar do GitHub</button>
@@ -919,8 +1158,10 @@
       <summary id="missingSummary">Não encontrados no PATH (0)</summary>
       <div id="catalogMissing" class="catalog-grid"></div>
     </details>
-    <div style="display:flex;align-items:center;gap:6px;margin-top:20px;font-family:'PT Mono',monospace;font-size:12px;color:#9ca3af;">
-      <img src="/assets/warning.svg" width="14" height="14" alt="!" style="filter: brightness(0) saturate(100%) invert(82%) sepia(43%) saturate(1000%) hue-rotate(358deg) brightness(102%) contrast(98%); flex-shrink: 0;" />
+    <div
+      style="display:flex;align-items:center;gap:6px;margin-top:20px;font-family:'PT Mono',monospace;font-size:12px;color:#9ca3af;">
+      <img src="/assets/warning.svg" width="14" height="14" alt="!"
+        style="filter: brightness(0) saturate(100%) invert(82%) sepia(43%) saturate(1000%) hue-rotate(358deg) brightness(102%) contrast(98%); flex-shrink: 0;" />
       <span data-i18n="home_auth_note">Agente instalado, mas sem autenticação ou chave de API configurada.</span>
     </div>
   </section>
@@ -946,7 +1187,8 @@
     </div>
     <div id="grid" class="grid"></div>
     <div id="empty" class="empty" style="display:none;text-align:center;margin:80px auto;max-width:460px;">
-      <img src="/assets/warning.svg" width="32" height="32" alt="" style="filter: brightness(0) saturate(100%) invert(82%) sepia(43%) saturate(1000%) hue-rotate(358deg) brightness(102%) contrast(98%); opacity: 0.9; margin-bottom: 12px;" />
+      <img src="/assets/warning.svg" width="32" height="32" alt=""
+        style="filter: brightness(0) saturate(100%) invert(82%) sepia(43%) saturate(1000%) hue-rotate(358deg) brightness(102%) contrast(98%); opacity: 0.9; margin-bottom: 12px;" />
       <div data-i18n="mon_empty">Nenhuma sessão ativa. Volte para a Home e clique em "Iniciar Agente".</div>
     </div>
   </section>
@@ -977,24 +1219,31 @@
   <!-- CHAT -->
   <section id="view-chat" style="display:none;">
     <div style="display:flex;gap:16px;height:calc(100vh - 40px);">
-      <aside style="width:260px;background:#14171d;border:1px solid #242933;border-radius:8px;padding:12px;display:flex;flex-direction:column;gap:10px;">
+      <aside
+        style="width:260px;background:#14171d;border:1px solid #242933;border-radius:8px;padding:12px;display:flex;flex-direction:column;gap:10px;">
         <button class="primary" onclick="newChatConversation()" style="width:100%;">+ Nova Conversa</button>
         <div id="chatConvList" style="flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:6px;"></div>
       </aside>
-      <div style="flex:1;background:#14171d;border:1px solid #242933;border-radius:8px;display:flex;flex-direction:column;overflow:hidden;">
-        <div id="chatHeader" style="padding:12px 16px;border-bottom:1px solid #242933;display:flex;align-items:center;gap:10px;font-weight:600;">
+      <div
+        style="flex:1;background:#14171d;border:1px solid #242933;border-radius:8px;display:flex;flex-direction:column;overflow:hidden;">
+        <div id="chatHeader"
+          style="padding:12px 16px;border-bottom:1px solid #242933;display:flex;align-items:center;gap:10px;font-weight:600;">
           <div id="chatHeaderTitle" style="display:flex;align-items:center;gap:10px;">Chat</div>
           <span style="flex:1;"></span>
           <button onclick="exportChat('md')" title="Exportar esta conversa em Markdown">Exportar .MD</button>
           <button onclick="exportChat('json')" title="Exportar esta conversa em JSON">Exportar .JSON</button>
         </div>
-        <div id="chatMessages" style="flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px;"></div>
+        <div id="chatMessages" style="flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px;">
+        </div>
         <div class="prompt-box" id="chatPromptBox">
-          <textarea id="chatInput" rows="3" placeholder="Digite sua mensagem para o agente. Enter envia, Shift+Enter quebra a linha."
+          <textarea id="chatInput" rows="3"
+            placeholder="Digite sua mensagem para o agente. Enter envia, Shift+Enter quebra a linha."
             onkeydown="promptKeydown(event, sendChatMessage)" oninput="promptInput(this, 'chatCount')"></textarea>
           <div class="prompt-toolbar">
             <select id="chatAgentSelect" onchange="selectChatAgent(this.value)" style="max-width:210px;"></select>
-            <label class="prompt-toggle" title="Modo autônomo: o agente roda sem pedir permissão nas ferramentas. Use só em pasta que você confia."><input type="checkbox" id="chatAutonomous"> Autônomo</label>
+            <label class="prompt-toggle"
+              title="Modo autônomo: o agente roda sem pedir permissão nas ferramentas. Use só em pasta que você confia."><input
+                type="checkbox" id="chatAutonomous"> Autônomo</label>
             <span class="spacer"></span>
             <span class="prompt-count" id="chatCount">0</span>
             <button onclick="togglePromptExpand('chatPromptBox')" title="Expandir a caixa de prompt">Expandir</button>
@@ -1007,8 +1256,10 @@
 
   <!-- FLUXO (PIPELINE) -->
   <section id="view-flow" style="display:none;">
-    <div style="background:#14171d;border:1px solid #242933;border-radius:8px;display:flex;flex-direction:column;height:calc(100vh - 40px);overflow:hidden;">
-      <div style="padding:12px 16px;border-bottom:1px solid #242933;display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:600;">
+    <div
+      style="background:#14171d;border:1px solid #242933;border-radius:8px;display:flex;flex-direction:column;height:calc(100vh - 40px);overflow:hidden;">
+      <div
+        style="padding:12px 16px;border-bottom:1px solid #242933;display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:600;">
         <span>Fluxo Multi-Agente (Pipeline)</span>
         <div style="display:flex;gap:8px;">
           <button onclick="exportFlow('md')" title="Exportar o resultado do fluxo em Markdown">Exportar .MD</button>
@@ -1018,18 +1269,27 @@
         </div>
       </div>
       <div style="flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:16px;">
-        <div id="flowTask" style="display:none;background:#101318;border:1px solid #2e3440;border-left:3px solid #3fb950;border-radius:8px;padding:12px 14px;white-space:pre-wrap;font-size:13px;line-height:1.5;"></div>
-        <div id="flowSummary" style="display:none;background:#101318;border:1px solid #2e3440;border-radius:8px;padding:12px 14px;font-size:13px;font-weight:600;"></div>
+        <div id="flowTask"
+          style="display:none;background:#101318;border:1px solid #2e3440;border-left:3px solid #3fb950;border-radius:8px;padding:12px 14px;white-space:pre-wrap;font-size:13px;line-height:1.5;">
+        </div>
+        <div id="flowSummary"
+          style="display:none;background:#101318;border:1px solid #2e3440;border-radius:8px;padding:12px 14px;font-size:13px;font-weight:600;">
+        </div>
         <div id="flowNodes" style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;"></div>
         <div id="flowResults" style="display:flex;flex-direction:column;gap:10px;"></div>
         <div id="flowHistory"></div>
       </div>
       <div class="prompt-box" id="flowPromptBox">
-        <textarea id="flowInput" rows="3" placeholder="Descreva a tarefa do projeto para executar no fluxo, com todos os detalhes. Enter inicia, Shift+Enter quebra a linha."
+        <textarea id="flowInput" rows="3"
+          placeholder="Descreva a tarefa do projeto para executar no fluxo, com todos os detalhes. Enter inicia, Shift+Enter quebra a linha."
           onkeydown="promptKeydown(event, runFlowPipeline)" oninput="promptInput(this, 'flowCount')"></textarea>
         <div class="prompt-toolbar">
-          <label class="prompt-toggle" title="Se uma etapa falhar (sem crédito, limite, login), registra o erro e segue para a próxima em vez de parar o fluxo."><input type="checkbox" id="flowContinueOnError" checked> Continuar se etapa falhar</label>
-          <label class="prompt-toggle" title="Modo autônomo: os agentes rodam sem pedir permissão nas ferramentas. Use só em pasta que você confia."><input type="checkbox" id="flowAutonomous"> Autônomo</label>
+          <label class="prompt-toggle"
+            title="Se uma etapa falhar (sem crédito, limite, login), registra o erro e segue para a próxima em vez de parar o fluxo."><input
+              type="checkbox" id="flowContinueOnError" checked> Continuar se etapa falhar</label>
+          <label class="prompt-toggle"
+            title="Modo autônomo: os agentes rodam sem pedir permissão nas ferramentas. Use só em pasta que você confia."><input
+              type="checkbox" id="flowAutonomous"> Autônomo</label>
           <span class="spacer"></span>
           <span class="prompt-count" id="flowCount">0</span>
           <button onclick="togglePromptExpand('flowPromptBox')" title="Expandir a caixa de prompt">Expandir</button>
@@ -1137,7 +1397,9 @@
           <button onclick="clearSystemLogs()">Limpar</button>
         </div>
       </div>
-      <div id="logsConsole" style="display:none;background:#090b0f;border:1px solid #242933;border-radius:6px;padding:12px;height:220px;overflow-y:auto;font-family:'PT Mono',monospace;font-size:12px;line-height:1.5;white-space:pre-wrap;"></div>
+      <div id="logsConsole"
+        style="display:none;background:#090b0f;border:1px solid #242933;border-radius:6px;padding:12px;height:220px;overflow-y:auto;font-family:'PT Mono',monospace;font-size:12px;line-height:1.5;white-space:pre-wrap;">
+      </div>
     </div>
 
     <div class="settings-box" style="margin:20px auto 0;border-color:#6e2b2f;">
@@ -1217,13 +1479,15 @@
         <div style="display:flex;flex-direction:column;gap:8px;">
           <label style="font-size:12px;color:#9ca3af;" data-i18n="repo_local_lbl">Pasta local</label>
           <div style="display:flex;gap:8px;">
-            <input id="workdirInput" class="path-input" style="flex:1;" data-i18n-placeholder="repo_path_ph" placeholder="/caminho/do/projeto" />
+            <input id="workdirInput" class="path-input" style="flex:1;" data-i18n-placeholder="repo_path_ph"
+              placeholder="/caminho/do/projeto" />
             <button onclick="pickFolder()">📁 Finder</button>
           </div>
         </div>
         <div style="display:flex;flex-direction:column;gap:8px;">
           <label style="font-size:12px;color:#9ca3af;" data-i18n="repo_name_lbl">Nome do projeto (opcional)</label>
-          <input id="repoInput" class="repo-input" style="width:100%;" data-i18n-placeholder="repo_name_ph" placeholder="meu-projeto" />
+          <input id="repoInput" class="repo-input" style="width:100%;" data-i18n-placeholder="repo_name_ph"
+            placeholder="meu-projeto" />
         </div>
         <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px;">
           <button onclick="toggleRepoMode('github')" style="display:flex;align-items:center;gap:6px;">
@@ -1240,7 +1504,8 @@
         <div style="display:flex;flex-direction:column;gap:8px;">
           <label style="font-size:12px;color:#9ca3af;" data-i18n="repo_gh_url">URL do repositório GitHub</label>
           <input id="cloneUrlInput" style="width:100%;" placeholder="https://github.com/usuario/repo" />
-          <label style="font-size:12px;color:#9ca3af;">Clonar dentro desta pasta (vazio usa a pasta interna do Cyclotopus)</label>
+          <label style="font-size:12px;color:#9ca3af;">Clonar dentro desta pasta (vazio usa a pasta interna do
+            Cyclotopus)</label>
           <input id="cloneDestInput" style="width:100%;" placeholder="/Users/voce/Projetos" />
         </div>
         <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px;">
@@ -1448,7 +1713,7 @@
       try {
         const res = await fetch('/api/skills');
         if (res.ok) allSkills = await res.json();
-      } catch {}
+      } catch { }
       return allSkills;
     }
 
@@ -3556,7 +3821,7 @@
           else flowResults.push(stepRes);
           saveFlowResults();
           if (chatMode === 'flow') renderFlow();
-        } catch {}
+        } catch { }
       } else if (e.data.startsWith('pty:')) {
         const rest = e.data.slice(4);
         const idx = rest.indexOf(':');
@@ -3667,7 +3932,7 @@
         row.textContent = `${srv.name} · @${srv.agent}`;
         box.appendChild(row);
       });
-    }).catch(() => {});
+    }).catch(() => { });
     const savedView = localStorage.getItem('cockpit_active_view') || 'home';
     if (savedView !== 'home') switchView(savedView);
     refreshParakeetStatus();
