@@ -1046,7 +1046,7 @@
         <div style="display:flex;gap:6px;">
           <input id="projectSearch" data-i18n-placeholder="search_projects" placeholder="Pesquisar projetos" style="flex:1;" oninput="renderProjects()" />
           <button onclick="document.body.classList.toggle('sidebar-collapsed')"
-            title="Recolher ou expandir a barra lateral">⇤</button>
+            data-i18n-title="title_collapse" title="Recolher ou expandir a barra lateral">⇤</button>
         </div>
         <div class="work-code">
           <button id="modeWork" class="active" onclick="setWorkCode('work')">Work</button>
@@ -1055,7 +1055,7 @@
         <div class="nav-group" style="cursor:default;" data-i18n="grp_projects">Projetos</div>
         <div id="projectList" style="display:flex;flex-direction:column;gap:4px;"></div>
         <button class="nav-tab" onclick="openRepoModal()"
-          title="Abrir uma pasta existente ou clonar um repositório como projeto" data-i18n="btn_new_project">+ Novo projeto</button>
+          data-i18n-title="title_new_project" title="Abrir uma pasta existente ou clonar um repositório como projeto" data-i18n="btn_new_project">+ Novo projeto</button>
         <button class="nav-group" onclick="toggleNavGroup(this)" data-i18n="grp_work">Trabalho</button>
         <button class="nav-tab active" id="tab-home" onclick="switchView('home')"><img src="/assets/gauge.svg"
             width="15" height="15" alt="" style="filter: invert(1); vertical-align: -2px; margin-right: 5px;" /><span
@@ -1085,7 +1085,7 @@
       <span id="pendingPill" class="pill warn" style="display:none;">0 aprovações</span>
     </div>
     <div class="controls">
-      <button id="repoBtn" onclick="openRepoModal()" title="Selecionar pasta local ou clonar repositório GitHub"><img
+      <button id="repoBtn" onclick="openRepoModal()" data-i18n-title="title_repo" title="Selecionar pasta local ou clonar repositório GitHub"><img
           src="/assets/folders.svg" width="15" height="15" alt=""
           style="filter: invert(1); vertical-align: -2px; margin-right: 5px;" /><span data-i18n="btn_repo">Repositório /
           Pasta</span></button>
@@ -1096,7 +1096,7 @@
     <span id="projectHeaderName" style="font-size:18px;font-weight:700;"></span>
     <span id="projectHeaderPath" style="font-size:12px;color:#6b7280;"></span>
     <input id="projectStackInput" list="stackOptions" data-i18n-placeholder="stack_ph" placeholder="Stack do projeto (ex.: Node.js)"
-      title="A equipe inteira vira especialista nesta stack em todas as etapas do fluxo" style="max-width:240px;"
+      data-i18n-title="title_stack" title="A equipe inteira vira especialista nesta stack em todas as etapas do fluxo" style="max-width:240px;"
       onchange="saveProjectStack(this.value)" />
     <datalist id="stackOptions">
       <option value="Node.js / TypeScript"></option>
@@ -1170,7 +1170,7 @@
   <!-- MONITOR ATIVO -->
   <section id="view-monitor" style="display:none;">
     <div style="position:relative;display:flex;justify-content:center;align-items:center;margin-bottom:20px;">
-      <button onclick="switchView('home')" title="Voltar para Home"
+      <button onclick="switchView('home')" data-i18n-title="title_home" title="Voltar para Home"
         style="position:absolute;left:0;padding:8px 10px;display:inline-flex;align-items:center;justify-content:center;"><img
           src="/assets/caret-left.svg" width="16" height="16" alt="Voltar" style="filter: invert(1);" /></button>
       <div id="maestroBox" class="maestro-box" onmousedown="focusMaestro()" style="width:100%;max-width:720px;">
@@ -1179,7 +1179,7 @@
         </select>
         <input id="maestroInput" style="flex:1;border:none;background:transparent;" data-i18n-placeholder="maestro_ph"
           placeholder="Maestro: digite a ordem (Enter para enviar)" onkeydown="if(event.key==='Enter') sendMaestro()" />
-        <button id="maestroVoiceBtn" onclick="toggleVoice('__maestro__')" title="Ditar no Maestro"
+        <button id="maestroVoiceBtn" onclick="toggleVoice('__maestro__')" data-i18n-title="title_dictate" title="Ditar no Maestro"
           style="display:flex;align-items:center;padding:6px 8px;">
           <img src="/assets/microphone.svg" width="16" height="16" alt="Ditar" style="filter: invert(1);" />
         </button>
@@ -1231,8 +1231,8 @@
           style="padding:12px 16px;border-bottom:1px solid #242933;display:flex;align-items:center;gap:10px;font-weight:600;">
           <div id="chatHeaderTitle" style="display:flex;align-items:center;gap:10px;">Chat</div>
           <span style="flex:1;"></span>
-          <button onclick="exportChat('md')" title="Exportar esta conversa em Markdown">Exportar .MD</button>
-          <button onclick="exportChat('json')" title="Exportar esta conversa em JSON">Exportar .JSON</button>
+          <button onclick="exportChat('md')" data-i18n-title="title_export_md" title="Exportar esta conversa em Markdown">Exportar .MD</button>
+          <button onclick="exportChat('json')" data-i18n-title="title_export_json" title="Exportar esta conversa em JSON">Exportar .JSON</button>
         </div>
         <div id="chatMessages" style="flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px;">
         </div>
@@ -1243,11 +1243,11 @@
           <div class="prompt-toolbar">
             <select id="chatAgentSelect" onchange="selectChatAgent(this.value)" style="max-width:210px;"></select>
             <label class="prompt-toggle"
-              title="Modo autônomo: o agente roda sem pedir permissão nas ferramentas. Use só em pasta que você confia."><input
+              data-i18n-title="title_autonomous" title="Modo autônomo: o agente roda sem pedir permissão nas ferramentas. Use só em pasta que você confia."><input
                 type="checkbox" id="chatAutonomous"> Autônomo</label>
             <span class="spacer"></span>
             <span class="prompt-count" id="chatCount">0</span>
-            <button onclick="togglePromptExpand('chatPromptBox')" title="Expandir a caixa de prompt">Expandir</button>
+            <button onclick="togglePromptExpand('chatPromptBox')" data-i18n-title="title_expand" title="Expandir a caixa de prompt">Expandir</button>
             <button id="chatSendBtn" class="primary" onclick="sendChatMessage()" data-i18n="btn_send">Enviar</button>
           </div>
         </div>
@@ -1263,8 +1263,8 @@
         style="padding:12px 16px;border-bottom:1px solid #242933;display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:600;">
         <span>Fluxo Multi-Agente (Pipeline)</span>
         <div style="display:flex;gap:8px;">
-          <button onclick="exportFlow('md')" title="Exportar o resultado do fluxo em Markdown">Exportar .MD</button>
-          <button onclick="exportFlow('json')" title="Exportar o resultado do fluxo em JSON">Exportar .JSON</button>
+          <button onclick="exportFlow('md')" data-i18n-title="title_export_flow_md" title="Exportar o resultado do fluxo em Markdown">Exportar .MD</button>
+          <button onclick="exportFlow('json')" data-i18n-title="title_export_flow_json" title="Exportar o resultado do fluxo em JSON">Exportar .JSON</button>
           <button onclick="openSkillsModal()">Gerenciar Skills</button>
           <button onclick="addFlowStep()">+ Adicionar Etapa</button>
         </div>
@@ -1286,14 +1286,14 @@
           onkeydown="promptKeydown(event, runFlowPipeline)" oninput="promptInput(this, 'flowCount')"></textarea>
         <div class="prompt-toolbar">
           <label class="prompt-toggle"
-            title="Se uma etapa falhar (sem crédito, limite, login), registra o erro e segue para a próxima em vez de parar o fluxo."><input
+            data-i18n-title="title_continue" title="Se uma etapa falhar (sem crédito, limite, login), registra o erro e segue para a próxima em vez de parar o fluxo."><input
               type="checkbox" id="flowContinueOnError" checked> Continuar se etapa falhar</label>
           <label class="prompt-toggle"
-            title="Modo autônomo: os agentes rodam sem pedir permissão nas ferramentas. Use só em pasta que você confia."><input
+            data-i18n-title="title_autonomous" title="Modo autônomo: os agentes rodam sem pedir permissão nas ferramentas. Use só em pasta que você confia."><input
               type="checkbox" id="flowAutonomous"> Autônomo</label>
           <span class="spacer"></span>
           <span class="prompt-count" id="flowCount">0</span>
-          <button onclick="togglePromptExpand('flowPromptBox')" title="Expandir a caixa de prompt">Expandir</button>
+          <button onclick="togglePromptExpand('flowPromptBox')" data-i18n-title="title_expand" title="Expandir a caixa de prompt">Expandir</button>
           <button class="primary" onclick="runFlowPipeline()" data-i18n="btn_send">Enviar</button>
         </div>
       </div>
@@ -1371,7 +1371,7 @@
           <span id="voiceKeyDisplay" class="pill" style="padding:10px 20px;">Alt + Space</span>
           <button id="recordKeyBtn" data-i18n="btn_record_key" onclick="startRecordVoiceKey()"
             style="display:none;">Gravar Atalho</button>
-          <button id="clearKeyBtn" onclick="clearVoiceKey()" title="Remover atalho" style="padding:6px 8px;"><img
+          <button id="clearKeyBtn" onclick="clearVoiceKey()" data-i18n-title="title_remove_key" title="Remover atalho" style="padding:6px 8px;"><img
               src="/assets/trash.svg" width="14" height="14" alt=""
               style="filter:invert(1);vertical-align:-2px;" /></button>
         </div>
@@ -1474,8 +1474,9 @@
     <div class="modal-box" style="width:480px;">
       <div style="display:flex;justify-content:space-between;align-items:center;">
         <h2 style="margin:0;" data-i18n="repo_modal_title">Repositório / Pasta do Projeto</h2>
-        <button onclick="closeRepoModal()" title="Fechar" style="padding:4px 10px;">✕</button>
+        <button onclick="closeRepoModal()" data-i18n-title="title_close" title="Fechar" style="padding:4px 10px;">✕</button>
       </div>
+      <input type="hidden" id="repoInput" />
       <div id="repoLocalSection" style="display:flex;flex-direction:column;gap:12px;">
         <div style="display:flex;flex-direction:column;gap:8px;">
           <label style="font-size:12px;color:#9ca3af;" data-i18n="repo_local_lbl">Pasta local</label>
@@ -1484,11 +1485,6 @@
               placeholder="/caminho/do/projeto" />
             <button onclick="pickFolder()">📁 Finder</button>
           </div>
-        </div>
-        <div style="display:flex;flex-direction:column;gap:8px;">
-          <label style="font-size:12px;color:#9ca3af;" data-i18n="repo_name_lbl">Nome do projeto (opcional)</label>
-          <input id="repoInput" class="repo-input" style="width:100%;" data-i18n-placeholder="repo_name_ph"
-            placeholder="meu-projeto" />
         </div>
         <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px;">
           <button onclick="toggleRepoMode('github')" style="display:flex;align-items:center;gap:6px;">
@@ -1505,8 +1501,7 @@
         <div style="display:flex;flex-direction:column;gap:8px;">
           <label style="font-size:12px;color:#9ca3af;" data-i18n="repo_gh_url">URL do repositório GitHub</label>
           <input id="cloneUrlInput" style="width:100%;" placeholder="https://github.com/usuario/repo" />
-          <label style="font-size:12px;color:#9ca3af;">Clonar dentro desta pasta (vazio usa a pasta interna do
-            Cyclotopus)</label>
+          <label style="font-size:12px;color:#9ca3af;" data-i18n="clone_dest_lbl">Clonar dentro desta pasta (vazio usa a pasta interna do Cyclotopus)</label>
           <input id="cloneDestInput" style="width:100%;" placeholder="/Users/voce/Projetos" />
         </div>
         <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px;">
@@ -2327,7 +2322,7 @@
     function registerCurrentProject() {
       const wd = document.getElementById('workdirInput').value.replace(/[\r\n]+/g, '');
       if (!wd) return;
-      registerProject(wd, document.getElementById('repoInput').value.trim());
+      registerProject(wd, wd.replace(/\/+$/, '').split('/').pop());
     }
     async function activateProject(id) {
       const res = await fetch('/api/projects/active', {
@@ -2800,7 +2795,7 @@
       if (!items.length) {
         const emp = document.createElement('div');
         emp.className = 'empty';
-        emp.textContent = 'Nenhuma sessão anterior salva ainda.';
+        emp.textContent = t('sessions_empty');
         list.appendChild(emp);
         return;
       }
@@ -3639,6 +3634,7 @@
 
     const I18N = {
       pt: {
+        title_collapse:'Recolher ou expandir a barra lateral',title_new_project:'Abrir uma pasta existente ou clonar um repositório como projeto',title_repo:'Selecionar pasta local ou clonar repositório GitHub',title_stack:'A equipe inteira vira especialista nesta stack em todas as etapas do fluxo',title_home:'Voltar para Home',title_dictate:'Ditar no Maestro',title_export_md:'Exportar esta conversa em Markdown',title_export_json:'Exportar esta conversa em JSON',title_export_flow_md:'Exportar o resultado do fluxo em Markdown',title_export_flow_json:'Exportar o resultado do fluxo em JSON',title_autonomous:'Modo autônomo: o agente roda sem pedir permissão nas ferramentas. Use só em pasta que você confia.',title_expand:'Expandir a caixa de prompt',title_continue:'Se uma etapa falhar (sem crédito, limite, login), registra o erro e segue para a próxima em vez de parar o fluxo.',title_close:'Fechar',title_remove_key:'Remover atalho',sessions_empty:'Nenhuma sessão anterior salva ainda.',clone_dest_lbl:'Clonar dentro desta pasta (vazio usa a pasta interna do Cyclotopus)',
         grp_projects:'Projetos',grp_work:'Trabalho',grp_agents:'Agentes',grp_history:'Histórico',grp_system:'Sistema',btn_new_project:'+ Novo projeto',search_projects:'Pesquisar projetos',welcome_sub:'Inicie por aqui o seu projeto. Escolha uma pasta para começar; nada roda fora de um projeto.',btn_open_folder:'Abrir pasta',btn_clone_github:'Clonar do GitHub',recent_projects:'Projetos recentes',stack_ph:'Stack do projeto (ex.: Node.js)',mcp_empty:'Nenhum MCP encontrado nas configurações dos agentes.',del_project_title:'Excluir registro do projeto',del_project_body:'Excluir o registro do projeto "{name}" do Cyclotopus? A pasta {path} no disco não será tocada.',btn_cancel:'Cancelar',btn_delete_confirm:'Excluir',greet_morning:'Bom dia.',greet_afternoon:'Boa tarde.',greet_evening:'Boa noite.',
         tab_home: 'Painel', tab_monitor: 'Monitor Ativo', tab_voice: 'Histórico de Voz', tab_settings: 'Configurações',
         ui_lang: 'Idioma da interface (i18n)', cfg_title: 'Configurações', cfg_cols: 'Colunas padrão no Monitor',
@@ -3668,6 +3664,7 @@
         badge_installed: 'Instalado', badge_not_found: 'Não encontrado', btn_copy: 'Copiar', btn_delete: 'Apagar'
       },
       en: {
+        title_collapse:'Collapse or expand the sidebar',title_new_project:'Open an existing folder or clone a repository as a project',title_repo:'Select a local folder or clone a GitHub repository',title_stack:'The whole team becomes specialist in this stack at every flow step',title_home:'Back to Home',title_dictate:'Dictate to Maestro',title_export_md:'Export this conversation as Markdown',title_export_json:'Export this conversation as JSON',title_export_flow_md:'Export the flow result as Markdown',title_export_flow_json:'Export the flow result as JSON',title_autonomous:'Autonomous mode: the agent runs without asking tool permission. Use only in a folder you trust.',title_expand:'Expand the prompt box',title_continue:'If a step fails (no credit, limit, login), record the error and continue to the next instead of stopping the flow.',title_close:'Close',title_remove_key:'Remove shortcut',sessions_empty:'No previous session saved yet.',clone_dest_lbl:'Clone into this folder (empty uses the Cyclotopus internal folder)',
         grp_projects:'Projects',grp_work:'Work',grp_agents:'Agents',grp_history:'History',grp_system:'System',btn_new_project:'+ New project',search_projects:'Search projects',welcome_sub:'Start your project here. Choose a folder to begin; nothing runs outside a project.',btn_open_folder:'Open folder',btn_clone_github:'Clone from GitHub',recent_projects:'Recent projects',stack_ph:'Project stack (e.g. Node.js)',mcp_empty:'No MCP found in the agents configurations.',del_project_title:'Delete project record',del_project_body:'Delete the record of project "{name}" from Cyclotopus? The folder {path} on disk will not be touched.',btn_cancel:'Cancel',btn_delete_confirm:'Delete',greet_morning:'Good morning.',greet_afternoon:'Good afternoon.',greet_evening:'Good evening.',
         tab_home: 'Dashboard', tab_monitor: 'Active Monitor', tab_voice: 'Voice History', tab_settings: 'Settings',
         ui_lang: 'Interface Language (i18n)', cfg_title: 'Settings', cfg_cols: 'Default Monitor Columns',
@@ -3697,6 +3694,7 @@
         badge_installed: 'Installed', badge_not_found: 'Not found', btn_copy: 'Copy', btn_delete: 'Delete'
       },
       es: {
+        title_collapse:'Contraer o expandir la barra lateral',title_new_project:'Abrir una carpeta existente o clonar un repositorio como proyecto',title_repo:'Seleccionar carpeta local o clonar repositorio GitHub',title_stack:'Todo el equipo se vuelve especialista en este stack en cada etapa del flujo',title_home:'Volver a Home',title_dictate:'Dictar en Maestro',title_export_md:'Exportar esta conversación en Markdown',title_export_json:'Exportar esta conversación en JSON',title_export_flow_md:'Exportar el resultado del flujo en Markdown',title_export_flow_json:'Exportar el resultado del flujo en JSON',title_autonomous:'Modo autónomo: el agente corre sin pedir permiso en las herramientas. Úsalo solo en una carpeta de confianza.',title_expand:'Expandir la caja de prompt',title_continue:'Si una etapa falla (sin crédito, límite, login), registra el error y sigue a la siguiente en vez de parar el flujo.',title_close:'Cerrar',title_remove_key:'Quitar atajo',sessions_empty:'Ninguna sesión anterior guardada aún.',clone_dest_lbl:'Clonar dentro de esta carpeta (vacío usa la carpeta interna de Cyclotopus)',
         grp_projects:'Proyectos',grp_work:'Trabajo',grp_agents:'Agentes',grp_history:'Historial',grp_system:'Sistema',btn_new_project:'+ Nuevo proyecto',search_projects:'Buscar proyectos',welcome_sub:'Inicia tu proyecto aquí. Elige una carpeta para empezar; nada se ejecuta fuera de un proyecto.',btn_open_folder:'Abrir carpeta',btn_clone_github:'Clonar de GitHub',recent_projects:'Proyectos recientes',stack_ph:'Stack del proyecto (ej.: Node.js)',mcp_empty:'Ningún MCP encontrado en las configuraciones de los agentes.',del_project_title:'Eliminar registro del proyecto',del_project_body:'¿Eliminar el registro del proyecto "{name}" de Cyclotopus? La carpeta {path} en disco no se tocará.',btn_cancel:'Cancelar',btn_delete_confirm:'Eliminar',greet_morning:'Buenos días.',greet_afternoon:'Buenas tardes.',greet_evening:'Buenas noches.',
         tab_home: 'Tablero', tab_monitor: 'Monitor Activo', tab_voice: 'Historial de Voz', tab_settings: 'Configuración',
         ui_lang: 'Idioma de la interfaz (i18n)', cfg_title: 'Configuración', cfg_cols: 'Columnas predeterminadas',
@@ -3726,6 +3724,7 @@
         badge_installed: 'Instalado', badge_not_found: 'No encontrado', btn_copy: 'Copiar', btn_delete: 'Eliminar'
       },
       fr: {
+        title_collapse:'Réduire ou développer la barre latérale',title_new_project:'Ouvrir un dossier existant ou cloner un dépôt comme projet',title_repo:'Sélectionner un dossier local ou cloner un dépôt GitHub',title_stack:'Toute l équipe devient spécialiste de cette stack à chaque étape du flux',title_home:'Retour à Home',title_dictate:'Dicter dans Maestro',title_export_md:'Exporter cette conversation en Markdown',title_export_json:'Exporter cette conversation en JSON',title_export_flow_md:'Exporter le résultat du flux en Markdown',title_export_flow_json:'Exporter le résultat du flux en JSON',title_autonomous:'Mode autonome : l agent tourne sans demander la permission des outils. À utiliser seulement dans un dossier de confiance.',title_expand:'Développer la zone de prompt',title_continue:'Si une étape échoue (crédit, limite, connexion), enregistrer l erreur et continuer au lieu d arrêter le flux.',title_close:'Fermer',title_remove_key:'Retirer le raccourci',sessions_empty:'Aucune session précédente enregistrée pour le moment.',clone_dest_lbl:'Cloner dans ce dossier (vide utilise le dossier interne de Cyclotopus)',
         grp_projects:'Projets',grp_work:'Travail',grp_agents:'Agents',grp_history:'Historique',grp_system:'Système',btn_new_project:'+ Nouveau projet',search_projects:'Rechercher des projets',welcome_sub:'Commencez votre projet ici. Choisissez un dossier pour débuter ; rien ne tourne hors d un projet.',btn_open_folder:'Ouvrir un dossier',btn_clone_github:'Cloner depuis GitHub',recent_projects:'Projets récents',stack_ph:'Stack du projet (ex. : Node.js)',mcp_empty:'Aucun MCP trouvé dans les configurations des agents.',del_project_title:'Supprimer l enregistrement du projet',del_project_body:'Supprimer l enregistrement du projet "{name}" de Cyclotopus ? Le dossier {path} sur le disque ne sera pas touché.',btn_cancel:'Annuler',btn_delete_confirm:'Supprimer',greet_morning:'Bonjour.',greet_afternoon:'Bon après-midi.',greet_evening:'Bonsoir.',
         tab_home: 'Tableau de bord', tab_monitor: 'Moniteur Actif', tab_voice: 'Historique Vocal', tab_settings: 'Paramètres',
         ui_lang: 'Langue de l’interface (i18n)', cfg_title: 'Paramètres', cfg_cols: 'Colonnes par défaut',
@@ -3755,6 +3754,7 @@
         badge_installed: 'Installé', badge_not_found: 'Introuvable', btn_copy: 'Copier', btn_delete: 'Supprimer'
       },
       de: {
+        title_collapse:'Seitenleiste ein- oder ausklappen',title_new_project:'Vorhandenen Ordner öffnen oder Repository als Projekt klonen',title_repo:'Lokalen Ordner wählen oder GitHub-Repository klonen',title_stack:'Das ganze Team wird in jedem Flow-Schritt Spezialist für diesen Stack',title_home:'Zurück zu Home',title_dictate:'In Maestro diktieren',title_export_md:'Diese Unterhaltung als Markdown exportieren',title_export_json:'Diese Unterhaltung als JSON exportieren',title_export_flow_md:'Flow-Ergebnis als Markdown exportieren',title_export_flow_json:'Flow-Ergebnis als JSON exportieren',title_autonomous:'Autonomer Modus: Der Agent läuft ohne Werkzeug-Erlaubnis. Nur in vertrauenswürdigen Ordnern verwenden.',title_expand:'Prompt-Feld erweitern',title_continue:'Wenn ein Schritt fehlschlägt (Guthaben, Limit, Login), Fehler notieren und weiter statt den Flow zu stoppen.',title_close:'Schließen',title_remove_key:'Tastenkürzel entfernen',sessions_empty:'Noch keine frühere Sitzung gespeichert.',clone_dest_lbl:'In diesen Ordner klonen (leer nutzt den internen Cyclotopus-Ordner)',
         grp_projects:'Projekte',grp_work:'Arbeit',grp_agents:'Agenten',grp_history:'Verlauf',grp_system:'System',btn_new_project:'+ Neues Projekt',search_projects:'Projekte suchen',welcome_sub:'Starten Sie Ihr Projekt hier. Wählen Sie einen Ordner; nichts läuft außerhalb eines Projekts.',btn_open_folder:'Ordner öffnen',btn_clone_github:'Von GitHub klonen',recent_projects:'Zuletzt verwendet',stack_ph:'Projekt-Stack (z. B. Node.js)',mcp_empty:'Kein MCP in den Agenten-Konfigurationen gefunden.',del_project_title:'Projekteintrag löschen',del_project_body:'Den Eintrag des Projekts "{name}" aus Cyclotopus löschen? Der Ordner {path} auf der Festplatte bleibt unberührt.',btn_cancel:'Abbrechen',btn_delete_confirm:'Löschen',greet_morning:'Guten Morgen.',greet_afternoon:'Guten Tag.',greet_evening:'Guten Abend.',
         tab_home: 'Übersicht', tab_monitor: 'Aktiver Monitor', tab_voice: 'Sprachverlauf', tab_settings: 'Einstellungen',
         ui_lang: 'Oberflächensprache (i18n)', cfg_title: 'Einstellungen', cfg_cols: 'Standardspalten',
@@ -3784,6 +3784,7 @@
         badge_installed: 'Installiert', badge_not_found: 'Nicht gefunden', btn_copy: 'Kopieren', btn_delete: 'Löschen'
       },
       it: {
+        title_collapse:'Comprimi o espandi la barra laterale',title_new_project:'Apri una cartella esistente o clona un repository come progetto',title_repo:'Seleziona cartella locale o clona repository GitHub',title_stack:'Tutta la squadra diventa specialista di questo stack in ogni fase del flusso',title_home:'Torna a Home',title_dictate:'Detta in Maestro',title_export_md:'Esporta questa conversazione in Markdown',title_export_json:'Esporta questa conversazione in JSON',title_export_flow_md:'Esporta il risultato del flusso in Markdown',title_export_flow_json:'Esporta il risultato del flusso in JSON',title_autonomous:'Modalità autonoma: l agente gira senza chiedere permesso agli strumenti. Usala solo in cartelle fidate.',title_expand:'Espandi la casella del prompt',title_continue:'Se una fase fallisce (credito, limite, login), registra l errore e continua invece di fermare il flusso.',title_close:'Chiudi',title_remove_key:'Rimuovi scorciatoia',sessions_empty:'Nessuna sessione precedente salvata ancora.',clone_dest_lbl:'Clona in questa cartella (vuoto usa la cartella interna di Cyclotopus)',
         grp_projects:'Progetti',grp_work:'Lavoro',grp_agents:'Agenti',grp_history:'Cronologia',grp_system:'Sistema',btn_new_project:'+ Nuovo progetto',search_projects:'Cerca progetti',welcome_sub:'Inizia il tuo progetto qui. Scegli una cartella per cominciare; nulla gira fuori da un progetto.',btn_open_folder:'Apri cartella',btn_clone_github:'Clona da GitHub',recent_projects:'Progetti recenti',stack_ph:'Stack del progetto (es.: Node.js)',mcp_empty:'Nessun MCP trovato nelle configurazioni degli agenti.',del_project_title:'Elimina registro del progetto',del_project_body:'Eliminare il registro del progetto "{name}" da Cyclotopus? La cartella {path} su disco non sarà toccata.',btn_cancel:'Annulla',btn_delete_confirm:'Elimina',greet_morning:'Buongiorno.',greet_afternoon:'Buon pomeriggio.',greet_evening:'Buonasera.',
         tab_home: 'Cruscotto', tab_monitor: 'Monitor Attivo', tab_voice: 'Cronologia Voce', tab_settings: 'Impostazioni',
         ui_lang: 'Lingua interfaccia (i18n)', cfg_title: 'Impostazioni', cfg_cols: 'Colonne predefinite',
@@ -3835,6 +3836,10 @@
       document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.getAttribute('data-i18n');
         if (I18N[lang][key]) el.textContent = I18N[lang][key];
+      });
+      document.querySelectorAll('[data-i18n-title]').forEach(el => {
+        const key = el.getAttribute('data-i18n-title');
+        if (I18N[lang][key]) el.title = I18N[lang][key];
       });
       document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
         const key = el.getAttribute('data-i18n-placeholder');
