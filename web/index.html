@@ -52,8 +52,7 @@
         <button class="nav-tab" id="tab-flow" onclick="switchView('flow')"><img src="/assets/play.svg" width="15"
             height="15" alt="" class="icon-btn" /><span>Fluxo
             (Pipeline)</span></button>
-        <button class="nav-tab"
-          onclick="switchView('home');document.getElementById('installedAgentsTitle').scrollIntoView({behavior:'smooth'})"><span
+        <button class="nav-tab" id="tab-agents" onclick="switchView('agents')"><span
             data-i18n="grp_agents">Agentes</span></button>
         <button class="nav-tab" onclick="openMCPModal()"><span>MCPs</span></button>
         <button class="nav-group" onclick="toggleNavGroup(this)" data-i18n="grp_history">Histórico</button>
@@ -131,7 +130,10 @@
     </style>
     <h2 class="ui-s24" data-i18n="home_history">Histórico / Retomar Sessão</h2>
     <div id="history" class="history-list"></div>
+  </section>
 
+  <!-- AGENTES -->
+  <section id="view-agents" style="display:none;">
     <div class="ui-s25">
       <h2 class="ui-s26" id="installedAgentsTitle" data-i18n="home_installed">Agentes Instalados (PATH)</h2>
       <input class="ui-s27" id="agentSearch" data-i18n-placeholder="home_filter" placeholder="Filtrar agente..."
@@ -556,7 +558,7 @@
     function switchView(view) {
       if (!projectChosen && view !== 'welcome' && view !== 'settings') view = 'welcome';
       localStorage.setItem('cockpit_active_view', view);
-      ['welcome', 'home', 'monitor', 'chat', 'flow', 'diff', 'voice', 'settings'].forEach(v => {
+      ['welcome', 'home', 'monitor', 'chat', 'flow', 'agents', 'diff', 'voice', 'settings'].forEach(v => {
         const el = document.getElementById(`view-${v}`);
         if (el) el.style.display = v === view ? 'block' : 'none';
         const tab = document.getElementById(`tab-${v}`);
