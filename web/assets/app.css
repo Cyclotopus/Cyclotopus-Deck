@@ -1070,6 +1070,7 @@ body.sidebar-collapsed #sidebarMCP {
   background-repeat: no-repeat;
   background-position: center;
   background-size: contain;
+  background-attachment: fixed;
 }
 
 .welcome-inner {
@@ -1250,6 +1251,7 @@ body.sidebar-collapsed #sidebarMCP {
   background-repeat: no-repeat;
   background-position: center;
   background-size: contain;
+  background-attachment: fixed;
 }
 
 .welcome-inner {
