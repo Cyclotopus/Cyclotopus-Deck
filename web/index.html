@@ -1338,6 +1338,15 @@
   </section>
 
   <!-- CONFIGURAÇÕES -->
+  <div id="view-diff" class="view" style="display:none;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+      <h2 style="margin:0;" data-i18n="diff_title">O que mudou no projeto</h2>
+      <button onclick="loadDiff()" data-i18n="diff_refresh">Atualizar</button>
+    </div>
+    <div id="diffBody"
+      style="font-family:'PT Mono',monospace;font-size:12.5px;line-height:1.55;overflow-x:auto;background:#0d1117;border:1px solid #242933;border-radius:10px;padding:14px;white-space:pre;">
+    </div>
+  </div>
   <section id="view-settings" style="display:none;">
     <div class="settings-box">
       <h2 style="margin:0;" data-i18n="cfg_title">Configurações do Cockpit</h2>
@@ -1627,7 +1636,7 @@
     function switchView(view) {
       if (!projectChosen && view !== 'welcome' && view !== 'settings') view = 'welcome';
       localStorage.setItem('cockpit_active_view', view);
-      ['welcome', 'home', 'monitor', 'chat', 'flow', 'voice', 'settings'].forEach(v => {
+      ['welcome', 'home', 'monitor', 'chat', 'flow', 'diff', 'voice', 'settings'].forEach(v => {
         const el = document.getElementById(`view-${v}`);
         if (el) el.style.display = v === view ? 'block' : 'none';
         const tab = document.getElementById(`tab-${v}`);
@@ -2428,6 +2437,43 @@
       renderChat();
       loadSessions();
       if (chatMode === 'flow') renderFlow();
+    }
+    async function loadDiff() {
+      const box = document.getElementById('diffBody');
+      if (!box) return;
+      const wd = document.getElementById('workdirInput').value.replace(/[\r\n]+/g, '');
+      box.textContent = '…';
+      try {
+        const res = await fetch('/api/diff?dir=' + encodeURIComponent(wd));
+        const data = await res.json();
+        box.innerHTML = '';
+        if (!data.is_git) { box.textContent = t('diff_not_git'); return; }
+        if (!data.diff && !(data.untracked || []).length) { box.textContent = t('diff_empty'); return; }
+        (data.diff || '').split('\n').forEach(line => {
+          const div = document.createElement('div');
+          div.textContent = line || ' ';
+          if (line.startsWith('+++') || line.startsWith('---')) div.style.color = '#9ca3af';
+          else if (line.startsWith('+')) { div.style.color = '#7ee787'; div.style.background = 'rgba(46,160,67,0.12)'; }
+          else if (line.startsWith('-')) { div.style.color = '#ffa198'; div.style.background = 'rgba(248,81,73,0.12)'; }
+          else if (line.startsWith('@@')) div.style.color = '#79c0ff';
+          else if (line.startsWith('diff --git')) { div.style.color = '#e4e6eb'; div.style.fontWeight = '700'; div.style.marginTop = '10px'; }
+          box.appendChild(div);
+        });
+        if ((data.untracked || []).length) {
+          const h = document.createElement('div');
+          h.textContent = t('diff_untracked');
+          h.style.cssText = 'color:#e4e6eb;font-weight:700;margin-top:14px;';
+          box.appendChild(h);
+          data.untracked.forEach(f => {
+            const div = document.createElement('div');
+            div.textContent = '+ ' + f;
+            div.style.color = '#7ee787';
+            box.appendChild(div);
+          });
+        }
+      } catch (e) {
+        box.textContent = e.message;
+      }
     }
     function openMCPModal() {
       const overlay = document.createElement('div');
