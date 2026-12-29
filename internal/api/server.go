@@ -665,8 +665,14 @@ func (s *Server) runHeadlessChat(ctx context.Context, agentID, workdir, prompt s
 	}
 	args := chatCommandArgs(target, prompt, autonomous)
 
+	if info, err := os.Stat(workdir); err != nil || !info.IsDir() {
+		return "", fmt.Errorf("a pasta do projeto não está acessível (%s); ela pode ter sido movida, renomeada ou excluída. Reabra o projeto e rode de novo", workdir)
+	}
 	cmd := exec.CommandContext(ctx, target.Agent.Binary, args...)
 	cmd.Dir = workdir
+	// A killed agent can leave children holding the stdout pipe open, which
+	// would block cmd.Run long past the step timeout. WaitDelay bounds that.
+	cmd.WaitDelay = 5 * time.Second
 	var stdout, stderr bytes.Buffer
 	cmd.Stdout = &stdout
 	cmd.Stderr = &stderr

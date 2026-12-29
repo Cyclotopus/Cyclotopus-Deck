@@ -348,6 +348,10 @@ func friendlyAgentError(msg string) string {
 		return "A chave de API deste agente está com limite zerado ou estourado no provedor. Aumente ou remova o limite da chave (o link vem no erro abaixo), troque o modelo/agente desta etapa, ou ligue \"Continuar se etapa falhar\" para o fluxo seguir sem ela.\n\n" + msg
 	case strings.Contains(lower, "rate limit") || strings.Contains(lower, "429"):
 		return "O provedor limitou as chamadas deste agente agora. Espere um pouco, troque o agente da etapa, ou ligue \"Continuar se etapa falhar\".\n\n" + msg
+	case strings.Contains(lower, "deadline exceeded") || strings.Contains(lower, "context deadline"):
+		return "A etapa passou do tempo limite de 5 minutos e foi interrompida. O agente pode ter travado, a pasta do projeto pode ter sido movida ou excluída durante a execução, ou a tarefa é grande demais para uma etapa. Confira a pasta, divida a tarefa ou rode de novo.\n\n" + msg
+	case strings.Contains(lower, "não está acessível"):
+		return msg
 	case strings.Contains(lower, "unauthorized") || strings.Contains(lower, "401") || strings.Contains(lower, "invalid api key"):
 		return "O agente não está autenticado ou a chave é inválida. Faça login no CLI dele ou confira a chave, depois rode de novo.\n\n" + msg
 	}

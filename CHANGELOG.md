@@ -16,6 +16,7 @@ Todas as mudanças notáveis deste projeto serão documentadas neste arquivo, se
 - **Detalhes inspirados no Paperclip, sem virar clone:** pontinho colorido estável por projeto na barra lateral, seção Agentes na lateral com selo "live" em quem está trabalhando, no mesmo espírito do cronômetro do fluxo.
 
 ### Corrigido
+- **Etapa travada não trava mais o fluxo:** timeout de 5 minutos agora encerra de verdade mesmo com processos filhos segurando a saída, pasta do projeto excluída ou movida durante a execução vira erro claro com próximo passo.
 - **Isolamento por projeto:** etapas, resultados e tarefa do fluxo são por projeto; trocar de projeto recarrega o fluxo dele, sem vazar o anterior.
 
 ### Alterado
