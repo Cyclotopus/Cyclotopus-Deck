@@ -58,9 +58,9 @@ func main() {
 	url := "http://" + *addr
 	quitKey := "Ctrl+C"
 	if runtime.GOOS == "darwin" {
-		quitKey = "Control+C"
+		quitKey = "Cmd+C"
 	}
-	log.Printf("Cyclotopus Deck %s running at %s (%s to quit)", Version, url, quitKey)
+	log.Printf("Cyclotopus %s running at %s (%s to quit)", Version, url, quitKey)
 
 	if !*noOpen {
 		go func() {
