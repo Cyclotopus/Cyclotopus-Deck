@@ -1,3 +1,12 @@
+:root {
+  --bg-default: #1a1a1e;
+  --bg-toolbar: #17171b;
+  --bg-hover: #29292d;
+  --bg-mode-active: #17171b;
+  --bg-mode-inactive: #101013;
+  --border-default: #282828;
+}
+
     @font-face {
       font-family: 'PT Mono';
       src: url('/vendor/fonts/PTMono-Regular.ttf') format('truetype');
@@ -5,6 +14,15 @@
       font-style: normal;
       font-display: swap;
     }
+
+:root {
+  --bg-default: #1a1a1e;
+  --bg-toolbar: #17171b;
+  --bg-hover: #29292d;
+  --bg-mode-active: #17171b;
+  --bg-mode-inactive: #101013;
+  --border-default: #282828;
+}
 
     @font-face {
       font-family: 'Prompt';
@@ -14,6 +32,15 @@
       font-display: swap;
     }
 
+:root {
+  --bg-default: #1a1a1e;
+  --bg-toolbar: #17171b;
+  --bg-hover: #29292d;
+  --bg-mode-active: #17171b;
+  --bg-mode-inactive: #101013;
+  --border-default: #282828;
+}
+
     @font-face {
       font-family: 'Prompt';
       src: url('/vendor/fonts/prompt/Prompt-ThinItalic.ttf') format('truetype');
@@ -21,6 +48,15 @@
       font-style: italic;
       font-display: swap;
     }
+
+:root {
+  --bg-default: #1a1a1e;
+  --bg-toolbar: #17171b;
+  --bg-hover: #29292d;
+  --bg-mode-active: #17171b;
+  --bg-mode-inactive: #101013;
+  --border-default: #282828;
+}
 
     @font-face {
       font-family: 'Prompt';
@@ -30,6 +66,15 @@
       font-display: swap;
     }
 
+:root {
+  --bg-default: #1a1a1e;
+  --bg-toolbar: #17171b;
+  --bg-hover: #29292d;
+  --bg-mode-active: #17171b;
+  --bg-mode-inactive: #101013;
+  --border-default: #282828;
+}
+
     @font-face {
       font-family: 'Prompt';
       src: url('/vendor/fonts/prompt/Prompt-ExtraLightItalic.ttf') format('truetype');
@@ -37,6 +82,15 @@
       font-style: italic;
       font-display: swap;
     }
+
+:root {
+  --bg-default: #1a1a1e;
+  --bg-toolbar: #17171b;
+  --bg-hover: #29292d;
+  --bg-mode-active: #17171b;
+  --bg-mode-inactive: #101013;
+  --border-default: #282828;
+}
 
     @font-face {
       font-family: 'Prompt';
@@ -46,6 +100,15 @@
       font-display: swap;
     }
 
+:root {
+  --bg-default: #1a1a1e;
+  --bg-toolbar: #17171b;
+  --bg-hover: #29292d;
+  --bg-mode-active: #17171b;
+  --bg-mode-inactive: #101013;
+  --border-default: #282828;
+}
+
     @font-face {
       font-family: 'Prompt';
       src: url('/vendor/fonts/prompt/Prompt-LightItalic.ttf') format('truetype');
@@ -53,6 +116,15 @@
       font-style: italic;
       font-display: swap;
     }
+
+:root {
+  --bg-default: #1a1a1e;
+  --bg-toolbar: #17171b;
+  --bg-hover: #29292d;
+  --bg-mode-active: #17171b;
+  --bg-mode-inactive: #101013;
+  --border-default: #282828;
+}
 
     @font-face {
       font-family: 'Prompt';
@@ -62,6 +134,15 @@
       font-display: swap;
     }
 
+:root {
+  --bg-default: #1a1a1e;
+  --bg-toolbar: #17171b;
+  --bg-hover: #29292d;
+  --bg-mode-active: #17171b;
+  --bg-mode-inactive: #101013;
+  --border-default: #282828;
+}
+
     @font-face {
       font-family: 'Prompt';
       src: url('/vendor/fonts/prompt/Prompt-Italic.ttf') format('truetype');
@@ -69,6 +150,15 @@
       font-style: italic;
       font-display: swap;
     }
+
+:root {
+  --bg-default: #1a1a1e;
+  --bg-toolbar: #17171b;
+  --bg-hover: #29292d;
+  --bg-mode-active: #17171b;
+  --bg-mode-inactive: #101013;
+  --border-default: #282828;
+}
 
     @font-face {
       font-family: 'Prompt';
@@ -78,6 +168,15 @@
       font-display: swap;
     }
 
+:root {
+  --bg-default: #1a1a1e;
+  --bg-toolbar: #17171b;
+  --bg-hover: #29292d;
+  --bg-mode-active: #17171b;
+  --bg-mode-inactive: #101013;
+  --border-default: #282828;
+}
+
     @font-face {
       font-family: 'Prompt';
       src: url('/vendor/fonts/prompt/Prompt-MediumItalic.ttf') format('truetype');
@@ -85,6 +184,15 @@
       font-style: italic;
       font-display: swap;
     }
+
+:root {
+  --bg-default: #1a1a1e;
+  --bg-toolbar: #17171b;
+  --bg-hover: #29292d;
+  --bg-mode-active: #17171b;
+  --bg-mode-inactive: #101013;
+  --border-default: #282828;
+}
 
     @font-face {
       font-family: 'Prompt';
@@ -94,6 +202,15 @@
       font-display: swap;
     }
 
+:root {
+  --bg-default: #1a1a1e;
+  --bg-toolbar: #17171b;
+  --bg-hover: #29292d;
+  --bg-mode-active: #17171b;
+  --bg-mode-inactive: #101013;
+  --border-default: #282828;
+}
+
     @font-face {
       font-family: 'Prompt';
       src: url('/vendor/fonts/prompt/Prompt-SemiBoldItalic.ttf') format('truetype');
@@ -101,6 +218,15 @@
       font-style: italic;
       font-display: swap;
     }
+
+:root {
+  --bg-default: #1a1a1e;
+  --bg-toolbar: #17171b;
+  --bg-hover: #29292d;
+  --bg-mode-active: #17171b;
+  --bg-mode-inactive: #101013;
+  --border-default: #282828;
+}
 
     @font-face {
       font-family: 'Prompt';
@@ -110,6 +236,15 @@
       font-display: swap;
     }
 
+:root {
+  --bg-default: #1a1a1e;
+  --bg-toolbar: #17171b;
+  --bg-hover: #29292d;
+  --bg-mode-active: #17171b;
+  --bg-mode-inactive: #101013;
+  --border-default: #282828;
+}
+
     @font-face {
       font-family: 'Prompt';
       src: url('/vendor/fonts/prompt/Prompt-BoldItalic.ttf') format('truetype');
@@ -117,6 +252,15 @@
       font-style: italic;
       font-display: swap;
     }
+
+:root {
+  --bg-default: #1a1a1e;
+  --bg-toolbar: #17171b;
+  --bg-hover: #29292d;
+  --bg-mode-active: #17171b;
+  --bg-mode-inactive: #101013;
+  --border-default: #282828;
+}
 
     @font-face {
       font-family: 'Prompt';
@@ -126,6 +270,15 @@
       font-display: swap;
     }
 
+:root {
+  --bg-default: #1a1a1e;
+  --bg-toolbar: #17171b;
+  --bg-hover: #29292d;
+  --bg-mode-active: #17171b;
+  --bg-mode-inactive: #101013;
+  --border-default: #282828;
+}
+
     @font-face {
       font-family: 'Prompt';
       src: url('/vendor/fonts/prompt/Prompt-ExtraBoldItalic.ttf') format('truetype');
@@ -134,6 +287,15 @@
       font-display: swap;
     }
 
+:root {
+  --bg-default: #1a1a1e;
+  --bg-toolbar: #17171b;
+  --bg-hover: #29292d;
+  --bg-mode-active: #17171b;
+  --bg-mode-inactive: #101013;
+  --border-default: #282828;
+}
+
     @font-face {
       font-family: 'Prompt';
       src: url('/vendor/fonts/prompt/Prompt-Black.ttf') format('truetype');
@@ -141,6 +303,15 @@
       font-style: normal;
       font-display: swap;
     }
+
+:root {
+  --bg-default: #1a1a1e;
+  --bg-toolbar: #17171b;
+  --bg-hover: #29292d;
+  --bg-mode-active: #17171b;
+  --bg-mode-inactive: #101013;
+  --border-default: #282828;
+}
 
     @font-face {
       font-family: 'Prompt';
@@ -2043,3 +2214,112 @@
       height: auto;
       display: block;
     }
+
+/* === Theme Color Variables === */
+body {
+  background: var(--bg-default);
+}
+
+header {
+  background: var(--bg-toolbar);
+  border-color: var(--border-default);
+}
+
+header .nav-tab:hover {
+  background: var(--bg-hover);
+}
+
+#modeWork,
+#modeCode {
+  background: var(--bg-mode-inactive);
+  border-color: var(--border-default);
+}
+
+#modeWork.active,
+#modeCode.active {
+  background: var(--bg-mode-active);
+}
+
+section {
+  border-color: var(--border-default);
+}
+
+
+/* === Theme Color Variables === */
+body {
+  background: var(--bg-default);
+}
+
+header {
+  background: var(--bg-toolbar);
+  border-color: var(--border-default);
+}
+
+header .nav-tab:hover {
+  background: var(--bg-hover);
+}
+
+#modeWork,
+#modeCode {
+  background: var(--bg-mode-inactive);
+  border-color: var(--border-default);
+}
+
+#modeWork.active,
+#modeCode.active {
+  background: var(--bg-mode-active);
+}
+
+section {
+  border-color: var(--border-default);
+}
+
+/* === Paperclip-Inspired Minimal Dark Theme === */
+:root {
+  --bg-default: #0a0a0c;
+  --bg-toolbar: #0f0f12;
+  --bg-surface: #16161a;
+  --bg-hover: #1e1e24;
+  --bg-mode-active: #1e1e24;
+  --bg-mode-inactive: #0f0f12;
+  --border-default: #1f1f24;
+  --border-card: #26262e;
+  --text-primary: #f4f4f6;
+  --text-muted: #8b8b95;
+}
+
+body {
+  background: var(--bg-default);
+  color: var(--text-primary);
+}
+
+header {
+  background: var(--bg-toolbar);
+  border-right: 1px solid var(--border-default);
+}
+
+header .nav-tab {
+  background: transparent;
+  border-color: transparent;
+  color: var(--text-muted);
+}
+
+header .nav-tab:hover,
+header .nav-tab.active {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+  border-color: transparent;
+}
+
+.agent-card,
+.card,
+.history-item,
+.settings-box,
+.modal-box,
+.chat-sidebar,
+.chat-main,
+.flow-main,
+.maestro-box {
+  background: var(--bg-surface);
+  border-color: var(--border-card);
+}
