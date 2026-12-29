@@ -46,16 +46,16 @@
           projeto</button>
         <button class="nav-group" onclick="toggleNavGroup(this)" data-i18n="grp_work">Trabalho</button>
         <button class="nav-tab active" id="tab-home" onclick="switchView('home')"><img src="/assets/gauge.svg"
-            width="15" height="15" alt="" style="filter: invert(1); vertical-align: -2px; margin-right: 5px;" /><span
+            width="15" height="15" alt="" class="icon-btn" /><span
             data-i18n="tab_home">Agentes</span></button>
         <button class="nav-tab" id="tab-monitor" onclick="switchView('monitor')"><img src="/assets/robot.svg" width="15"
-            height="15" alt="" style="filter: invert(1); vertical-align: -2px; margin-right: 5px;" /><span
+            height="15" alt="" class="icon-btn" /><span
             data-i18n="tab_monitor">Monitor Ativo</span> (<span id="activeCount">0</span>)</button>
         <button class="nav-tab" id="tab-chat" onclick="switchView('chat')"><img src="/assets/pencil-line.svg" width="15"
             height="15" alt=""
-            style="filter: invert(1); vertical-align: -2px; margin-right: 5px;" /><span>Chat</span></button>
+            class="icon-btn" /><span>Chat</span></button>
         <button class="nav-tab" id="tab-flow" onclick="switchView('flow')"><img src="/assets/play.svg" width="15"
-            height="15" alt="" style="filter: invert(1); vertical-align: -2px; margin-right: 5px;" /><span>Fluxo
+            height="15" alt="" class="icon-btn" /><span>Fluxo
             (Pipeline)</span></button>
         <button class="nav-tab"
           onclick="switchView('home');document.getElementById('installedAgentsTitle').scrollIntoView({behavior:'smooth'})"><span
@@ -63,10 +63,10 @@
         <button class="nav-tab" onclick="openMCPModal()"><span>MCPs</span></button>
         <button class="nav-group" onclick="toggleNavGroup(this)" data-i18n="grp_history">Histórico</button>
         <button class="nav-tab" id="tab-voice" onclick="switchView('voice')"><img src="/assets/user-sound.svg"
-            width="15" height="15" alt="" style="filter: invert(1); vertical-align: -2px; margin-right: 5px;" /><span
+            width="15" height="15" alt="" class="icon-btn" /><span
             data-i18n="tab_voice">Histórico de Voz</span></button>
         <button class="nav-tab" id="tab-settings" onclick="switchView('settings')"><img src="/assets/gear-six.svg"
-            width="15" height="15" alt="" style="filter: invert(1); vertical-align: -2px; margin-right: 5px;" /><span
+            width="15" height="15" alt="" class="icon-btn" /><span
             data-i18n="tab_settings">Configurações</span></button>
       </div>
       <span id="pendingPill" class="pill warn" style="display:none;">0 aprovações</span>
@@ -177,7 +177,8 @@
     </div>
     <div id="grid" class="grid"></div>
     <div id="empty" class="empty empty-centered" style="display:none;">
-      <img src="/assets/warning.svg" width="32" height="32" alt="" class="icon-warn" style="opacity:0.9;margin-bottom:12px;" />
+      <img src="/assets/warning.svg" width="32" height="32" alt="" class="icon-warn"
+        style="opacity:0.9;margin-bottom:12px;" />
       <div data-i18n="mon_empty">Nenhuma sessão ativa. Volte para a Home e clique em "Iniciar Agente".</div>
     </div>
   </section>
@@ -198,7 +199,7 @@
         <button id="voiceSelectAllBtn" onclick="toggleSelectAllVoice()" data-i18n="voice_sel_all">Selecionar
           Todas</button>
         <button class="danger" onclick="deleteSelectedVoice()"><img src="/assets/trash.svg" width="14" height="14"
-            alt="" style="filter: invert(1); vertical-align: -2px; margin-right: 5px;" /><span
+            alt="" class="icon-btn" /><span
             data-i18n="voice_del_sel">Apagar Selecionados</span></button>
       </div>
     </div>
@@ -311,7 +312,7 @@
         <span data-i18n="cfg_scan">Escanear novas instalações de terminal</span>
         <button id="scanBtn" onclick="scanWithFeedback()"><img src="/assets/list-magnifying-glass.svg" width="15"
             height="15" alt=""
-            style="filter: invert(1); vertical-align: -2px; margin-right: 5px;" /><span>Scan</span></button>
+            class="icon-btn" /><span>Scan</span></button>
       </div>
       <div class="setting-row">
         <span data-i18n="ui_lang">Idioma da interface (i18n)</span>
@@ -467,7 +468,7 @@
         <button onclick="closeDangerConfirmModal()" data-i18n="btn_cancel">Cancelar</button>
         <button id="dangerConfirmBtn" class="danger" disabled onclick="executeDangerAction()"><img
             src="/assets/trash.svg" width="14" height="14" alt=""
-            style="filter: invert(1); vertical-align: -2px; margin-right: 5px;" /><span
+            class="icon-btn" /><span
             data-i18n="dz_confirm_btn">Confirmar e Deletar</span></button>
       </div>
     </div>
@@ -544,15 +545,6 @@
         onclick="document.getElementById('downloadModal').style.display='none'">Concluir</button>
     </div>
   </div>
-
-  <style>
-    img#logo-splash {
-      width: min(310px, 100%);
-      max-height: 275px;
-      object-fit: cover;
-      mix-blend-mode: lighten;
-    }
-  </style>
 
   <script>
     const terms = new Map();
