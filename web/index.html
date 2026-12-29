@@ -454,11 +454,11 @@
     </div>
   </div>
 
-  <div id="repoModal" class="modal-backdrop" onclick="if(event.target===this) closeRepoModal()">
+  <div id="repoModal" class="modal-backdrop" onclick="if(event.target===this) cancelRepoModal()">
     <div class="modal-box ui-s80">
       <div class="ui-s61">
         <h2 class="ui-s26" data-i18n="repo_modal_title">Repositório / Pasta do Projeto</h2>
-        <button class="ui-s68" onclick="closeRepoModal()" data-i18n-title="title_close" title="Fechar">✕</button>
+        <button class="ui-s68" onclick="cancelRepoModal()" data-i18n-title="title_close" title="Fechar">✕</button>
       </div>
       <input type="hidden" id="repoInput" />
       <div class="ui-s81" id="repoLocalSection">
@@ -1330,9 +1330,15 @@
     }
 
     function closeRepoModal() {
+      // Confirmar: registra o projeto escolhido.
       document.getElementById('repoModal').style.display = 'none';
       updateRepoBtnLabel();
       registerCurrentProject();
+    }
+    function cancelRepoModal() {
+      // X ou clique fora: desiste, sem registrar nem reabrir projeto.
+      document.getElementById('repoModal').style.display = 'none';
+      if (!projectChosen) switchView('welcome');
     }
 
     let projectsState = { projects: [], active_id: '' };
