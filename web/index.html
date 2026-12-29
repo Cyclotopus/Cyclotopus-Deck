@@ -153,17 +153,15 @@
       <summary id="missingSummary">Não encontrados no PATH (0)</summary>
       <div id="catalogMissing" class="catalog-grid"></div>
     </details>
-    <div
-      style="display:flex;align-items:center;gap:6px;margin-top:20px;font-family:'PT Mono',monospace;font-size:12px;color:#9ca3af;">
-      <img src="/assets/warning.svg" width="14" height="14" alt="!"
-        style="filter: brightness(0) saturate(100%) invert(82%) sepia(43%) saturate(1000%) hue-rotate(358deg) brightness(102%) contrast(98%); flex-shrink: 0;" />
+    <div class="home-auth-note">
+      <img src="/assets/warning.svg" width="14" height="14" alt="!" class="icon-warn" />
       <span data-i18n="home_auth_note">Agente instalado, mas sem autenticação ou chave de API configurada.</span>
     </div>
   </section>
 
   <!-- MONITOR ATIVO -->
   <section id="view-monitor" style="display:none;">
-    <div style="position:relative;display:flex;justify-content:center;align-items:center;margin-bottom:20px;">
+    <div class="monitor-top">
       <div id="maestroBox" class="maestro-box" onmousedown="focusMaestro()" style="width:100%;max-width:720px;">
         <select id="maestroTarget" style="max-width:170px;">
           <option value="@all">@all</option>
@@ -178,9 +176,8 @@
       </div>
     </div>
     <div id="grid" class="grid"></div>
-    <div id="empty" class="empty" style="display:none;flex-direction:column;align-items:center;justify-content:center;min-height:calc(100vh - 140px);text-align:center;margin:0 auto;max-width:460px;">
-      <img src="/assets/warning.svg" width="32" height="32" alt=""
-        style="filter: brightness(0) saturate(100%) invert(82%) sepia(43%) saturate(1000%) hue-rotate(358deg) brightness(102%) contrast(98%); opacity: 0.9; margin-bottom: 12px;" />
+    <div id="empty" class="empty empty-centered" style="display:none;">
+      <img src="/assets/warning.svg" width="32" height="32" alt="" class="icon-warn" style="opacity:0.9;margin-bottom:12px;" />
       <div data-i18n="mon_empty">Nenhuma sessão ativa. Volte para a Home e clique em "Iniciar Agente".</div>
     </div>
   </section>
