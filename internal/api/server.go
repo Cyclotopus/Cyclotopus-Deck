@@ -423,15 +423,16 @@ func (s *Server) handleCloneRepo(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	home, _ := os.UserHomeDir()
-	dest := filepath.Join(home, ".agent-room", "repos", repoName)
-	if parent := strings.TrimSpace(body.Dest); parent != "" {
-		if st, err := os.Stat(parent); err != nil || !st.IsDir() {
-			http.Error(w, fmt.Sprintf("a pasta de destino %q não existe; escolha uma pasta existente para clonar dentro dela", parent), http.StatusBadRequest)
-			return
-		}
-		dest = filepath.Join(parent, repoName)
+	parent := strings.TrimSpace(body.Dest)
+	if parent == "" {
+		http.Error(w, "escolha a pasta de destino antes de clonar; nada é clonado na pasta do executável", http.StatusBadRequest)
+		return
 	}
+	if st, err := os.Stat(parent); err != nil || !st.IsDir() {
+		http.Error(w, fmt.Sprintf("a pasta de destino %q não existe; escolha uma pasta existente para clonar dentro dela", parent), http.StatusBadRequest)
+		return
+	}
+	dest := filepath.Join(parent, repoName)
 	if _, err := os.Stat(dest); os.IsNotExist(err) {
 		_ = os.MkdirAll(filepath.Dir(dest), 0o755)
 		cmd := exec.Command("git", "clone", rawURL, dest)
