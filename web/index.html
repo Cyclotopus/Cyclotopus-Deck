@@ -149,6 +149,10 @@
       <img src="/assets/warning.svg" width="14" height="14" alt="!" class="icon-warn" />
       <span data-i18n="home_auth_note">Agente instalado, mas sem autenticação ou chave de API configurada.</span>
     </div>
+    <div class="home-auth-note" style="margin-top:6px;">
+      <span style="color:#60a5fa;font-weight:700;">≈</span>
+      <span data-i18n="home_tokens_note">Este agente não informa tokens exatos no modo headless; a contagem exibida no Dashboard é estimada.</span>
+    </div>
   </section>
 
   <!-- MONITOR ATIVO -->
@@ -1846,6 +1850,13 @@
         warn.title = 'Não autenticado';
         warn.style.cssText = 'filter: brightness(0) saturate(100%) invert(82%) sepia(43%) saturate(1000%) hue-rotate(358deg) brightness(102%) contrast(98%); flex-shrink: 0;';
         binSpan.appendChild(warn);
+      }
+      if (a.exact_tokens === false) {
+        const est = document.createElement('span');
+        est.textContent = '≈';
+        est.title = 'Tokens estimados (agente não informa contagem exata no modo headless)';
+        est.style.cssText = 'color:#60a5fa;font-weight:700;cursor:help;margin-left:4px;';
+        binSpan.appendChild(est);
       }
       binSpan.appendChild(document.createTextNode(`@${a.id}`));
       meta.appendChild(binSpan);

@@ -164,6 +164,7 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("/api/pipeline", s.handlePipeline)
 	mux.HandleFunc("/api/mcp", s.handleMCP)
 	mux.HandleFunc("/api/diff", s.handleDiff)
+	mux.HandleFunc("/api/tokens", s.handleTokens)
 	mux.HandleFunc("/api/events", s.handleSSE)
 	mux.Handle("/", http.FileServer(http.FS(s.webFS)))
 	return originGuard(mux)
@@ -534,6 +535,7 @@ func (s *Server) handleAdapters(w http.ResponseWriter, r *http.Request) {
 		Binary        string `json:"binary"`
 		Installed     bool   `json:"installed"`
 		Authenticated bool   `json:"authenticated"`
+		ExactTokens   bool   `json:"exact_tokens"`
 	}
 	var out []item
 	for _, res := range adapter.Detect(adapters) {
@@ -547,6 +549,7 @@ func (s *Server) handleAdapters(w http.ResponseWriter, r *http.Request) {
 			Binary:        res.Adapter.Agent.Binary,
 			Installed:     res.Installed,
 			Authenticated: auth,
+			ExactTokens:   supportsExactTokens(res.Adapter.Agent.ID),
 		})
 	}
 	writeJSON(w, http.StatusOK, out)
@@ -682,6 +685,7 @@ func (s *Server) runHeadlessChat(ctx context.Context, agentID, workdir, prompt s
 	if text == "" {
 		text = strings.TrimSpace(stripANSI(stderr.String()))
 	}
+	s.recordTokens(target.Agent.ID, estimateTokens(prompt), estimateTokens(text), !supportsExactTokens(target.Agent.ID))
 	return text, nil
 }
 
