@@ -1072,6 +1072,7 @@
         <button class="nav-tab" id="tab-flow" onclick="switchView('flow')"><img src="/assets/play.svg" width="15"
             height="15" alt="" style="filter: invert(1); vertical-align: -2px; margin-right: 5px;" /><span>Fluxo
             (Pipeline)</span></button>
+        <button class="nav-tab" id="tab-diff" onclick="switchView('diff');loadDiff()"><span data-i18n="tab_diff">Revisão de Diff</span></button>
         <button class="nav-tab" onclick="switchView('home');document.getElementById('installedAgentsTitle').scrollIntoView({behavior:'smooth'})"><span data-i18n="grp_agents">Agentes</span></button>
         <button class="nav-tab" onclick="openMCPModal()"><span>MCPs</span></button>
         <button class="nav-group" onclick="toggleNavGroup(this)" data-i18n="grp_history">Histórico</button>
@@ -1296,7 +1297,14 @@
   </section>
 
   <!-- CONFIGURAÇÕES -->
-  <section id="view-settings" style="display:none;">
+  <div id="view-diff" class="view" style="display:none;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <h2 style="margin:0;" data-i18n="diff_title">O que mudou no projeto</h2>
+        <button onclick="loadDiff()" data-i18n="diff_refresh">Atualizar</button>
+      </div>
+      <div id="diffBody" style="font-family:'PT Mono',monospace;font-size:12.5px;line-height:1.55;overflow-x:auto;background:#0d1117;border:1px solid #242933;border-radius:10px;padding:14px;white-space:pre;"></div>
+    </div>
+    <section id="view-settings" style="display:none;">
     <div class="settings-box">
       <h2 style="margin:0;" data-i18n="cfg_title">Configurações do Cockpit</h2>
       <div class="setting-row">
@@ -1583,7 +1591,7 @@
     function switchView(view) {
       if (!projectChosen && view !== 'welcome' && view !== 'settings') view = 'welcome';
       localStorage.setItem('cockpit_active_view', view);
-      ['welcome', 'home', 'monitor', 'chat', 'flow', 'voice', 'settings'].forEach(v => {
+      ['welcome', 'home', 'monitor', 'chat', 'flow', 'diff', 'voice', 'settings'].forEach(v => {
         const el = document.getElementById(`view-${v}`);
         if (el) el.style.display = v === view ? 'block' : 'none';
         const tab = document.getElementById(`tab-${v}`);
@@ -2384,6 +2392,43 @@
       renderChat();
       loadSessions();
       if (chatMode === 'flow') renderFlow();
+    }
+    async function loadDiff() {
+      const box = document.getElementById('diffBody');
+      if (!box) return;
+      const wd = document.getElementById('workdirInput').value.replace(/[\r\n]+/g, '');
+      box.textContent = '…';
+      try {
+        const res = await fetch('/api/diff?dir=' + encodeURIComponent(wd));
+        const data = await res.json();
+        box.innerHTML = '';
+        if (!data.is_git) { box.textContent = t('diff_not_git'); return; }
+        if (!data.diff && !(data.untracked || []).length) { box.textContent = t('diff_empty'); return; }
+        (data.diff || '').split('\n').forEach(line => {
+          const div = document.createElement('div');
+          div.textContent = line || ' ';
+          if (line.startsWith('+++') || line.startsWith('---')) div.style.color = '#9ca3af';
+          else if (line.startsWith('+')) { div.style.color = '#7ee787'; div.style.background = 'rgba(46,160,67,0.12)'; }
+          else if (line.startsWith('-')) { div.style.color = '#ffa198'; div.style.background = 'rgba(248,81,73,0.12)'; }
+          else if (line.startsWith('@@')) div.style.color = '#79c0ff';
+          else if (line.startsWith('diff --git')) { div.style.color = '#e4e6eb'; div.style.fontWeight = '700'; div.style.marginTop = '10px'; }
+          box.appendChild(div);
+        });
+        if ((data.untracked || []).length) {
+          const h = document.createElement('div');
+          h.textContent = t('diff_untracked');
+          h.style.cssText = 'color:#e4e6eb;font-weight:700;margin-top:14px;';
+          box.appendChild(h);
+          data.untracked.forEach(f => {
+            const div = document.createElement('div');
+            div.textContent = '+ ' + f;
+            div.style.color = '#7ee787';
+            box.appendChild(div);
+          });
+        }
+      } catch (e) {
+        box.textContent = e.message;
+      }
     }
     function openMCPModal() {
       const overlay = document.createElement('div');
@@ -3717,6 +3762,7 @@
 
     const I18N = {
       pt: {
+        tab_diff:'Revisão de Diff',diff_title:'O que mudou no projeto',diff_refresh:'Atualizar',diff_empty:'Nenhuma alteração no projeto. A árvore está limpa.',diff_not_git:'Esta pasta não é um repositório Git, então não há diff para revisar.',diff_untracked:'Arquivos novos (não rastreados)',
         dash_title:'Resumo do projeto',dash_runs:'fluxos executados',dash_time_project:'tempo de fluxo neste projeto',dash_time_total:'tempo total na plataforma',dash_agents_used:'agentes usados',
         title_collapse:'Recolher ou expandir a barra lateral',title_new_project:'Abrir uma pasta existente ou clonar um repositório como projeto',title_repo:'Selecionar pasta local ou clonar repositório GitHub',title_stack:'A equipe inteira vira especialista nesta stack em todas as etapas do fluxo',title_home:'Voltar para Home',title_dictate:'Ditar no Maestro',title_export_md:'Exportar esta conversa em Markdown',title_export_json:'Exportar esta conversa em JSON',title_export_flow_md:'Exportar o resultado do fluxo em Markdown',title_export_flow_json:'Exportar o resultado do fluxo em JSON',title_autonomous:'Modo autônomo: o agente roda sem pedir permissão nas ferramentas. Use só em pasta que você confia.',title_expand:'Expandir a caixa de prompt',title_continue:'Se uma etapa falhar (sem crédito, limite, login), registra o erro e segue para a próxima em vez de parar o fluxo.',title_close:'Fechar',title_remove_key:'Remover atalho',sessions_empty:'Nenhuma sessão anterior salva ainda.',clone_dest_lbl:'Clonar dentro desta pasta (vazio usa a pasta interna do Cyclotopus)',
         grp_projects:'Projetos',grp_work:'Trabalho',grp_agents:'Agentes',grp_history:'Histórico',grp_system:'Sistema',btn_new_project:'+ Novo projeto',search_projects:'Pesquisar projetos',welcome_sub:'Inicie por aqui o seu projeto. Escolha uma pasta para começar; nada roda fora de um projeto.',btn_open_folder:'Abrir pasta',btn_clone_github:'Clonar do GitHub',recent_projects:'Projetos recentes',stack_ph:'Stack do projeto (ex.: Node.js)',mcp_empty:'Nenhum MCP encontrado nas configurações dos agentes.',del_project_title:'Excluir registro do projeto',del_project_body:'Excluir o registro do projeto "{name}" do Cyclotopus? A pasta {path} no disco não será tocada.',btn_cancel:'Cancelar',btn_delete_confirm:'Excluir',greet_morning:'Bom dia.',greet_afternoon:'Boa tarde.',greet_evening:'Boa noite.',
@@ -3748,6 +3794,7 @@
         badge_installed: 'Instalado', badge_not_found: 'Não encontrado', btn_copy: 'Copiar', btn_delete: 'Apagar'
       },
       en: {
+        tab_diff:'Diff Review',diff_title:'What changed in the project',diff_refresh:'Refresh',diff_empty:'No changes in the project. The tree is clean.',diff_not_git:'This folder is not a Git repository, so there is no diff to review.',diff_untracked:'New files (untracked)',
         dash_title:'Project summary',dash_runs:'flows run',dash_time_project:'flow time in this project',dash_time_total:'total time on the platform',dash_agents_used:'agents used',
         title_collapse:'Collapse or expand the sidebar',title_new_project:'Open an existing folder or clone a repository as a project',title_repo:'Select a local folder or clone a GitHub repository',title_stack:'The whole team becomes specialist in this stack at every flow step',title_home:'Back to Home',title_dictate:'Dictate to Maestro',title_export_md:'Export this conversation as Markdown',title_export_json:'Export this conversation as JSON',title_export_flow_md:'Export the flow result as Markdown',title_export_flow_json:'Export the flow result as JSON',title_autonomous:'Autonomous mode: the agent runs without asking tool permission. Use only in a folder you trust.',title_expand:'Expand the prompt box',title_continue:'If a step fails (no credit, limit, login), record the error and continue to the next instead of stopping the flow.',title_close:'Close',title_remove_key:'Remove shortcut',sessions_empty:'No previous session saved yet.',clone_dest_lbl:'Clone into this folder (empty uses the Cyclotopus internal folder)',
         grp_projects:'Projects',grp_work:'Work',grp_agents:'Agents',grp_history:'History',grp_system:'System',btn_new_project:'+ New project',search_projects:'Search projects',welcome_sub:'Start your project here. Choose a folder to begin; nothing runs outside a project.',btn_open_folder:'Open folder',btn_clone_github:'Clone from GitHub',recent_projects:'Recent projects',stack_ph:'Project stack (e.g. Node.js)',mcp_empty:'No MCP found in the agents configurations.',del_project_title:'Delete project record',del_project_body:'Delete the record of project "{name}" from Cyclotopus? The folder {path} on disk will not be touched.',btn_cancel:'Cancel',btn_delete_confirm:'Delete',greet_morning:'Good morning.',greet_afternoon:'Good afternoon.',greet_evening:'Good evening.',
@@ -3779,6 +3826,7 @@
         badge_installed: 'Installed', badge_not_found: 'Not found', btn_copy: 'Copy', btn_delete: 'Delete'
       },
       es: {
+        tab_diff:'Revisión de Diff',diff_title:'Qué cambió en el proyecto',diff_refresh:'Actualizar',diff_empty:'Sin cambios en el proyecto. El árbol está limpio.',diff_not_git:'Esta carpeta no es un repositorio Git, no hay diff para revisar.',diff_untracked:'Archivos nuevos (sin rastrear)',
         dash_title:'Resumen del proyecto',dash_runs:'flujos ejecutados',dash_time_project:'tiempo de flujo en este proyecto',dash_time_total:'tiempo total en la plataforma',dash_agents_used:'agentes usados',
         title_collapse:'Contraer o expandir la barra lateral',title_new_project:'Abrir una carpeta existente o clonar un repositorio como proyecto',title_repo:'Seleccionar carpeta local o clonar repositorio GitHub',title_stack:'Todo el equipo se vuelve especialista en este stack en cada etapa del flujo',title_home:'Volver a Home',title_dictate:'Dictar en Maestro',title_export_md:'Exportar esta conversación en Markdown',title_export_json:'Exportar esta conversación en JSON',title_export_flow_md:'Exportar el resultado del flujo en Markdown',title_export_flow_json:'Exportar el resultado del flujo en JSON',title_autonomous:'Modo autónomo: el agente corre sin pedir permiso en las herramientas. Úsalo solo en una carpeta de confianza.',title_expand:'Expandir la caja de prompt',title_continue:'Si una etapa falla (sin crédito, límite, login), registra el error y sigue a la siguiente en vez de parar el flujo.',title_close:'Cerrar',title_remove_key:'Quitar atajo',sessions_empty:'Ninguna sesión anterior guardada aún.',clone_dest_lbl:'Clonar dentro de esta carpeta (vacío usa la carpeta interna de Cyclotopus)',
         grp_projects:'Proyectos',grp_work:'Trabajo',grp_agents:'Agentes',grp_history:'Historial',grp_system:'Sistema',btn_new_project:'+ Nuevo proyecto',search_projects:'Buscar proyectos',welcome_sub:'Inicia tu proyecto aquí. Elige una carpeta para empezar; nada se ejecuta fuera de un proyecto.',btn_open_folder:'Abrir carpeta',btn_clone_github:'Clonar de GitHub',recent_projects:'Proyectos recientes',stack_ph:'Stack del proyecto (ej.: Node.js)',mcp_empty:'Ningún MCP encontrado en las configuraciones de los agentes.',del_project_title:'Eliminar registro del proyecto',del_project_body:'¿Eliminar el registro del proyecto "{name}" de Cyclotopus? La carpeta {path} en disco no se tocará.',btn_cancel:'Cancelar',btn_delete_confirm:'Eliminar',greet_morning:'Buenos días.',greet_afternoon:'Buenas tardes.',greet_evening:'Buenas noches.',
@@ -3810,6 +3858,7 @@
         badge_installed: 'Instalado', badge_not_found: 'No encontrado', btn_copy: 'Copiar', btn_delete: 'Eliminar'
       },
       fr: {
+        tab_diff:'Revue de Diff',diff_title:'Ce qui a changé dans le projet',diff_refresh:'Actualiser',diff_empty:'Aucun changement dans le projet. L arbre est propre.',diff_not_git:'Ce dossier n est pas un dépôt Git, aucun diff à revoir.',diff_untracked:'Nouveaux fichiers (non suivis)',
         dash_title:'Résumé du projet',dash_runs:'flux exécutés',dash_time_project:'temps de flux dans ce projet',dash_time_total:'temps total sur la plateforme',dash_agents_used:'agents utilisés',
         title_collapse:'Réduire ou développer la barre latérale',title_new_project:'Ouvrir un dossier existant ou cloner un dépôt comme projet',title_repo:'Sélectionner un dossier local ou cloner un dépôt GitHub',title_stack:'Toute l équipe devient spécialiste de cette stack à chaque étape du flux',title_home:'Retour à Home',title_dictate:'Dicter dans Maestro',title_export_md:'Exporter cette conversation en Markdown',title_export_json:'Exporter cette conversation en JSON',title_export_flow_md:'Exporter le résultat du flux en Markdown',title_export_flow_json:'Exporter le résultat du flux en JSON',title_autonomous:'Mode autonome : l agent tourne sans demander la permission des outils. À utiliser seulement dans un dossier de confiance.',title_expand:'Développer la zone de prompt',title_continue:'Si une étape échoue (crédit, limite, connexion), enregistrer l erreur et continuer au lieu d arrêter le flux.',title_close:'Fermer',title_remove_key:'Retirer le raccourci',sessions_empty:'Aucune session précédente enregistrée pour le moment.',clone_dest_lbl:'Cloner dans ce dossier (vide utilise le dossier interne de Cyclotopus)',
         grp_projects:'Projets',grp_work:'Travail',grp_agents:'Agents',grp_history:'Historique',grp_system:'Système',btn_new_project:'+ Nouveau projet',search_projects:'Rechercher des projets',welcome_sub:'Commencez votre projet ici. Choisissez un dossier pour débuter ; rien ne tourne hors d un projet.',btn_open_folder:'Ouvrir un dossier',btn_clone_github:'Cloner depuis GitHub',recent_projects:'Projets récents',stack_ph:'Stack du projet (ex. : Node.js)',mcp_empty:'Aucun MCP trouvé dans les configurations des agents.',del_project_title:'Supprimer l enregistrement du projet',del_project_body:'Supprimer l enregistrement du projet "{name}" de Cyclotopus ? Le dossier {path} sur le disque ne sera pas touché.',btn_cancel:'Annuler',btn_delete_confirm:'Supprimer',greet_morning:'Bonjour.',greet_afternoon:'Bon après-midi.',greet_evening:'Bonsoir.',
@@ -3841,6 +3890,7 @@
         badge_installed: 'Installé', badge_not_found: 'Introuvable', btn_copy: 'Copier', btn_delete: 'Supprimer'
       },
       de: {
+        tab_diff:'Diff-Prüfung',diff_title:'Was sich im Projekt geändert hat',diff_refresh:'Aktualisieren',diff_empty:'Keine Änderungen im Projekt. Der Baum ist sauber.',diff_not_git:'Dieser Ordner ist kein Git-Repository, kein Diff zu prüfen.',diff_untracked:'Neue Dateien (nicht verfolgt)',
         dash_title:'Projektübersicht',dash_runs:'ausgeführte Flows',dash_time_project:'Flow-Zeit in diesem Projekt',dash_time_total:'Gesamtzeit auf der Plattform',dash_agents_used:'genutzte Agenten',
         title_collapse:'Seitenleiste ein- oder ausklappen',title_new_project:'Vorhandenen Ordner öffnen oder Repository als Projekt klonen',title_repo:'Lokalen Ordner wählen oder GitHub-Repository klonen',title_stack:'Das ganze Team wird in jedem Flow-Schritt Spezialist für diesen Stack',title_home:'Zurück zu Home',title_dictate:'In Maestro diktieren',title_export_md:'Diese Unterhaltung als Markdown exportieren',title_export_json:'Diese Unterhaltung als JSON exportieren',title_export_flow_md:'Flow-Ergebnis als Markdown exportieren',title_export_flow_json:'Flow-Ergebnis als JSON exportieren',title_autonomous:'Autonomer Modus: Der Agent läuft ohne Werkzeug-Erlaubnis. Nur in vertrauenswürdigen Ordnern verwenden.',title_expand:'Prompt-Feld erweitern',title_continue:'Wenn ein Schritt fehlschlägt (Guthaben, Limit, Login), Fehler notieren und weiter statt den Flow zu stoppen.',title_close:'Schließen',title_remove_key:'Tastenkürzel entfernen',sessions_empty:'Noch keine frühere Sitzung gespeichert.',clone_dest_lbl:'In diesen Ordner klonen (leer nutzt den internen Cyclotopus-Ordner)',
         grp_projects:'Projekte',grp_work:'Arbeit',grp_agents:'Agenten',grp_history:'Verlauf',grp_system:'System',btn_new_project:'+ Neues Projekt',search_projects:'Projekte suchen',welcome_sub:'Starten Sie Ihr Projekt hier. Wählen Sie einen Ordner; nichts läuft außerhalb eines Projekts.',btn_open_folder:'Ordner öffnen',btn_clone_github:'Von GitHub klonen',recent_projects:'Zuletzt verwendet',stack_ph:'Projekt-Stack (z. B. Node.js)',mcp_empty:'Kein MCP in den Agenten-Konfigurationen gefunden.',del_project_title:'Projekteintrag löschen',del_project_body:'Den Eintrag des Projekts "{name}" aus Cyclotopus löschen? Der Ordner {path} auf der Festplatte bleibt unberührt.',btn_cancel:'Abbrechen',btn_delete_confirm:'Löschen',greet_morning:'Guten Morgen.',greet_afternoon:'Guten Tag.',greet_evening:'Guten Abend.',
@@ -3872,6 +3922,7 @@
         badge_installed: 'Installiert', badge_not_found: 'Nicht gefunden', btn_copy: 'Kopieren', btn_delete: 'Löschen'
       },
       it: {
+        tab_diff:'Revisione Diff',diff_title:'Cosa è cambiato nel progetto',diff_refresh:'Aggiorna',diff_empty:'Nessuna modifica nel progetto. L albero è pulito.',diff_not_git:'Questa cartella non è un repository Git, nessun diff da rivedere.',diff_untracked:'Nuovi file (non tracciati)',
         dash_title:'Riepilogo del progetto',dash_runs:'flussi eseguiti',dash_time_project:'tempo di flusso in questo progetto',dash_time_total:'tempo totale sulla piattaforma',dash_agents_used:'agenti usati',
         title_collapse:'Comprimi o espandi la barra laterale',title_new_project:'Apri una cartella esistente o clona un repository come progetto',title_repo:'Seleziona cartella locale o clona repository GitHub',title_stack:'Tutta la squadra diventa specialista di questo stack in ogni fase del flusso',title_home:'Torna a Home',title_dictate:'Detta in Maestro',title_export_md:'Esporta questa conversazione in Markdown',title_export_json:'Esporta questa conversazione in JSON',title_export_flow_md:'Esporta il risultato del flusso in Markdown',title_export_flow_json:'Esporta il risultato del flusso in JSON',title_autonomous:'Modalità autonoma: l agente gira senza chiedere permesso agli strumenti. Usala solo in cartelle fidate.',title_expand:'Espandi la casella del prompt',title_continue:'Se una fase fallisce (credito, limite, login), registra l errore e continua invece di fermare il flusso.',title_close:'Chiudi',title_remove_key:'Rimuovi scorciatoia',sessions_empty:'Nessuna sessione precedente salvata ancora.',clone_dest_lbl:'Clona in questa cartella (vuoto usa la cartella interna di Cyclotopus)',
         grp_projects:'Progetti',grp_work:'Lavoro',grp_agents:'Agenti',grp_history:'Cronologia',grp_system:'Sistema',btn_new_project:'+ Nuovo progetto',search_projects:'Cerca progetti',welcome_sub:'Inizia il tuo progetto qui. Scegli una cartella per cominciare; nulla gira fuori da un progetto.',btn_open_folder:'Apri cartella',btn_clone_github:'Clona da GitHub',recent_projects:'Progetti recenti',stack_ph:'Stack del progetto (es.: Node.js)',mcp_empty:'Nessun MCP trovato nelle configurazioni degli agenti.',del_project_title:'Elimina registro del progetto',del_project_body:'Eliminare il registro del progetto "{name}" da Cyclotopus? La cartella {path} su disco non sarà toccata.',btn_cancel:'Annulla',btn_delete_confirm:'Elimina',greet_morning:'Buongiorno.',greet_afternoon:'Buon pomeriggio.',greet_evening:'Buonasera.',
