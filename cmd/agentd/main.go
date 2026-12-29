@@ -58,9 +58,9 @@ func main() {
 	url := "http://" + *addr
 	quitKey := "Ctrl+C"
 	if runtime.GOOS == "darwin" {
-		quitKey = "Cmd+C"
+		quitKey = "Control+C"
 	}
-	log.Printf("Cyclotopus Deck %s em %s (%s para encerrar)", Version, url, quitKey)
+	log.Printf("Cyclotopus Deck %s running at %s (%s to quit)", Version, url, quitKey)
 
 	if !*noOpen {
 		go func() {
@@ -84,11 +84,7 @@ func main() {
 			log.Fatalf("agentd: %v", err)
 		}
 	case <-ctx.Done():
-		shutdownCtx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
-		defer cancel()
-		if err := httpServer.Shutdown(shutdownCtx); err != nil {
-			log.Printf("agentd: shutdown: %v", err)
-		}
+		_ = httpServer.Close()
 	}
 }
 

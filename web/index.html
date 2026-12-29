@@ -16,19 +16,17 @@
 </head>
 
 <body>
-  <header>
+  <header id="app-header">
     <div class="header-left">
-      <div id="brand-logo" onclick="switchView('home')"
-        style="display:flex;align-items:center;gap:10px;cursor:pointer;">
-        <img src="/assets/-cyclotopus-brand-logo.svg" width="180" alt="Cyclotopus Deck"
-          style="filter: brightness(0) invert(1); object-fit: contain; height: auto;" />
+      <div class="ui-s1" id="brand-logo" onclick="switchView('home')">
+        <img class="ui-s2" src="/assets/-cyclotopus-brand-logo.svg" width="180" alt="Cyclotopus Deck" />
       </div>
     </div>
     <div class="header-center">
       <div class="nav-tabs">
-        <div style="display:flex;gap:6px;">
-          <input id="projectSearch" data-i18n-placeholder="search_projects" placeholder="Pesquisar projetos"
-            style="flex:1;" oninput="renderProjects()" />
+        <div class="ui-s3">
+          <input class="ui-s4" id="projectSearch" data-i18n-placeholder="search_projects"
+            placeholder="Pesquisar projetos" oninput="renderProjects()" />
           <button onclick="document.body.classList.toggle('sidebar-collapsed')" data-i18n-title="title_collapse"
             title="Recolher ou expandir a barra lateral">⇤</button>
         </div>
@@ -36,24 +34,21 @@
           <button id="modeWork" class="active" onclick="setWorkCode('work')">Work</button>
           <button id="modeCode" onclick="setWorkCode('code')">Code</button>
         </div>
-        <div id="activeProjectFolder"
-          style="font-size:12px;color:#9ca3af;padding:2px 8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">
+        <div class="ui-s5" id="activeProjectFolder">
         </div>
-        <div class="nav-group" style="cursor:default;" data-i18n="grp_projects">Projetos</div>
-        <div id="projectList" style="display:flex;flex-direction:column;gap:4px;"></div>
+        <div class="nav-group ui-s6" data-i18n="grp_projects">Projetos</div>
+        <div class="ui-s7" id="projectList"></div>
         <button class="nav-tab" onclick="openRepoModal()" data-i18n-title="title_new_project"
           title="Abrir uma pasta existente ou clonar um repositório como projeto" data-i18n="btn_new_project">+ Novo
           projeto</button>
         <button class="nav-group" onclick="toggleNavGroup(this)" data-i18n="grp_work">Trabalho</button>
         <button class="nav-tab active" id="tab-home" onclick="switchView('home')"><img src="/assets/gauge.svg"
-            width="15" height="15" alt="" class="icon-btn" /><span
-            data-i18n="tab_home">Agentes</span></button>
+            width="15" height="15" alt="" class="icon-btn" /><span data-i18n="tab_home">Agentes</span></button>
         <button class="nav-tab" id="tab-monitor" onclick="switchView('monitor')"><img src="/assets/robot.svg" width="15"
-            height="15" alt="" class="icon-btn" /><span
-            data-i18n="tab_monitor">Monitor Ativo</span> (<span id="activeCount">0</span>)</button>
+            height="15" alt="" class="icon-btn" /><span data-i18n="tab_monitor">Monitor Ativo</span> (<span
+            id="activeCount">0</span>)</button>
         <button class="nav-tab" id="tab-chat" onclick="switchView('chat')"><img src="/assets/pencil-line.svg" width="15"
-            height="15" alt=""
-            class="icon-btn" /><span>Chat</span></button>
+            height="15" alt="" class="icon-btn" /><span>Chat</span></button>
         <button class="nav-tab" id="tab-flow" onclick="switchView('flow')"><img src="/assets/play.svg" width="15"
             height="15" alt="" class="icon-btn" /><span>Fluxo
             (Pipeline)</span></button>
@@ -63,23 +58,22 @@
         <button class="nav-tab" onclick="openMCPModal()"><span>MCPs</span></button>
         <button class="nav-group" onclick="toggleNavGroup(this)" data-i18n="grp_history">Histórico</button>
         <button class="nav-tab" id="tab-voice" onclick="switchView('voice')"><img src="/assets/user-sound.svg"
-            width="15" height="15" alt="" class="icon-btn" /><span
-            data-i18n="tab_voice">Histórico de Voz</span></button>
+            width="15" height="15" alt="" class="icon-btn" /><span data-i18n="tab_voice">Histórico de
+            Voz</span></button>
         <button class="nav-tab" id="tab-settings" onclick="switchView('settings')"><img src="/assets/gear-six.svg"
             width="15" height="15" alt="" class="icon-btn" /><span
             data-i18n="tab_settings">Configurações</span></button>
       </div>
-      <span id="pendingPill" class="pill warn" style="display:none;">0 aprovações</span>
+      <span id="pendingPill" class="pill warn u-hidden">0 aprovações</span>
     </div>
   </header>
 
-  <div id="projectHeader"
-    style="display:none;align-items:baseline;gap:15px;padding:10px 4px 0;justify-content: center;">
-    <span id="projectHeaderName" style="font-size:18px;font-weight:700;"></span>
-    <span id="projectHeaderPath" style="font-size:12px;color:#6b7280;"></span>
-    <input id="projectStackInput" list="stackOptions" data-i18n-placeholder="stack_ph"
+  <div class="ui-s8" id="projectHeader">
+    <span class="ui-s9" id="projectHeaderName"></span>
+    <span class="ui-s10" id="projectHeaderPath"></span>
+    <input class="ui-s11" id="projectStackInput" list="stackOptions" data-i18n-placeholder="stack_ph"
       placeholder="Stack do projeto (ex.: Node.js)" data-i18n-title="title_stack"
-      title="A equipe inteira vira especialista nesta stack em todas as etapas do fluxo" style="max-width:240px;"
+      title="A equipe inteira vira especialista nesta stack em todas as etapas do fluxo"
       onchange="saveProjectStack(this.value)" />
     <datalist id="stackOptions">
       <option value="Node.js / TypeScript"></option>
@@ -92,14 +86,12 @@
       <option value="Elixir"></option>
     </datalist>
   </div>
-  <div id="welcomeOverlay"
-    style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.7);z-index:60;align-items:center;justify-content:center;">
-    <div
-      style="background:#14171d;border:1px solid #242933;border-radius:12px;padding:32px;max-width:520px;width:92%;text-align:center;">
-      <h2 style="margin:0 0 8px;">Bem-vindo ao Cyclotopus Deck</h2>
-      <p style="color:#9ca3af;font-size:14px;line-height:1.6;">Tudo aqui vive dentro de um projeto: agentes, fluxo,
+  <div class="ui-s12" id="welcomeOverlay">
+    <div class="ui-s13">
+      <h2 class="ui-s14">Bem-vindo ao Cyclotopus Deck</h2>
+      <p class="ui-s15">Tudo aqui vive dentro de um projeto: agentes, fluxo,
         conversas e histórico. Comece abrindo a pasta de um projeto ou clonando um repositório.</p>
-      <div style="display:flex;gap:10px;justify-content:center;margin-top:18px;flex-wrap:wrap;">
+      <div class="ui-s16">
         <button class="primary"
           onclick="document.getElementById('welcomeOverlay').style.display='none';openRepoModal();">Abrir pasta do
           projeto</button>
@@ -111,26 +103,25 @@
   </div>
   <div id="toastStack"></div>
 
-  <section id="view-welcome" style="display:none;max-width:720px;margin:0 auto;padding:0 20px;">
-    <div
-      style="min-height:calc(100vh - 140px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;">
+  <section class="ui-s17" id="view-welcome">
+    <div class="ui-s18">
       <img id="logo-splash" src="/assets/CyclotopusDeck-Splash.webp" alt="Cyclotopus Deck" />
-      <h1 id="welcomeGreeting" style="margin:16px 0 6px;">Boa noite.</h1>
-      <p style="color:#9ca3af;font-size:15px;" data-i18n="welcome_sub">Inicie por aqui o seu projeto. Escolha uma pasta
+      <h1 class="ui-s19" id="welcomeGreeting">Boa noite.</h1>
+      <p class="ui-s20" data-i18n="welcome_sub">Inicie por aqui o seu projeto. Escolha uma pasta
         para começar; nada roda
         fora de um projeto.</p>
-      <div style="display:flex;gap:10px;justify-content:center;margin:22px 0;flex-wrap:wrap;">
+      <div class="ui-s21">
         <button class="primary" onclick="openRepoModal()" data-i18n="btn_open_folder">Abrir pasta</button>
         <button onclick="openRepoModal();toggleRepoMode('github');" data-i18n="btn_clone_github">Clonar do
           GitHub</button>
       </div>
-      <div id="welcomeRecents" style="max-width:670px;width:100%;margin:0 auto;text-align:left;"></div>
+      <div class="ui-s22" id="welcomeRecents"></div>
     </div>
   </section>
 
   <!-- HOME / DASHBOARD -->
   <section id="view-home">
-    <div id="dashboardSummary" style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:18px;"></div>
+    <div class="ui-s23" id="dashboardSummary"></div>
     <style>
       div#dashboardSummary {
         display: flex;
@@ -138,14 +129,13 @@
         margin: 30px 0px 0px 0px;
       }
     </style>
-    <h2 style="margin-bottom:10px;" data-i18n="home_history">Histórico / Retomar Sessão</h2>
+    <h2 class="ui-s24" data-i18n="home_history">Histórico / Retomar Sessão</h2>
     <div id="history" class="history-list"></div>
 
-    <div
-      style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:12px;flex-wrap:wrap;">
-      <h2 id="installedAgentsTitle" style="margin:0;" data-i18n="home_installed">Agentes Instalados (PATH)</h2>
-      <input id="agentSearch" data-i18n-placeholder="home_filter" placeholder="Filtrar agente..."
-        oninput="renderCatalog()" style="width:220px;" />
+    <div class="ui-s25">
+      <h2 class="ui-s26" id="installedAgentsTitle" data-i18n="home_installed">Agentes Instalados (PATH)</h2>
+      <input class="ui-s27" id="agentSearch" data-i18n-placeholder="home_filter" placeholder="Filtrar agente..."
+        oninput="renderCatalog()" />
     </div>
     <div id="catalogInstalled" class="catalog-grid"></div>
 
@@ -160,35 +150,33 @@
   </section>
 
   <!-- MONITOR ATIVO -->
-  <section id="view-monitor" style="display:none;">
+  <section class="u-hidden" id="view-monitor">
     <div class="monitor-top">
-      <div id="maestroBox" class="maestro-box" onmousedown="focusMaestro()" style="width:100%;max-width:720px;">
-        <select id="maestroTarget" style="max-width:170px;">
+      <div id="maestroBox" class="maestro-box ui-s28" onmousedown="focusMaestro()">
+        <select class="ui-s29" id="maestroTarget">
           <option value="@all">@all</option>
         </select>
-        <input id="maestroInput" style="flex:1;border:none;background:transparent;" data-i18n-placeholder="maestro_ph"
+        <input class="ui-s30" id="maestroInput" data-i18n-placeholder="maestro_ph"
           placeholder="Maestro: digite a ordem (Enter para enviar)" onkeydown="if(event.key==='Enter') sendMaestro()" />
-        <button id="maestroVoiceBtn" onclick="toggleVoice('__maestro__')" data-i18n-title="title_dictate"
-          title="Ditar no Maestro" style="display:flex;align-items:center;padding:6px 8px;">
-          <img src="/assets/microphone.svg" width="16" height="16" alt="Ditar" style="filter: invert(1);" />
+        <button class="ui-s31" id="maestroVoiceBtn" onclick="toggleVoice('__maestro__')" data-i18n-title="title_dictate"
+          title="Ditar no Maestro">
+          <img class="ui-s32" src="/assets/microphone.svg" width="16" height="16" alt="Ditar" />
         </button>
         <button class="primary" onclick="sendMaestro()" data-i18n="btn_send">Enviar</button>
       </div>
     </div>
     <div id="grid" class="grid"></div>
-    <div id="empty" class="empty empty-centered" style="display:none;">
-      <img src="/assets/warning.svg" width="32" height="32" alt="" class="icon-warn"
-        style="opacity:0.9;margin-bottom:12px;" />
+    <div id="empty" class="empty empty-centered u-hidden">
+      <img src="/assets/warning.svg" width="32" height="32" alt="" class="icon-warn ui-s33" />
       <div data-i18n="mon_empty">Nenhuma sessão ativa. Volte para a Home e clique em "Iniciar Agente".</div>
     </div>
   </section>
 
   <!-- HISTÓRICO DE VOZ / PEDIDOS -->
-  <section id="view-voice" style="display:none;">
-    <div
-      style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px;">
-      <h2 style="margin:0;" data-i18n="voice_title">Histórico de Voz e Pedidos</h2>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+  <section class="u-hidden" id="view-voice">
+    <div class="ui-s34">
+      <h2 class="ui-s26" data-i18n="voice_title">Histórico de Voz e Pedidos</h2>
+      <div class="ui-s35">
         <select id="voiceViewMode" onchange="loadVoiceHistory()">
           <option value="prompts" data-i18n="voice_prompts">Somente Pedidos</option>
           <option value="all" data-i18n="voice_all">Pedidos + Respostas</option>
@@ -199,40 +187,36 @@
         <button id="voiceSelectAllBtn" onclick="toggleSelectAllVoice()" data-i18n="voice_sel_all">Selecionar
           Todas</button>
         <button class="danger" onclick="deleteSelectedVoice()"><img src="/assets/trash.svg" width="14" height="14"
-            alt="" class="icon-btn" /><span
-            data-i18n="voice_del_sel">Apagar Selecionados</span></button>
+            alt="" class="icon-btn" /><span data-i18n="voice_del_sel">Apagar Selecionados</span></button>
       </div>
     </div>
     <div id="voiceHistoryList" class="history-list"></div>
   </section>
 
   <!-- CHAT -->
-  <section id="view-chat" style="display:none;">
-    <div style="display:flex;gap:16px;height:calc(100vh - 40px);">
-      <aside
-        style="width:260px;background:#14171d;border:1px solid #242933;border-radius:8px;padding:12px;display:flex;flex-direction:column;gap:10px;">
-        <button class="primary" onclick="newChatConversation()" style="width:100%;">+ Nova Conversa</button>
-        <div id="chatConvList" style="flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:6px;"></div>
+  <section class="u-hidden" id="view-chat">
+    <div class="ui-s36">
+      <aside class="ui-s37">
+        <button class="primary ui-s38" onclick="newChatConversation()">+ Nova Conversa</button>
+        <div class="ui-s39" id="chatConvList"></div>
       </aside>
-      <div
-        style="flex:1;background:#14171d;border:1px solid #242933;border-radius:8px;display:flex;flex-direction:column;overflow:hidden;">
-        <div id="chatHeader"
-          style="padding:12px 16px;border-bottom:1px solid #242933;display:flex;align-items:center;gap:10px;font-weight:600;">
-          <div id="chatHeaderTitle" style="display:flex;align-items:center;gap:10px;">Chat</div>
-          <span style="flex:1;"></span>
+      <div class="ui-s40">
+        <div class="ui-s41" id="chatHeader">
+          <div class="ui-s42" id="chatHeaderTitle">Chat</div>
+          <span class="ui-s4"></span>
           <button onclick="exportChat('md')" data-i18n-title="title_export_md"
             title="Exportar esta conversa em Markdown">Exportar .MD</button>
           <button onclick="exportChat('json')" data-i18n-title="title_export_json"
             title="Exportar esta conversa em JSON">Exportar .JSON</button>
         </div>
-        <div id="chatMessages" style="flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px;">
+        <div class="ui-s43" id="chatMessages">
         </div>
         <div class="prompt-box" id="chatPromptBox">
           <textarea id="chatInput" rows="3"
             placeholder="Digite sua mensagem para o agente. Enter envia, Shift+Enter quebra a linha."
             onkeydown="promptKeydown(event, sendChatMessage)" oninput="promptInput(this, 'chatCount')"></textarea>
           <div class="prompt-toolbar">
-            <select id="chatAgentSelect" onchange="selectChatAgent(this.value)" style="max-width:210px;"></select>
+            <select class="ui-s44" id="chatAgentSelect" onchange="selectChatAgent(this.value)"></select>
             <label class="prompt-toggle" data-i18n-title="title_autonomous"
               title="Modo autônomo: o agente roda sem pedir permissão nas ferramentas. Use só em pasta que você confia."><input
                 type="checkbox" id="chatAutonomous"> Autônomo</label>
@@ -248,13 +232,11 @@
   </section>
 
   <!-- FLUXO (PIPELINE) -->
-  <section id="view-flow" style="display:none;">
-    <div
-      style="background:#14171d;border:1px solid #242933;border-radius:8px;display:flex;flex-direction:column;height:calc(100vh - 40px);overflow:hidden;">
-      <div
-        style="padding:12px 16px;border-bottom:1px solid #242933;display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:600;">
+  <section class="u-hidden" id="view-flow">
+    <div class="ui-s45">
+      <div class="ui-s46">
         <span>Fluxo Multi-Agente (Pipeline)</span>
-        <div style="display:flex;gap:8px;">
+        <div class="ui-s47">
           <button onclick="exportFlow('md')" data-i18n-title="title_export_flow_md"
             title="Exportar o resultado do fluxo em Markdown">Exportar .MD</button>
           <button onclick="exportFlow('json')" data-i18n-title="title_export_flow_json"
@@ -263,15 +245,13 @@
           <button onclick="addFlowStep()">+ Adicionar Etapa</button>
         </div>
       </div>
-      <div style="flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:16px;">
-        <div id="flowTask"
-          style="display:none;background:#101318;border:1px solid #2e3440;border-left:3px solid #3fb950;border-radius:8px;padding:12px 14px;white-space:pre-wrap;font-size:13px;line-height:1.5;">
+      <div class="ui-s48">
+        <div class="ui-s49" id="flowTask">
         </div>
-        <div id="flowSummary"
-          style="display:none;background:#101318;border:1px solid #2e3440;border-radius:8px;padding:12px 14px;font-size:13px;font-weight:600;">
+        <div class="ui-s50" id="flowSummary">
         </div>
-        <div id="flowNodes" style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;"></div>
-        <div id="flowResults" style="display:flex;flex-direction:column;gap:10px;"></div>
+        <div class="ui-s51" id="flowNodes"></div>
+        <div class="ui-s52" id="flowResults"></div>
         <div id="flowHistory"></div>
       </div>
       <div class="prompt-box" id="flowPromptBox">
@@ -296,23 +276,21 @@
   </section>
 
   <!-- CONFIGURAÇÕES -->
-  <div id="view-diff" class="view" style="display:none;">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-      <h2 style="margin:0;" data-i18n="diff_title">O que mudou no projeto</h2>
+  <div id="view-diff" class="view u-hidden">
+    <div class="ui-s53">
+      <h2 class="ui-s26" data-i18n="diff_title">O que mudou no projeto</h2>
       <button onclick="loadDiff()" data-i18n="diff_refresh">Atualizar</button>
     </div>
-    <div id="diffBody"
-      style="font-family:'PT Mono',monospace;font-size:12.5px;line-height:1.55;overflow-x:auto;background:#0d1117;border:1px solid #242933;border-radius:10px;padding:14px;white-space:pre;">
+    <div class="ui-s54" id="diffBody">
     </div>
   </div>
-  <section id="view-settings" style="display:none;">
+  <section class="u-hidden" id="view-settings">
     <div class="settings-box">
-      <h2 style="margin:0;" data-i18n="cfg_title">Configurações do Cockpit</h2>
+      <h2 class="ui-s26" data-i18n="cfg_title">Configurações do Cockpit</h2>
       <div class="setting-row">
         <span data-i18n="cfg_scan">Escanear novas instalações de terminal</span>
         <button id="scanBtn" onclick="scanWithFeedback()"><img src="/assets/list-magnifying-glass.svg" width="15"
-            height="15" alt=""
-            class="icon-btn" /><span>Scan</span></button>
+            height="15" alt="" class="icon-btn" /><span>Scan</span></button>
       </div>
       <div class="setting-row">
         <span data-i18n="ui_lang">Idioma da interface (i18n)</span>
@@ -342,8 +320,8 @@
       </div>
       <div class="setting-row">
         <span data-i18n="cfg_parakeet">Modelo Parakeet Ultra (~706 MB)</span>
-        <div style="display:flex;gap:8px;align-items:center;">
-          <span id="voicePill" class="pill" style="padding:10px 20px;">Parakeet: ...</span>
+        <div class="ui-s55">
+          <span id="voicePill" class="pill ui-s56">Parakeet: ...</span>
           <button id="downloadParakeetBtn" class="primary" onclick="downloadParakeet()">Baixar</button>
         </div>
       </div>
@@ -371,13 +349,12 @@
       </div>
       <div class="setting-row">
         <span data-i18n="cfg_voice_key">Atalho do ditado por voz</span>
-        <div style="display:flex;gap:8px;align-items:center;">
-          <span id="voiceKeyDisplay" class="pill" style="padding:10px 20px;">Alt + Space</span>
-          <button id="recordKeyBtn" data-i18n="btn_record_key" onclick="startRecordVoiceKey()"
-            style="display:none;">Gravar Atalho</button>
-          <button id="clearKeyBtn" onclick="clearVoiceKey()" data-i18n-title="title_remove_key" title="Remover atalho"
-            style="padding:6px 8px;"><img src="/assets/trash.svg" width="14" height="14" alt=""
-              style="filter:invert(1);vertical-align:-2px;" /></button>
+        <div class="ui-s55">
+          <span id="voiceKeyDisplay" class="pill ui-s56">Alt + Space</span>
+          <button class="u-hidden" id="recordKeyBtn" data-i18n="btn_record_key" onclick="startRecordVoiceKey()">Gravar
+            Atalho</button>
+          <button class="ui-s57" id="clearKeyBtn" onclick="clearVoiceKey()" data-i18n-title="title_remove_key"
+            title="Remover atalho"><img class="ui-s58" src="/assets/trash.svg" width="14" height="14" alt="" /></button>
         </div>
       </div>
       <div class="setting-row">
@@ -390,61 +367,60 @@
       </div>
       <div class="setting-row">
         <span data-i18n="cfg_assets">Assets locais (100% offline-first)</span>
-        <span style="font-size:12px;color:#4ade80;">web/vendor/</span>
+        <span class="ui-s59">web/vendor/</span>
       </div>
     </div>
 
-    <div class="settings-box" style="margin:20px auto 0;">
-      <div style="display:flex;justify-content:space-between;align-items:center;">
-        <h2 style="margin:0;font-size:16px;" data-i18n="cfg_logs_title">Logs do Sistema</h2>
-        <div style="display:flex;gap:8px;">
+    <div class="settings-box ui-s60">
+      <div class="ui-s61">
+        <h2 class="ui-s62" data-i18n="cfg_logs_title">Logs do Sistema</h2>
+        <div class="ui-s47">
           <button onclick="toggleLogsPanel()" id="toggleLogsBtn">Ver Logs</button>
           <button onclick="clearSystemLogs()">Limpar</button>
         </div>
       </div>
-      <div id="logsConsole"
-        style="display:none;background:#090b0f;border:1px solid #242933;border-radius:6px;padding:12px;height:220px;overflow-y:auto;font-family:'PT Mono',monospace;font-size:12px;line-height:1.5;white-space:pre-wrap;">
+      <div class="ui-s63" id="logsConsole">
       </div>
     </div>
 
-    <div class="settings-box" style="margin:20px auto 0;border-color:#6e2b2f;">
-      <h2 style="margin:0;color:#f87171;" data-i18n="dz_title">Danger Zone</h2>
+    <div class="settings-box ui-s64">
+      <h2 class="ui-s65" data-i18n="dz_title">Danger Zone</h2>
       <div class="setting-row">
         <span data-i18n="dz_clear_sess">Limpar todo o histórico de sessões</span>
-        <button class="danger danger-zone-btn" onclick="confirmDangerAction('sessions')"><img src="/assets/trash.svg"
-            width="14" height="14" alt="" style="filter:invert(1);" /><span data-i18n="dz_btn_sess">Limpar
+        <button class="danger danger-zone-btn" onclick="confirmDangerAction('sessions')"><img class="ui-s66"
+            src="/assets/trash.svg" width="14" height="14" alt="" /><span data-i18n="dz_btn_sess">Limpar
             Histórico</span></button>
       </div>
       <div class="setting-row">
         <span data-i18n="dz_clear_voice">Apagar todo o histórico de voz e pedidos</span>
-        <button class="danger danger-zone-btn" onclick="confirmDangerAction('voice')"><img src="/assets/trash.svg"
-            width="14" height="14" alt="" style="filter:invert(1);" /><span data-i18n="dz_btn_voice">Apagar Histórico de
+        <button class="danger danger-zone-btn" onclick="confirmDangerAction('voice')"><img class="ui-s66"
+            src="/assets/trash.svg" width="14" height="14" alt="" /><span data-i18n="dz_btn_voice">Apagar Histórico de
             Voz</span></button>
       </div>
       <div class="setting-row" id="dzParakeetRow">
         <span data-i18n="dz_del_parakeet">Deletar modelo Parakeet Ultra (~706 MB)</span>
         <button id="removeParakeetBtn" class="danger danger-zone-btn" onclick="confirmDangerAction('parakeet')"
-          disabled><img src="/assets/trash.svg" width="14" height="14" alt="" style="filter:invert(1);" /><span
+          disabled><img class="ui-s66" src="/assets/trash.svg" width="14" height="14" alt="" /><span
             data-i18n="dz_btn_parakeet">Deletar Modelo</span></button>
       </div>
     </div>
   </section>
 
   <div id="skillsModal" class="modal-backdrop" onclick="if(event.target===this) closeSkillsModal()">
-    <div class="modal-box" style="width:620px;max-width:94vw;max-height:86vh;overflow-y:auto;">
-      <div style="display:flex;justify-content:space-between;align-items:center;">
-        <h2 style="margin:0;">Skills de Desenvolvimento</h2>
-        <button onclick="closeSkillsModal()" style="padding:4px 10px;">✕</button>
+    <div class="modal-box ui-s67">
+      <div class="ui-s61">
+        <h2 class="ui-s26">Skills de Desenvolvimento</h2>
+        <button class="ui-s68" onclick="closeSkillsModal()">✕</button>
       </div>
-      <div id="skillsList" style="display:flex;flex-direction:column;gap:8px;"></div>
-      <div style="border-top:1px solid #242933;padding-top:12px;display:flex;flex-direction:column;gap:8px;">
-        <strong id="skillFormTitle" style="font-size:13px;">Nova Skill</strong>
+      <div class="ui-s69" id="skillsList"></div>
+      <div class="ui-s70">
+        <strong class="ui-s71" id="skillFormTitle">Nova Skill</strong>
         <input id="skillIdInput" type="hidden" />
         <input id="skillNameInput" placeholder="Nome da skill (ex.: Verificador de CHANGELOG)" />
         <input id="skillDescInput" placeholder="Descrição curta (opcional)" />
-        <textarea id="skillPromptInput" rows="3" placeholder="Prompt de instrução da skill..."
-          style="background:#181c23;color:#e4e6eb;border:1px solid #2e3440;border-radius:6px;padding:8px 12px;font-family:'Prompt',sans-serif;font-size:13px;resize:vertical;"></textarea>
-        <div style="display:flex;justify-content:flex-end;gap:8px;">
+        <textarea class="ui-s72" id="skillPromptInput" rows="3"
+          placeholder="Prompt de instrução da skill..."></textarea>
+        <div class="ui-s73">
           <button onclick="resetSkillForm()">Limpar</button>
           <button class="primary" onclick="saveSkillForm()">Salvar Skill</button>
         </div>
@@ -453,46 +429,42 @@
   </div>
 
   <div id="dangerConfirmModal" class="modal-backdrop" onclick="if(event.target===this) closeDangerConfirmModal()">
-    <div class="modal-box" style="width:460px;max-width:92vw;border-color:#6e2b2f;">
-      <h3 id="dangerConfirmTitle" style="margin:0;color:#f87171;">Confirmar exclusão</h3>
-      <p id="dangerConfirmDesc" style="margin:0;font-size:13px;color:#d1d5db;line-height:1.45;"></p>
-      <div style="font-size:12px;color:#9ca3af;">
-        <span data-i18n="dz_type">Digite</span> <code id="dangerConfirmPhrase"
-          style="background:#111827;color:#fca5a5;padding:2px 6px;border-radius:4px;border:1px solid #374151;user-select:all;"></code>
+    <div class="modal-box ui-s74">
+      <h3 class="ui-s65" id="dangerConfirmTitle">Confirmar exclusão</h3>
+      <p class="ui-s75" id="dangerConfirmDesc"></p>
+      <div class="ui-s76">
+        <span data-i18n="dz_type">Digite</span> <code class="ui-s77" id="dangerConfirmPhrase"></code>
         <span data-i18n="dz_to_confirm">para confirmar:</span>
       </div>
-      <input type="text" id="dangerConfirmInput" autocomplete="off" spellcheck="false"
-        oninput="checkDangerConfirmInput()"
-        style="width:100%;box-sizing:border-box;padding:8px 10px;background:#111827;color:#f3f4f6;border:1px solid #374151;border-radius:6px;font-size:13px;" />
-      <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:4px;">
+      <input class="ui-s78" type="text" id="dangerConfirmInput" autocomplete="off" spellcheck="false"
+        oninput="checkDangerConfirmInput()" />
+      <div class="ui-s79">
         <button onclick="closeDangerConfirmModal()" data-i18n="btn_cancel">Cancelar</button>
         <button id="dangerConfirmBtn" class="danger" disabled onclick="executeDangerAction()"><img
-            src="/assets/trash.svg" width="14" height="14" alt=""
-            class="icon-btn" /><span
+            src="/assets/trash.svg" width="14" height="14" alt="" class="icon-btn" /><span
             data-i18n="dz_confirm_btn">Confirmar e Deletar</span></button>
       </div>
     </div>
   </div>
 
   <div id="repoModal" class="modal-backdrop" onclick="if(event.target===this) closeRepoModal()">
-    <div class="modal-box" style="width:480px;">
-      <div style="display:flex;justify-content:space-between;align-items:center;">
-        <h2 style="margin:0;" data-i18n="repo_modal_title">Repositório / Pasta do Projeto</h2>
-        <button onclick="closeRepoModal()" data-i18n-title="title_close" title="Fechar"
-          style="padding:4px 10px;">✕</button>
+    <div class="modal-box ui-s80">
+      <div class="ui-s61">
+        <h2 class="ui-s26" data-i18n="repo_modal_title">Repositório / Pasta do Projeto</h2>
+        <button class="ui-s68" onclick="closeRepoModal()" data-i18n-title="title_close" title="Fechar">✕</button>
       </div>
       <input type="hidden" id="repoInput" />
-      <div id="repoLocalSection" style="display:flex;flex-direction:column;gap:12px;">
-        <div style="display:flex;flex-direction:column;gap:8px;">
-          <label style="font-size:12px;color:#9ca3af;" data-i18n="repo_local_lbl">Pasta local</label>
-          <div style="display:flex;gap:8px;">
-            <input id="workdirInput" class="path-input" style="flex:1;" data-i18n-placeholder="repo_path_ph"
+      <div class="ui-s81" id="repoLocalSection">
+        <div class="ui-s69">
+          <label class="ui-s76" data-i18n="repo_local_lbl">Pasta local</label>
+          <div class="ui-s47">
+            <input id="workdirInput" class="path-input ui-s4" data-i18n-placeholder="repo_path_ph"
               placeholder="/caminho/do/projeto" />
             <button onclick="pickFolder()">📁 Finder</button>
           </div>
         </div>
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px;">
-          <button onclick="toggleRepoMode('github')" style="display:flex;align-items:center;gap:6px;">
+        <div class="ui-s82">
+          <button class="ui-s83" onclick="toggleRepoMode('github')">
             <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
               <path
                 d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z" />
@@ -502,15 +474,15 @@
           <button class="primary" onclick="closeRepoModal()" data-i18n="btn_confirm">Confirmar</button>
         </div>
       </div>
-      <div id="repoGithubSection" style="display:none;flex-direction:column;gap:12px;">
-        <div style="display:flex;flex-direction:column;gap:8px;">
-          <label style="font-size:12px;color:#9ca3af;" data-i18n="repo_gh_url">URL do repositório GitHub</label>
-          <input id="cloneUrlInput" style="width:100%;" placeholder="https://github.com/usuario/repo" />
-          <label style="font-size:12px;color:#9ca3af;" data-i18n="clone_dest_lbl">Clonar dentro desta pasta (vazio usa a
+      <div class="ui-s84" id="repoGithubSection">
+        <div class="ui-s69">
+          <label class="ui-s76" data-i18n="repo_gh_url">URL do repositório GitHub</label>
+          <input class="ui-s38" id="cloneUrlInput" placeholder="https://github.com/usuario/repo" />
+          <label class="ui-s76" data-i18n="clone_dest_lbl">Clonar dentro desta pasta (vazio usa a
             pasta interna do Cyclotopus)</label>
-          <input id="cloneDestInput" style="width:100%;" placeholder="/Users/voce/Projetos" />
+          <input class="ui-s38" id="cloneDestInput" placeholder="/Users/voce/Projetos" />
         </div>
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px;">
+        <div class="ui-s82">
           <button onclick="toggleRepoMode('local')" data-i18n="btn_back">Voltar</button>
           <button id="cloneBtn" class="primary" onclick="cloneRepo()" data-i18n="btn_clone">Clonar</button>
         </div>
@@ -519,29 +491,28 @@
   </div>
 
   <div id="downloadModal" class="modal-backdrop">
-    <div class="modal-box" style="gap:14px;">
-      <div style="display:flex;align-items:center;gap:12px;">
-        <div
-          style="width:36px;height:36px;border-radius:10px;background:rgba(35,134,54,0.16);border:1px solid rgba(63,185,80,0.35);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
-          <img src="/assets/microphone.svg" width="18" height="18" alt="" style="filter:invert(1);" />
+    <div class="modal-box ui-s85">
+      <div class="ui-s86">
+        <div class="ui-s87">
+          <img class="ui-s66" src="/assets/microphone.svg" width="18" height="18" alt="" />
         </div>
         <div>
-          <h2 id="downloadModalTitle" style="margin:0;font-size:16px;">Baixando Parakeet Ultra</h2>
-          <div style="font-size:11px;color:#3fb950;font-weight:600;margin-top:2px;">STT Offline • v3 Multilíngue</div>
+          <h2 class="ui-s62" id="downloadModalTitle">Baixando Parakeet Ultra</h2>
+          <div class="ui-s88">STT Offline • v3 Multilíngue</div>
         </div>
       </div>
-      <div id="downloadModalDesc" style="font-size:13px;color:#9ca3af;line-height:1.45;">Aguarde, não feche esta janela.
+      <div class="ui-s89" id="downloadModalDesc">Aguarde, não feche esta janela.
         Se a internet oscilar, o download retoma automaticamente.</div>
-      <div style="display:flex;flex-direction:column;gap:6px;">
-        <div class="progress-track" style="height:10px;">
-          <div id="modalProgress" class="progress-fill" style="transition:width 0.25s ease;"></div>
+      <div class="ui-s90">
+        <div class="progress-track ui-s91">
+          <div id="modalProgress" class="progress-fill ui-s92"></div>
         </div>
-        <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;">
-          <span id="downloadModalStatus" style="color:#9ca3af;">Progresso</span>
-          <span id="modalPct" style="font-weight:600;color:#e6edf3;">0%</span>
+        <div class="ui-s93">
+          <span class="ui-s94" id="downloadModalStatus">Progresso</span>
+          <span class="ui-s95" id="modalPct">0%</span>
         </div>
       </div>
-      <button id="modalCloseBtn" class="primary" style="display:none;width:100%;justify-content:center;"
+      <button id="modalCloseBtn" class="primary ui-s96"
         onclick="document.getElementById('downloadModal').style.display='none'">Concluir</button>
     </div>
   </div>
