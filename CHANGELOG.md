@@ -17,6 +17,7 @@ Todas as mudanças notáveis deste projeto serão documentadas neste arquivo, se
 - **Detalhes inspirados no Paperclip, sem virar clone:** pontinho colorido estável por projeto na barra lateral, seção Agentes na lateral com selo "live" em quem está trabalhando, no mesmo espírito do cronômetro do fluxo.
 
 ### Corrigido
+- **Clone exige pasta escolhida:** botão Clonar só habilita com URL e pasta de destino, com seletor Finder igual ao de abrir projeto; nada clona na pasta do executável.
 - **X do modal de projeto cancela de verdade:** fechar sem confirmar não registra nem reabre projeto; sem projeto escolhido volta para a tela inicial.
 - **Etapa travada não trava mais o fluxo:** timeout de 5 minutos agora encerra de verdade mesmo com processos filhos segurando a saída, pasta do projeto excluída ou movida durante a execução vira erro claro com próximo passo.
 - **Isolamento por projeto:** etapas, resultados e tarefa do fluxo são por projeto; trocar de projeto recarrega o fluxo dele, sem vazar o anterior.

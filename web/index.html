@@ -484,14 +484,17 @@
       <div class="ui-s84" id="repoGithubSection">
         <div class="ui-s69">
           <label class="ui-s76" data-i18n="repo_gh_url">URL do repositório GitHub</label>
-          <input class="ui-s38" id="cloneUrlInput" placeholder="https://github.com/usuario/repo" />
+          <input class="ui-s38" id="cloneUrlInput" placeholder="https://github.com/usuario/repo" oninput="validateClone()" />
           <label class="ui-s76" data-i18n="clone_dest_lbl">Clonar dentro desta pasta (vazio usa a
             pasta interna do Cyclotopus)</label>
-          <input class="ui-s38" id="cloneDestInput" placeholder="/Users/voce/Projetos" />
+          <div class="ui-s47">
+            <input class="ui-s38" id="cloneDestInput" placeholder="/Users/voce/Projetos" oninput="validateClone()" />
+            <button onclick="pickCloneDest()">📁 Finder</button>
+          </div>
         </div>
         <div class="ui-s82">
           <button onclick="toggleRepoMode('local')" data-i18n="btn_back">Voltar</button>
-          <button id="cloneBtn" class="primary" onclick="cloneRepo()" data-i18n="btn_clone">Clonar</button>
+          <button id="cloneBtn" class="primary" onclick="cloneRepo()" data-i18n="btn_clone" disabled>Clonar</button>
         </div>
       </div>
     </div>
@@ -1590,6 +1593,19 @@
       }
     }
 
+    function validateClone() {
+      const url = document.getElementById('cloneUrlInput').value.trim();
+      const dest = document.getElementById('cloneDestInput').value.trim();
+      document.getElementById('cloneBtn').disabled = !(url && dest);
+    }
+    async function pickCloneDest() {
+      const res = await fetch('/api/pick-folder');
+      const data = await res.json();
+      if (data.path) {
+        document.getElementById('cloneDestInput').value = data.path;
+        validateClone();
+      }
+    }
     async function cloneRepo() {
       const url = document.getElementById('cloneUrlInput').value.trim();
       if (!url) return;
