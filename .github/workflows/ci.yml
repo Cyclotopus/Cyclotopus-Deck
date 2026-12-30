@@ -12,10 +12,20 @@ jobs:
   build:
     name: build, vet, test (${{ matrix.os }})
     runs-on: ${{ matrix.os }}
+    # macOS hosted runners have been failing to be acquired at all
+    # (capacity, 2026-12-29), turning CI red without running a step.
+    # Keep the macOS job for signal, but do not let runner capacity
+    # block the workflow. Ubuntu stays required, and cross-build
+    # already compiles the darwin binaries.
+    continue-on-error: ${{ matrix.experimental }}
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest]
+        include:
+          - os: ubuntu-latest
+            experimental: false
+          - os: macos-latest
+            experimental: true
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-go@v5
