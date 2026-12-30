@@ -507,7 +507,7 @@ button.danger {
 }
 
 .history-item {
-  height: 80px;
+  min-height: 80px;
   background: #14171d;
   border: 1px solid #242933;
   border-radius: 8px;
@@ -2199,4 +2199,10 @@ header .nav-tab.active {
 .maestro-box {
   background: var(--bg-surface);
   border-color: var(--border-card);
+}
+.voice-text-clamp {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
