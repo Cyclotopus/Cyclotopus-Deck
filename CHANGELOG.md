@@ -5,6 +5,7 @@ Todas as mudanças notáveis deste projeto serão documentadas neste arquivo, se
 ## [Não lançado]
 
 ### Adicionado
+- **Card do prompt no fluxo:** instrução aparece em azul acima das etapas, como mensagem do usuário num chat.
 - **Parar fluxo:** botão durante a execução interrompe o agente atual e não chama as próximas etapas.
 - **Sinal sonoro ao concluir o fluxo:** duas notas suaves geradas no navegador, sem arquivo de áudio.
 - **Skills do dia a dia:** Dev padrão rápido, Frontend/UI, Correção de Bug e Dados/SQL.

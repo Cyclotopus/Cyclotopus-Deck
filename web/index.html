@@ -882,7 +882,7 @@
       const taskBox = document.getElementById('flowTask');
       if (taskBox) {
         taskBox.style.display = flowTaskText ? 'block' : 'none';
-        taskBox.textContent = flowTaskText ? `Tarefa: ${flowTaskText}` : '';
+        taskBox.className = 'prompt-card'; taskBox.textContent = flowTaskText;
       }
       renderFlowHistory();
       const summaryBox = document.getElementById('flowSummary');
