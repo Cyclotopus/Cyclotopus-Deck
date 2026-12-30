@@ -1954,3 +1954,46 @@ header .nav-tab.active {
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
+
+/* Design pass: tokens e consistência visual, sem framework */
+:root {
+  --ds-bg: #0a0b0e;
+  --ds-surface: #12141a;
+  --ds-surface-2: #171a21;
+  --ds-border: #232833;
+  --ds-text: #e6e9ef;
+  --ds-muted: #9aa3b2;
+  --ds-accent: #3fb950;
+  --ds-radius: 12px;
+  --ds-space: 16px;
+}
+body { background: var(--ds-bg); color: var(--ds-text); }
+button {
+  border-radius: 9px;
+  border: 1px solid var(--ds-border);
+  background: var(--ds-surface-2);
+  color: var(--ds-text);
+  padding: 8px 14px;
+  font-weight: 600;
+  transition: background .15s ease, border-color .15s ease;
+}
+button:hover { background: #1e232e; border-color: #2e3646; }
+button.primary { background: var(--ds-accent); border-color: var(--ds-accent); color: #06130a; }
+button.primary:hover { background: #4cc963; }
+button:disabled { opacity: .45; cursor: not-allowed; }
+input, select, textarea {
+  border-radius: 9px;
+  border: 1px solid var(--ds-border);
+  background: var(--ds-surface);
+  color: var(--ds-text);
+  padding: 9px 12px;
+}
+input:focus, select:focus, textarea:focus { outline: 2px solid rgba(63,185,80,.45); outline-offset: 1px; }
+.history-item, .agent-card, .card, .modal-box, .settings-box {
+  background: var(--ds-surface);
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius);
+}
+.nav-tab { border-radius: 9px; }
+.nav-tab.active { background: var(--ds-surface-2); }
+h2 { letter-spacing: -0.01em; }
