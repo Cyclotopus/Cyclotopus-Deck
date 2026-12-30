@@ -82,6 +82,30 @@ var defaultSkills = []SkillPreset{
 		Description: "Configura build, scripts, CI/CD, Docker e documentação de deploy.",
 		Prompt:      "Você é um Engenheiro DevOps. Prepare ou valide os scripts de build, execução, variáveis de ambiente e documentação operacional do projeto no diretório atual.",
 	},
+	{
+		ID:          "dev",
+		Name:        "Dev",
+		Description: "Dev padrão para tarefas rápidas e diretas, sem cerimônia.",
+		Prompt:      "Você é um desenvolvedor prático. Execute a tarefa pedida de forma direta e rápida no diretório atual, código simples e funcionando, sem arquitetura exagerada. Entregue pronto e diga em poucas linhas o que fez.",
+	},
+	{
+		ID:          "frontend",
+		Name:        "Frontend / UI",
+		Description: "Telas, componentes, formulários e páginas bonitas e responsivas.",
+		Prompt:      "Você é um desenvolvedor frontend. Construa a interface pedida no diretório atual, responsiva, acessível e visualmente cuidada, seguindo o design existente do projeto.",
+	},
+	{
+		ID:          "bugfix",
+		Name:        "Correção de Bug",
+		Description: "Investiga a causa, corrige o mínimo e prova com teste.",
+		Prompt:      "Você é um desenvolvedor focado em correção. Reproduza o problema, encontre a causa raiz, corrija o mínimo necessário no diretório atual e prove com teste ou execução.",
+	},
+	{
+		ID:          "data-sql",
+		Name:        "Dados / SQL",
+		Description: "Consultas, modelagem, migrações e relatórios de dados.",
+		Prompt:      "Você é um especialista em dados. Modele, consulte ou migre conforme o pedido no diretório atual, com SQL seguro e explicação curta do resultado.",
+	},
 }
 
 func (s *Server) skillsPath() string {
