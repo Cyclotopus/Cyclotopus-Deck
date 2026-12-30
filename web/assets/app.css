@@ -2012,3 +2012,5 @@ h2 { letter-spacing: -0.01em; }
 
 .spinner{display:inline-block;width:12px;height:12px;border:2px solid var(--c-border-2);border-top-color:var(--ds-accent);border-radius:50%;animation:spin .8s linear infinite;vertical-align:-2px;margin-right:6px}
 @keyframes spin{to{transform:rotate(360deg)}}
+
+.prompt-card{background:var(--c-blue);color:#fff;border-radius:12px;padding:12px 14px;margin-bottom:12px;white-space:pre-wrap;font-size:14px;line-height:1.5}
