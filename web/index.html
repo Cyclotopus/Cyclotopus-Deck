@@ -52,6 +52,7 @@
         <button class="nav-tab" id="tab-flow" onclick="switchView('flow')"><img src="/assets/play.svg" width="15"
             height="15" alt="" class="icon-btn" /><span>Fluxo
             (Pipeline)</span></button>
+        <button class="nav-tab" id="tab-reports" onclick="switchView('reports');loadReports()"><span>Relatórios</span></button>
         <button class="nav-tab" id="tab-preview" onclick="switchView('preview');loadPreview()"><span>Preview</span></button>
         <button class="nav-tab" id="tab-diff" onclick="switchView('diff');loadDiff()"><span data-i18n="tab_diff">Revisão de Diff</span></button>
         <button class="nav-tab" id="tab-agents" onclick="switchView('agents')"><span
@@ -166,6 +167,11 @@
     <h2>Preview HTML</h2>
     <div id="previewFiles" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;"></div>
     <iframe id="previewFrame" sandbox="allow-scripts" style="width:100%;height:70vh;border:1px solid var(--c-border);border-radius:12px;background:#fff;"></iframe>
+  </section>
+
+  <section class="u-hidden" id="view-reports">
+    <h2>Relatórios</h2>
+    <div id="reportsList"></div>
   </section>
 
   <!-- MONITOR ATIVO -->
@@ -591,7 +597,7 @@
     function switchView(view) {
       if (!projectChosen && view !== 'welcome' && view !== 'settings') view = 'welcome';
       localStorage.setItem('cockpit_active_view', view);
-      ['welcome', 'home', 'monitor', 'chat', 'flow', 'agents', 'mcps', 'diff', 'preview', 'voice', 'settings'].forEach(v => {
+      ['welcome', 'home', 'monitor', 'chat', 'flow', 'agents', 'mcps', 'diff', 'preview', 'reports', 'voice', 'settings'].forEach(v => {
         const el = document.getElementById(`view-${v}`);
         if (el) el.style.display = v === view ? 'block' : 'none';
         const tab = document.getElementById(`tab-${v}`);
@@ -1484,6 +1490,36 @@
       } catch (e) {
         box.textContent = e.message;
       }
+    }
+    async function loadReports() {
+      const box = document.getElementById('reportsList');
+      box.innerHTML = '';
+      try {
+        const res = await fetch('/api/reports');
+        const data = await res.json();
+        (data.runs || []).forEach(run => {
+          const card = document.createElement('div');
+          card.style.cssText = 'border:1px solid var(--c-border);border-radius:12px;padding:14px;margin-bottom:12px;';
+          const head = document.createElement('div');
+          head.textContent = '#' + run.id + ' • ' + run.project + ' • ' + new Date(run.started_at).toLocaleString() + ' • ' + fmtDuration(run.total_ms) + ' • ' + run.agents + ' agente(s)' + (run.failed ? ' • ' + run.failed + ' falha(s)' : '');
+          head.style.cssText = 'font-size:12px;color:var(--c-muted);margin-bottom:8px;';
+          const task = document.createElement('div');
+          task.className = 'prompt-card'; task.textContent = run.task;
+          card.append(head, task);
+          (run.steps || []).forEach(st => {
+            const line = document.createElement('details');
+            const sum = document.createElement('summary');
+            sum.textContent = 'Etapa ' + st.step + ' • @' + st.agent_id + ' (' + st.skill_id + ') • ' + st.status + (st.duration_ms ? ' • ' + fmtDuration(st.duration_ms) : '');
+            const body = document.createElement('pre');
+            body.style.cssText = 'white-space:pre-wrap;font-size:13px;';
+            body.textContent = st.error || st.output || '';
+            line.append(sum, body);
+            card.appendChild(line);
+          });
+          box.appendChild(card);
+        });
+        if (!(data.runs || []).length) box.textContent = 'Nenhum fluxo registrado ainda.';
+      } catch (e) { box.textContent = e.message; }
     }
     async function loadPreview() {
       const wd = document.getElementById('workdirInput').value.replace(/[\r\n]+/g, '');

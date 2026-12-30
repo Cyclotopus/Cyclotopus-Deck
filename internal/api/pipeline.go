@@ -350,6 +350,13 @@ func (s *Server) handlePipeline(w http.ResponseWriter, r *http.Request) {
 		totalMs += r.DurationMs
 		agents[r.AgentID] = true
 	}
+	failed := 0
+	for _, r := range results {
+		if r.Error != "" {
+			failed++
+		}
+	}
+	s.recordFlowRun(wd, req.Task, totalMs, len(agents), failed, results)
 	writeJSON(w, http.StatusOK, map[string]any{
 		"steps": results, "total_ms": totalMs, "agents": len(agents),
 	})

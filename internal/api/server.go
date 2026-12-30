@@ -165,6 +165,7 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("/api/mcp", s.handleMCP)
 	mux.HandleFunc("/api/diff", s.handleDiff)
 	mux.HandleFunc("/api/preview", s.handlePreview)
+	mux.HandleFunc("/api/reports", s.handleReports)
 	mux.HandleFunc("/api/tokens", s.handleTokens)
 	mux.HandleFunc("/api/events", s.handleSSE)
 	mux.Handle("/", http.FileServer(http.FS(s.webFS)))
