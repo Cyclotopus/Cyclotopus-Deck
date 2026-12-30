@@ -2009,3 +2009,6 @@ input:focus, select:focus, textarea:focus { outline: 2px solid rgba(63,185,80,.4
 .nav-tab { border-radius: 9px; }
 .nav-tab.active { background: var(--ds-surface-2); }
 h2 { letter-spacing: -0.01em; }
+
+.spinner{display:inline-block;width:12px;height:12px;border:2px solid var(--c-border-2);border-top-color:var(--ds-accent);border-radius:50%;animation:spin .8s linear infinite;vertical-align:-2px;margin-right:6px}
+@keyframes spin{to{transform:rotate(360deg)}}

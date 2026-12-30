@@ -256,6 +256,7 @@
             title="Exportar o resultado do fluxo em JSON">Exportar .JSON</button>
           <button onclick="openSkillsModal()">Gerenciar Skills</button>
           <button onclick="addFlowStep()">+ Adicionar Etapa</button>
+          <button onclick="newWorkflow()">+ Novo workflow</button>
         </div>
       </div>
       <div class="ui-s48">
@@ -1047,6 +1048,15 @@
       });
     }
 
+    function newWorkflow() {
+      flowResults = [];
+      flowTaskText = '';
+      const inp = document.getElementById('flowInput');
+      if (inp) { inp.value = ''; promptInput(inp, 'flowCount'); }
+      saveFlowState();
+      renderFlow();
+      showToast('Novo workflow pronto neste projeto. O anterior ficou no histórico.');
+    }
     async function runFlowPipeline() {
       const inp = document.getElementById('flowInput');
       const task = inp.value.trim();
