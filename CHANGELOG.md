@@ -5,6 +5,7 @@ Todas as mudanças notáveis deste projeto serão documentadas neste arquivo, se
 ## [Não lançado]
 
 ### Adicionado
+- **Skills do dia a dia:** Dev padrão rápido, Frontend/UI, Correção de Bug e Dados/SQL.
 - **Preview de HTML:** aba lista os HTML do projeto e renderiza em iframe isolado, sem servidor.
 - **Novo workflow no mesmo projeto:** botão limpa a tela para outro objetivo sem apagar o histórico; etapa rodando ganha spinner animado.
 - **Prompt grande e ditado no Chat e no Fluxo:** Expandir abre modal com campo amplo e ditado; microfone direto nos dois campos. MCPs viram página, não modal. Modais todos com blur e fundo escuro.
