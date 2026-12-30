@@ -26,6 +26,7 @@ Todas as mudanças notáveis deste projeto serão documentadas neste arquivo, se
 - **Isolamento por projeto:** etapas, resultados e tarefa do fluxo são por projeto; trocar de projeto recarrega o fluxo dele, sem vazar o anterior.
 
 ### Alterado
+- **CSS sem duplicações:** 32 regras idênticas repetidas removidas da folha de estilo, mesmo visual.
 - **CSS extraído:** bloco de estilo do index.html vira web/assets/app.css, mesmo visual, organização para manutenção.
 - **Pasta do projeto na barra lateral:** caminho do projeto ativo logo abaixo do Work/Code, com reticências quando não cabe e caminho completo no tooltip.
 - **Barra lateral:** Agentes e MCPs viram botões (MCPs abre modal com tabela rolável MCP/agente), Configurações fixa sem grupo Sistema, botão de repositório removido do rodapé.
