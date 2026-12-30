@@ -17,6 +17,8 @@ Todas as mudanças notáveis deste projeto serão documentadas neste arquivo, se
 - **Detalhes inspirados no Paperclip, sem virar clone:** pontinho colorido estável por projeto na barra lateral, seção Agentes na lateral com selo "live" em quem está trabalhando, no mesmo espírito do cronômetro do fluxo.
 
 ### Corrigido
+- **Histórico de voz sem texto encavalado:** card cresce com o conteúdo e o texto mostra duas linhas com reticências, completo no tooltip e no Copiar.
+- **Tela de agentes e Monitor não ficam vazios:** catálogo recarrega ao abrir Agentes, sessões recarregam ao abrir o Monitor e sessão retomada aparece mesmo se o filtro do projeto não casar.
 - **Toast acima de tudo:** avisos aparecem sobre qualquer modal, nunca atrás do blur.
 - **Clone exige pasta escolhida:** botão Clonar só habilita com URL e pasta de destino, com seletor Finder igual ao de abrir projeto; nada clona na pasta do executável.
 - **X do modal de projeto cancela de verdade:** fechar sem confirmar não registra nem reabre projeto; sem projeto escolhido volta para a tela inicial.

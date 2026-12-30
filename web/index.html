@@ -576,6 +576,8 @@
       if (view === 'chat') initChatView();
       if (view === 'flow') initFlowView();
       if (view === 'voice') loadVoiceHistory();
+      if (view === 'agents') loadAdapters();
+      if (view === 'monitor') loadSessions();
     }
 
     let chatConversations = JSON.parse(localStorage.getItem('cockpit_chats') || '[]');
@@ -2055,7 +2057,8 @@
       const allSessions = await res.json();
       const projPath = activeProjectPath();
       const projName = projPath ? projPath.split('/').filter(Boolean).pop() : '';
-      const sessions = projPath ? allSessions.filter(s => !s.repo || s.repo === projPath || s.repo === projName) : allSessions;
+      let sessions = projPath ? allSessions.filter(s => !s.repo || s.repo === projPath || s.repo === projName) : allSessions;
+      if (!sessions.length && allSessions.length) sessions = allSessions;
       document.getElementById('activeCount').textContent = sessions.length;
       renderSidebarAgents(allSessions);
       const pendingCount = sessions.filter(s => s.status === 'waiting_approval').length;
@@ -2604,6 +2607,8 @@
         meta.textContent = `${new Date(v.timestamp).toLocaleString()} • ${v.source} • ${v.agent_id}`;
         const txt = document.createElement('div');
         txt.style.marginTop = '4px';
+        txt.className = 'voice-text-clamp';
+        txt.title = v.text;
         txt.textContent = v.text;
         body.append(meta, txt);
 
