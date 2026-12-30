@@ -967,6 +967,22 @@
           : `Executando há ${fmtDuration(Date.now() - flowStartedAt)}`;
       }, 500);
     }
+    function playDoneSound() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        [659.25, 880].forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine'; osc.frequency.value = freq;
+          gain.gain.setValueAtTime(0.0001, ctx.currentTime + i * 0.16);
+          gain.gain.exponentialRampToValueAtTime(0.12, ctx.currentTime + i * 0.16 + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + i * 0.16 + 0.45);
+          osc.connect(gain).connect(ctx.destination);
+          osc.start(ctx.currentTime + i * 0.16);
+          osc.stop(ctx.currentTime + i * 0.16 + 0.5);
+        });
+      } catch (e) { /* sem som, sem problema */ }
+    }
     function stopFlowTimer() {
       if (flowTimerId) { clearInterval(flowTimerId); flowTimerId = null; }
     }
@@ -1111,6 +1127,7 @@
       } finally {
         flowRunning = false;
         stopFlowTimer();
+        playDoneSound();
         renderFlow();
       }
     }
