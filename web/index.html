@@ -290,6 +290,7 @@
           <span class="prompt-count" id="flowCount">0</span>
           <button onclick="dictateTo('flowInput')" title="Ditar">🎙</button>
             <button onclick="openPromptExpand('flowInput')" title="Expandir a caixa de prompt">Expandir</button>
+          <button id="flowStopBtn" class="u-hidden" onclick="stopFlow()">Parar fluxo</button>
           <button class="primary" onclick="runFlowPipeline()" data-i18n="btn_send">Enviar</button>
         </div>
       </div>
@@ -1080,11 +1081,18 @@
       renderFlow();
       showToast('Novo workflow pronto neste projeto. O anterior ficou no histórico.');
     }
+    let flowAbort = null;
+    function stopFlow() {
+      if (flowAbort) flowAbort.abort();
+      showToast('Fluxo interrompido. O que já foi feito ficou no histórico.');
+    }
     async function runFlowPipeline() {
       const inp = document.getElementById('flowInput');
       const task = inp.value.trim();
       if (!task || flowRunning) return;
       flowRunning = true;
+      flowAbort = new AbortController();
+      document.getElementById('flowStopBtn').classList.remove('u-hidden');
       flowTaskText = task;
       flowStartedAt = Date.now();
       flowStepStartedAt = Date.now();
@@ -1107,7 +1115,8 @@
         const res = await fetch('/api/pipeline', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
+          body: JSON.stringify(payload),
+          signal: flowAbort.signal
         });
         if (!res.ok) {
           const errTxt = await res.text();
@@ -1126,6 +1135,7 @@
         showToast(err.message, true);
       } finally {
         flowRunning = false;
+        document.getElementById('flowStopBtn').classList.add('u-hidden');
         stopFlowTimer();
         playDoneSound();
         renderFlow();
