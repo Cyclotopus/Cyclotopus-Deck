@@ -256,6 +256,7 @@
             title="Exportar o resultado do fluxo em JSON">Exportar .JSON</button>
           <button onclick="openSkillsModal()">Gerenciar Skills</button>
           <button onclick="addFlowStep()">+ Adicionar Etapa</button>
+          <button onclick="newWorkflow()">+ Novo workflow</button>
         </div>
       </div>
       <div class="ui-s48">
@@ -889,7 +890,7 @@
         const title = document.createElement('div');
         title.style.cssText = 'font-size:12px;font-weight:600;margin-bottom:6px;color:' + (r.error ? '#f87171' : '#3fb950') + ';';
         const statusLabel = r.status === 'running' ? ' • trabalhando...' : (r.duration_ms ? ` • ${fmtDuration(r.duration_ms)}` : '');
-        title.textContent = `Etapa ${r.step} • @${r.agent_id} (${sk ? sk.name : r.skill_id})${statusLabel}`;
+        title.innerHTML = (r.status === 'running' ? '<span class="spinner"></span>' : '') ; title.appendChild(document.createTextNode(`Etapa ${r.step} • @${r.agent_id} (${sk ? sk.name : r.skill_id})${statusLabel}`));
         const body = document.createElement('div');
         body.style.cssText = 'white-space:pre-wrap;font-size:13px;line-height:1.5;color:#e4e6eb;';
         body.textContent = r.error ? `Erro: ${r.error}` : (r.output || (r.status === 'running' ? 'Agente trabalhando, aguardando resposta...' : '...'));
@@ -1047,6 +1048,15 @@
       });
     }
 
+    function newWorkflow() {
+      flowResults = [];
+      flowTaskText = '';
+      const inp = document.getElementById('flowInput');
+      if (inp) { inp.value = ''; promptInput(inp, 'flowCount'); }
+      saveFlowState();
+      renderFlow();
+      showToast('Novo workflow pronto neste projeto. O anterior ficou no histórico.');
+    }
     async function runFlowPipeline() {
       const inp = document.getElementById('flowInput');
       const task = inp.value.trim();

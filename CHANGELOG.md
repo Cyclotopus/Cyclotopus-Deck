@@ -5,6 +5,7 @@ Todas as mudanças notáveis deste projeto serão documentadas neste arquivo, se
 ## [Não lançado]
 
 ### Adicionado
+- **Novo workflow no mesmo projeto:** botão limpa a tela para outro objetivo sem apagar o histórico; etapa rodando ganha spinner animado.
 - **Prompt grande e ditado no Chat e no Fluxo:** Expandir abre modal com campo amplo e ditado; microfone direto nos dois campos. MCPs viram página, não modal. Modais todos com blur e fundo escuro.
 - **Tokens no Dashboard:** cartões de tokens de entrada e saída somando todos os agentes, marcados como estimado quando o agente não informa contagem exata.
 - **Revisão de diff própria:** aba Diff mostra o git diff do projeto ativo com cores e arquivos novos, backend pequeno e auditável sem biblioteca de diff.
