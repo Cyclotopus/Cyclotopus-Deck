@@ -52,6 +52,7 @@
         <button class="nav-tab" id="tab-flow" onclick="switchView('flow')"><img src="/assets/play.svg" width="15"
             height="15" alt="" class="icon-btn" /><span>Fluxo
             (Pipeline)</span></button>
+        <button class="nav-tab" id="tab-preview" onclick="switchView('preview');loadPreview()"><span>Preview</span></button>
         <button class="nav-tab" id="tab-diff" onclick="switchView('diff');loadDiff()"><span data-i18n="tab_diff">Revisão de Diff</span></button>
         <button class="nav-tab" id="tab-agents" onclick="switchView('agents')"><span
             data-i18n="grp_agents">Agentes</span></button>
@@ -159,6 +160,12 @@
   <section class="u-hidden" id="view-mcps">
     <h2>MCPs</h2>
     <div id="mcpPageList"></div>
+  </section>
+
+  <section class="u-hidden" id="view-preview">
+    <h2>Preview HTML</h2>
+    <div id="previewFiles" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;"></div>
+    <iframe id="previewFrame" sandbox="allow-scripts" style="width:100%;height:70vh;border:1px solid var(--c-border);border-radius:12px;background:#fff;"></iframe>
   </section>
 
   <!-- MONITOR ATIVO -->
@@ -583,7 +590,7 @@
     function switchView(view) {
       if (!projectChosen && view !== 'welcome' && view !== 'settings') view = 'welcome';
       localStorage.setItem('cockpit_active_view', view);
-      ['welcome', 'home', 'monitor', 'chat', 'flow', 'agents', 'mcps', 'diff', 'voice', 'settings'].forEach(v => {
+      ['welcome', 'home', 'monitor', 'chat', 'flow', 'agents', 'mcps', 'diff', 'preview', 'voice', 'settings'].forEach(v => {
         const el = document.getElementById(`view-${v}`);
         if (el) el.style.display = v === view ? 'block' : 'none';
         const tab = document.getElementById(`tab-${v}`);
@@ -1450,6 +1457,27 @@
       } catch (e) {
         box.textContent = e.message;
       }
+    }
+    async function loadPreview() {
+      const wd = document.getElementById('workdirInput').value.replace(/[\r\n]+/g, '');
+      const box = document.getElementById('previewFiles');
+      box.innerHTML = '';
+      try {
+        const res = await fetch('/api/preview?dir=' + encodeURIComponent(wd));
+        const data = await res.json();
+        (data.files || []).forEach(f => {
+          const b = document.createElement('button');
+          b.textContent = f;
+          b.onclick = async () => {
+            const r2 = await fetch('/api/preview?dir=' + encodeURIComponent(wd) + '&file=' + encodeURIComponent(f));
+            const d2 = await r2.json();
+            document.getElementById('previewFrame').srcdoc = d2.html || '';
+          };
+          box.appendChild(b);
+        });
+        if (!(data.files || []).length) box.textContent = 'Nenhum arquivo HTML neste projeto ainda.';
+        else box.firstChild.click();
+      } catch (e) { box.textContent = e.message; }
     }
     function renderMCPPage() {
       const box = document.getElementById('mcpPageList');
