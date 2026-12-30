@@ -55,7 +55,7 @@
         <button class="nav-tab" id="tab-diff" onclick="switchView('diff');loadDiff()"><span data-i18n="tab_diff">Revisão de Diff</span></button>
         <button class="nav-tab" id="tab-agents" onclick="switchView('agents')"><span
             data-i18n="grp_agents">Agentes</span></button>
-        <button class="nav-tab" onclick="openMCPModal()"><span>MCPs</span></button>
+        <button class="nav-tab" id="tab-mcps" onclick="switchView('mcps');renderMCPPage()"><span>MCPs</span></button>
         <button class="nav-group" onclick="toggleNavGroup(this)" data-i18n="grp_history">Histórico</button>
         <button class="nav-tab" id="tab-voice" onclick="switchView('voice')"><img src="/assets/user-sound.svg"
             width="15" height="15" alt="" class="icon-btn" /><span data-i18n="tab_voice">Histórico de
@@ -156,6 +156,11 @@
     </div>
   </section>
 
+  <section class="u-hidden" id="view-mcps">
+    <h2>MCPs</h2>
+    <div id="mcpPageList"></div>
+  </section>
+
   <!-- MONITOR ATIVO -->
   <section class="u-hidden" id="view-monitor">
     <div class="monitor-top">
@@ -229,7 +234,8 @@
                 type="checkbox" id="chatAutonomous"> Autônomo</label>
             <span class="spacer"></span>
             <span class="prompt-count" id="chatCount">0</span>
-            <button onclick="togglePromptExpand('chatPromptBox')" data-i18n-title="title_expand"
+            <button onclick="dictateTo('chatInput')" title="Ditar">🎙</button>
+            <button onclick="openPromptExpand('chatInput')" data-i18n-title="title_expand"
               title="Expandir a caixa de prompt">Expandir</button>
             <button id="chatSendBtn" class="primary" onclick="sendChatMessage()" data-i18n="btn_send">Enviar</button>
           </div>
@@ -274,8 +280,8 @@
               type="checkbox" id="flowAutonomous"> Autônomo</label>
           <span class="spacer"></span>
           <span class="prompt-count" id="flowCount">0</span>
-          <button onclick="togglePromptExpand('flowPromptBox')" data-i18n-title="title_expand"
-            title="Expandir a caixa de prompt">Expandir</button>
+          <button onclick="dictateTo('flowInput')" title="Ditar">🎙</button>
+            <button onclick="openPromptExpand('flowInput')" title="Expandir a caixa de prompt">Expandir</button>
           <button class="primary" onclick="runFlowPipeline()" data-i18n="btn_send">Enviar</button>
         </div>
       </div>
@@ -500,6 +506,16 @@
     </div>
   </div>
 
+  <div id="promptExpandModal" class="modal-backdrop" onclick="if(event.target===this) closePromptExpand(false)">
+    <div class="modal-box" style="width:min(860px,94vw);">
+      <textarea id="promptExpandText" rows="16" style="width:100%;box-sizing:border-box;"></textarea>
+      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px;">
+        <button onclick="dictateTo('promptExpandText')">🎙 Ditar</button>
+        <button onclick="closePromptExpand(false)">Cancelar</button>
+        <button class="primary" onclick="closePromptExpand(true)">Usar este texto</button>
+      </div>
+    </div>
+  </div>
   <div id="downloadModal" class="modal-backdrop">
     <div class="modal-box ui-s85">
       <div class="ui-s86">
@@ -566,7 +582,7 @@
     function switchView(view) {
       if (!projectChosen && view !== 'welcome' && view !== 'settings') view = 'welcome';
       localStorage.setItem('cockpit_active_view', view);
-      ['welcome', 'home', 'monitor', 'chat', 'flow', 'agents', 'diff', 'voice', 'settings'].forEach(v => {
+      ['welcome', 'home', 'monitor', 'chat', 'flow', 'agents', 'mcps', 'diff', 'voice', 'settings'].forEach(v => {
         const el = document.getElementById(`view-${v}`);
         if (el) el.style.display = v === view ? 'block' : 'none';
         const tab = document.getElementById(`tab-${v}`);
@@ -1425,9 +1441,59 @@
         box.textContent = e.message;
       }
     }
+    function renderMCPPage() {
+      const box = document.getElementById('mcpPageList');
+      box.innerHTML = '';
+      const table = document.createElement('table');
+      table.style.cssText = 'width:100%;border-collapse:collapse;font-size:14px;';
+      const tbody = document.createElement('tbody');
+      (window.__mcpServers || []).forEach(srv => {
+        const tr = document.createElement('tr');
+        const td1 = document.createElement('td'); td1.textContent = srv.name; td1.style.cssText = 'padding:10px;border-bottom:1px solid var(--c-border);';
+        const td2 = document.createElement('td'); td2.textContent = '@' + srv.agent; td2.style.cssText = 'padding:10px;border-bottom:1px solid var(--c-border);color:var(--c-muted);';
+        tr.append(td1, td2); tbody.appendChild(tr);
+      });
+      if (!(window.__mcpServers || []).length) {
+        const tr = document.createElement('tr');
+        const td = document.createElement('td'); td.textContent = t('mcp_empty'); td.style.cssText = 'padding:10px;color:var(--c-muted-2);';
+        tr.appendChild(td); tbody.appendChild(tr);
+      }
+      table.appendChild(tbody); box.appendChild(table);
+    }
+    let promptExpandTarget = null;
+    function openPromptExpand(inputId) {
+      promptExpandTarget = inputId;
+      const src = document.getElementById(inputId);
+      document.getElementById('promptExpandText').value = src.value;
+      document.getElementById('promptExpandModal').style.display = 'flex';
+      document.getElementById('promptExpandText').focus();
+    }
+    function closePromptExpand(save) {
+      if (save && promptExpandTarget) {
+        const src = document.getElementById(promptExpandTarget);
+        src.value = document.getElementById('promptExpandText').value;
+        src.dispatchEvent(new Event('input'));
+      }
+      document.getElementById('promptExpandModal').style.display = 'none';
+    }
+    function dictateTo(inputId) {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) { showToast('Seu navegador não suporta Web Speech API. Use o Maestro com Parakeet offline.', true); return; }
+      const rec = new SR();
+      rec.lang = voiceLang; rec.continuous = false; rec.interimResults = false;
+      rec.onresult = e => {
+        const text = e.results[e.results.length - 1][0].transcript.trim();
+        const el = document.getElementById(inputId);
+        el.value = (el.value ? el.value + ' ' : '') + text;
+        el.dispatchEvent(new Event('input'));
+      };
+      rec.onerror = e => showToast('Erro no ditado (' + e.error + ')', true);
+      rec.start();
+      showToast('Ouvindo...');
+    }
     function openMCPModal() {
       const overlay = document.createElement('div');
-      overlay.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.7);z-index:80;display:flex;align-items:center;justify-content:center;';
+      overlay.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.65);backdrop-filter:blur(6px);z-index:9990;display:flex;align-items:center;justify-content:center;';
       const card = document.createElement('div');
       card.style.cssText = 'background:#14171d;border:1px solid #242933;border-radius:12px;padding:22px;max-width:560px;width:94%;max-height:80vh;display:flex;flex-direction:column;';
       const h = document.createElement('h3'); h.textContent = 'MCPs'; h.style.margin = '0 0 12px';
@@ -1462,7 +1528,7 @@
     function confirmModal(title, body) {
       return new Promise(resolve => {
         const overlay = document.createElement('div');
-        overlay.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.7);z-index:80;display:flex;align-items:center;justify-content:center;';
+        overlay.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.65);backdrop-filter:blur(6px);z-index:9990;display:flex;align-items:center;justify-content:center;';
         const card = document.createElement('div');
         card.style.cssText = 'background:#14171d;border:1px solid #242933;border-radius:12px;padding:22px;max-width:460px;width:92%;';
         const h = document.createElement('h3'); h.textContent = title; h.style.margin = '0 0 10px';
