@@ -1037,7 +1037,7 @@
         let tin = 0, tout = 0, est = false;
         Object.values(all || {}).forEach(u => { tin += u.input_tokens || 0; tout += u.output_tokens || 0; est = est || !!u.estimated; });
         const suffix = est ? ' (' + t('dash_tokens_est') + ')' : '';
-        [[t('dash_tokens_in'), tin.toLocaleString() + suffix], [t('dash_tokens_out'), tout.toLocaleString() + suffix]].forEach(([label, value]) => {
+        [[t('dash_tokens_in'), tin.toLocaleString() + suffix], [t('dash_tokens_out'), tout.toLocaleString() + suffix], ['custo estimado', 'R$ ' + ((tin * 3 + tout * 15) / 1000000 * 5.5).toFixed(2).replace('.', ',') + suffix]].forEach(([label, value]) => {
           const card = document.createElement('div');
           card.style.cssText = 'background:#101318;border:1px solid #242933;border-radius:10px;padding:14px 18px;min-width:160px;';
           const v = document.createElement('div'); v.textContent = value; v.style.cssText = 'font-size:22px;font-weight:700;';
