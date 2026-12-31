@@ -270,6 +270,7 @@
           <button onclick="openSkillsModal()">Gerenciar Skills</button>
           <button onclick="addFlowStep()">+ Adicionar Etapa</button>
           <button onclick="newWorkflow()">+ Novo workflow</button>
+          <button onclick="gitCommitFlow()">Commit + Push</button>
         </div>
       </div>
       <div class="ui-s48">
@@ -1079,6 +1080,14 @@
       });
     }
 
+    async function gitCommitFlow() {
+      const msg = prompt('Mensagem do commit:');
+      if (!msg) return;
+      const wd = document.getElementById('workdirInput').value.replace(/[\r\n]+/g, '');
+      const res = await fetch('/api/git/commit', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ dir: wd, message: msg, push: true }) });
+      const txt = await res.text();
+      showToast(res.ok ? 'Commit e push feitos.' : txt, !res.ok);
+    }
     function newWorkflow() {
       flowResults = [];
       flowTaskText = '';
