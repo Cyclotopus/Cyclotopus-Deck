@@ -292,6 +292,7 @@
           <label class="prompt-toggle" data-i18n-title="title_autonomous"
             title="Modo autônomo: os agentes rodam sem pedir permissão nas ferramentas. Use só em pasta que você confia."><input
               type="checkbox" id="flowAutonomous"> Autônomo</label>
+          <label class="prompt-toggle" title="Roda o fluxo numa worktree isolada do Git, sem tocar na pasta principal."><input type="checkbox" id="flowWorktree"> Isolar em worktree</label>
           <span class="spacer"></span>
           <span class="prompt-count" id="flowCount">0</span>
           <button onclick="dictateTo('flowInput')" title="Ditar">🎙</button>
@@ -1115,7 +1116,8 @@
         task,
         steps: flowSteps.map(s => ({ agent_id: s.agentId, skill_id: s.skillId })),
         autonomous: document.getElementById('flowAutonomous').checked,
-        continue_on_error: document.getElementById('flowContinueOnError').checked
+        continue_on_error: document.getElementById('flowContinueOnError').checked,
+        worktree: document.getElementById('flowWorktree').checked
       };
       try {
         const res = await fetch('/api/pipeline', {
