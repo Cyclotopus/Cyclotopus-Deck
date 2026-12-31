@@ -1675,7 +1675,8 @@
       if (!box) return;
       box.innerHTML = '';
       const live = {};
-      (sessions || []).forEach(s => { if (s.status !== 'exited') live[s.agent_id] = true; });
+      const blocked = {};
+      (sessions || []).forEach(s => { if (s.status !== 'exited') live[s.agent_id] = true; if (s.status === 'waiting_approval') blocked[s.agent_id] = true; });
       (allAdapters || []).filter(a => a.installed).forEach(a => {
         const row = document.createElement('div');
         row.style.cssText = 'display:flex;align-items:center;gap:6px;padding:4px 8px;color:#c9d1d9;';
@@ -1685,7 +1686,8 @@
         row.appendChild(name);
         if (live[a.id]) {
           const badge = document.createElement('span');
-          badge.textContent = '● live';
+          badge.textContent = blocked[a.id] ? '● bloqueado' : '● live';
+          if (blocked[a.id]) badge.style.color = '#facc15';
           badge.style.cssText = 'color:#60a5fa;font-size:11px;font-weight:600;';
           row.appendChild(badge);
         }
@@ -2232,6 +2234,13 @@
       const pill = document.getElementById('pendingPill');
       pill.style.display = pendingCount > 0 ? 'inline-block' : 'none';
       pill.textContent = `${pendingCount} aprovação(ões)`;
+      if (pendingCount > 0 && window.__lastPending !== pendingCount) {
+        window.__lastPending = pendingCount;
+        if (window.Notification && Notification.permission === 'granted') new Notification('Cyclotopus Deck', { body: pendingCount + ' agente(s) aguardando sua decisão.' });
+        else if (window.Notification && Notification.permission === 'default') Notification.requestPermission();
+        playDoneSound();
+      }
+      if (pendingCount === 0) window.__lastPending = 0;
 
       const grid = document.getElementById('grid');
       document.getElementById('empty').style.display = sessions.length ? 'none' : 'flex';

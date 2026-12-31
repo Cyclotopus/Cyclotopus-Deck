@@ -5,6 +5,7 @@ Todas as mudanças notáveis deste projeto serão documentadas neste arquivo, se
 ## [Não lançado]
 
 ### Adicionado
+- **Estado bloqueado e notificação:** agente aguardando decisão ganha badge amarelo e notificação do navegador com som.
 - **SQLite e Relatórios:** cada fluxo vira registro auditável no servidor, com tela de relatórios por execução e etapa.
 - **Card do prompt no fluxo:** instrução aparece em azul acima das etapas, como mensagem do usuário num chat.
 - **Parar fluxo:** botão durante a execução interrompe o agente atual e não chama as próximas etapas.
