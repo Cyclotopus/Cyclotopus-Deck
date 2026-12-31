@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"net/http"
 	"os"
+	"os/exec"
 	"path/filepath"
 	"strings"
 	"time"
@@ -247,6 +248,7 @@ func (s *Server) handlePipeline(w http.ResponseWriter, r *http.Request) {
 		// example an agent out of credit): the failure is recorded in the
 		// history the next steps receive, instead of stopping everything.
 		ContinueOnError bool `json:"continue_on_error"`
+		Worktree        bool `json:"worktree"`
 	}
 	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
 		http.Error(w, "invalid json", http.StatusBadRequest)
@@ -262,6 +264,16 @@ func (s *Server) handlePipeline(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	wd := strings.Trim(req.Workdir, "\r\n")
+	if req.Worktree && wd != "" {
+		branch := fmt.Sprintf("cyclotopus/flow-%d", time.Now().Unix())
+		dest := wd + "-worktree-" + fmt.Sprint(time.Now().Unix())
+		cmd := exec.Command("git", "-C", wd, "worktree", "add", "-b", branch, dest)
+		if out, err := cmd.CombinedOutput(); err != nil {
+			http.Error(w, "worktree: "+strings.TrimSpace(string(out)), http.StatusBadRequest)
+			return
+		}
+		wd = dest
+	}
 	if wd != "" {
 		st, err := os.Stat(wd)
 		if err != nil {

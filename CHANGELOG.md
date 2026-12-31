@@ -5,6 +5,7 @@ Todas as mudanças notáveis deste projeto serão documentadas neste arquivo, se
 ## [Não lançado]
 
 ### Adicionado
+- **Worktree opcional por fluxo:** desligado por padrão, isola a execução numa branch e pasta próprias.
 - **Custo estimado no Dashboard:** card em reais a partir dos tokens, marcado como estimado.
 - **Estado bloqueado e notificação:** agente aguardando decisão ganha badge amarelo e notificação do navegador com som.
 - **SQLite e Relatórios:** cada fluxo vira registro auditável no servidor, com tela de relatórios por execução e etapa.
