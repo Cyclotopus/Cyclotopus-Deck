@@ -95,7 +95,7 @@ review, larger communities.
 
 ## Honest gaps
 
-- Diff review is not here yet; it is the next step after the Windows test.
+- Diff review shipped (own small implementation, no library), plus HTML preview, SQLite run reports, blocked-agent state with notification, estimated cost, optional worktree per flow and one-click commit + push.
 - Windows is experimental until tested on real hardware (PTY sessions are
   the risk); macOS binaries are unsigned, with a documented Gatekeeper
   workaround.
@@ -115,3 +115,7 @@ review, larger communities.
 - You pay for several agents, want them in one project folder, in layers
   you control, commanded by voice, in one MIT binary that asks before it
   acts: that is the seat Cyclotopus Deck was built for.
+
+## T3 Code and Herdr (added 2027-01-01)
+
+T3 Code is a multi-surface control plane (desktop, web, mobile) with worktrees per thread, per-turn diff checkpoints, one-click PRs and usage pages. Herdr is an agent-aware terminal multiplexer: panes know working/blocked/done/idle, with notifications and persistent sessions. Where they are stronger today: remote/mobile access (T3), terminal-native persistence (Herdr), per-turn checkpoints (T3). Where Cyclotopus differs: one Go binary opening in the browser, offline shared voice dictation, layered flow with per-step skills across providers, declarative TOML adapters, MIT, and no relay, no SSH, no account pooling.

@@ -6,6 +6,10 @@
 
 ---
 
+## Compliance, plainly
+
+Cyclotopus Deck drives the official CLIs you already installed and logged into, with your own subscriptions. It does not resell tokens, does not share or pool accounts, does not automate around provider limits, and never ships skip-permissions as a default: autonomous mode is explicit opt-in per flow. Your agents, your accounts, your machine.
+
 ## Install & Run Directly in Terminal (No Go Required)
 
 ### macOS (Apple Silicon)
