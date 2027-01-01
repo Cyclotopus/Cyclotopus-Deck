@@ -270,6 +270,8 @@
           <button onclick="openSkillsModal()">Gerenciar Skills</button>
           <button onclick="addFlowStep()">+ Adicionar Etapa</button>
           <button onclick="exampleFlow()">Exemplo Dev → QA</button>
+          <button onclick="exportRecipe()">Exportar receita</button>
+          <button onclick="importRecipe()">Importar receita</button>
           <button onclick="newWorkflow()">+ Novo workflow</button>
           <button onclick="gitCommitFlow()">Commit + Push</button>
         </div>
@@ -772,6 +774,28 @@
       localStorage.setItem(flowStateKey('steps'), JSON.stringify(flowSteps));
     }
 
+    function exportRecipe() {
+      const blob = new Blob([JSON.stringify({ steps: flowSteps }, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'cyclotopus-receita.json';
+      a.click();
+    }
+    function importRecipe() {
+      const input = document.createElement('input');
+      input.type = 'file'; input.accept = '.json';
+      input.onchange = async () => {
+        try {
+          const data = JSON.parse(await input.files[0].text());
+          if (Array.isArray(data.steps) && data.steps.length) {
+            flowSteps = data.steps;
+            saveFlowState(); renderFlow();
+            showToast('Receita importada com ' + flowSteps.length + ' etapa(s).');
+          }
+        } catch (e) { showToast('Receita inválida.', true); }
+      };
+      input.click();
+    }
     function exampleFlow() {
       const installed = (allAdapters || []).filter(a => a.installed && a.authenticated);
       const first = installed[0] ? installed[0].id : 'claude-code';
