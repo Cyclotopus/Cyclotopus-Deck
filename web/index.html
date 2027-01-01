@@ -2260,7 +2260,7 @@
       const pendingCount = sessions.filter(s => s.status === 'waiting_approval').length;
       const pill = document.getElementById('pendingPill');
       pill.style.display = pendingCount > 0 ? 'inline-block' : 'none';
-      pill.textContent = `${pendingCount} aprovação(ões)`;
+      pill.textContent = `Precisa de você: ${pendingCount} decisão(ões)`;
       if (pendingCount > 0 && window.__lastPending !== pendingCount) {
         window.__lastPending = pendingCount;
         if (window.Notification && Notification.permission === 'granted') new Notification('Cyclotopus Deck', { body: pendingCount + ' agente(s) aguardando sua decisão.' });

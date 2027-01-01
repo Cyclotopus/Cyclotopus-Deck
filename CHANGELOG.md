@@ -5,6 +5,7 @@ Todas as mudanças notáveis deste projeto serão documentadas neste arquivo, se
 ## [Não lançado]
 
 ### Adicionado
+- **Resumo precisa de você:** decisões pendentes aparecem com esse nome, sem jargão.
 - **Primeiro fluxo de um clique:** botão Exemplo Dev → QA monta as etapas com agentes logados e tarefa pronta.
 - **Conformidade explícita:** README declara CLIs oficiais, contas próprias, sem revenda de tokens e autônomo opt-in; BENCHMARK atualizado com T3 Code e Herdr.
 - **Commit + Push num clique:** botão no Fluxo com mensagem do usuário.
