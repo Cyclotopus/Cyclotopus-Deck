@@ -269,6 +269,7 @@
             title="Exportar o resultado do fluxo em JSON">Exportar .JSON</button>
           <button onclick="openSkillsModal()">Gerenciar Skills</button>
           <button onclick="addFlowStep()">+ Adicionar Etapa</button>
+          <button onclick="exampleFlow()">Exemplo Dev → QA</button>
           <button onclick="newWorkflow()">+ Novo workflow</button>
           <button onclick="gitCommitFlow()">Commit + Push</button>
         </div>
@@ -771,6 +772,21 @@
       localStorage.setItem(flowStateKey('steps'), JSON.stringify(flowSteps));
     }
 
+    function exampleFlow() {
+      const installed = (allAdapters || []).filter(a => a.installed && a.authenticated);
+      const first = installed[0] ? installed[0].id : 'claude-code';
+      const second = installed[1] ? installed[1].id : first;
+      flowSteps = [
+        { agentId: first, skillId: 'dev' },
+        { agentId: second, skillId: 'qa-tester' }
+      ];
+      saveFlowState();
+      renderFlow();
+      const inp = document.getElementById('flowInput');
+      if (!inp.value) inp.value = 'Crie uma página HTML simples de boas-vindas e depois teste se ela abre sem erro.';
+      promptInput(inp, 'flowCount');
+      showToast('Exemplo pronto: Dev constrói, QA testa. É só enviar.');
+    }
     function addFlowStep() {
       const auth = (allAdapters || []).filter(a => a.installed && a.authenticated);
       const defAgent = auth[0]?.id || 'antigravity';

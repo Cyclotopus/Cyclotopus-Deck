@@ -5,6 +5,7 @@ Todas as mudanças notáveis deste projeto serão documentadas neste arquivo, se
 ## [Não lançado]
 
 ### Adicionado
+- **Primeiro fluxo de um clique:** botão Exemplo Dev → QA monta as etapas com agentes logados e tarefa pronta.
 - **Conformidade explícita:** README declara CLIs oficiais, contas próprias, sem revenda de tokens e autônomo opt-in; BENCHMARK atualizado com T3 Code e Herdr.
 - **Commit + Push num clique:** botão no Fluxo com mensagem do usuário.
 - **Worktree opcional por fluxo:** desligado por padrão, isola a execução numa branch e pasta próprias.
